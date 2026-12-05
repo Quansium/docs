@@ -7,7 +7,7 @@ This is the only list of official channels of Quansium, as required by GEN-109. 
 | GitHub | [github.com/Quansium](https://github.com/Quansium) |
 | Website | [quansium.xyz](https://quansium.xyz) |
 | X | [x.com/Quansium](https://x.com/Quansium) |
-| Email | contact@quansium.xyz |
+| Email | <contact@quansium.xyz> |
 
 Accounts in other services, package names in registries and addresses of deployed contracts are added here when they exist. Domains with the name Quansium that are not listed here do not belong to the project.
 
