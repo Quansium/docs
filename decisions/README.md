@@ -47,6 +47,9 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0042](0042-core-crates.md) | Split Core into a verification crate and a signing crate | Accepted |
 | [0043](0043-webassembly-interface.md) | Connect WebAssembly and TypeScript through an own interface | Accepted |
 | [0044](0044-session-handles.md) | Keep unlocked secrets inside the WebAssembly instance | Accepted |
+| [0045](0045-reference-implementation.md) | Check the formats of Core with a reference implementation in Python | Accepted |
+| [0046](0046-timing-computer.md) | Run timing tests on a dedicated computer | Accepted |
+| [0047](0047-release-publication.md) | Publish releases through trusted publishing after a manual approval | Accepted |
 
 ## Statuses
 

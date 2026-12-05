@@ -186,5 +186,4 @@ The derivation of keys, the two phrases and the vault are specified in [key deri
 
 | Point | Settled in |
 | --- | --- |
-| Verification and releases of Core | Phase 1 |
 | Extension design, medium of the recovery phrase, hosting, own node, privacy boundaries | Phase 1 |
