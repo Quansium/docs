@@ -33,6 +33,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0028](0028-solidity-verifiers.md) | Fork and maintain the Solidity verifiers | Accepted |
 | [0029](0029-hybrid-key-encapsulation.md) | Combine ML-KEM-768 with ECDH on P-256 for encryption | Accepted |
 | [0030](0030-library-evaluation.md) | Evaluate cryptographic libraries in the core repository during phase 1 | Accepted |
+| [0031](0031-cryptographic-libraries.md) | Use fips204, fips205 and fips203 for post-quantum algorithms in Core | Accepted |
 
 ## Statuses
 
