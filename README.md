@@ -1,0 +1,67 @@
+# Quansium
+
+Post-quantum security and privacy infrastructure built for [Elysium](https://elysium.kinetiq.xyz).
+
+This repository holds the specifications, security model and decision records shared by every Quansium product. It is the reference point for design work. Source code lives in separate repositories.
+
+## Products
+
+| Product | Purpose | Status |
+| --- | --- | --- |
+| Core | Cryptographic engine in Rust: post-quantum signatures, key establishment, key management and verification | Planned |
+| Developer API | SDK libraries and hosted services that expose Core to other projects | Planned |
+| Wallet | Self-custodial wallet with smart accounts and hybrid post-quantum authorization | Planned |
+| Privacy | Confidential transfers with selective disclosure | Planned |
+
+## Principles
+
+* **Security.** Conservative cryptography, explicit assumptions and independent review before production use.
+* **Privacy.** Users decide what they reveal and to whom.
+* **Post-quantum.** Protection is designed for adversaries with future quantum capabilities.
+* **Open infrastructure.** Core and the SDK are intended for use by other projects.
+
+## Cryptographic standards
+
+| Standard | Algorithm | Role |
+| --- | --- | --- |
+| [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) | ML-KEM | Key encapsulation |
+| [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) | ML-DSA | Digital signatures |
+| [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) | SLH-DSA | Hash-based digital signatures |
+
+Parameter sets and implementations are selected in dedicated decision records.
+
+## Scope of protection
+
+Quansium protects the authorization of user accounts and the data handled by its own products. The security of Elysium itself, including its sequencer, bridges, administrative keys and settlement layer, is outside its control. Documentation and public material must not suggest otherwise.
+
+## Contents
+
+| Document | Description |
+| --- | --- |
+| [Decision records](decisions/README.md) | Accepted architecture decisions and their reasoning |
+| [Glossary](glossary.md) | Terms used across the project |
+| [Contributing](CONTRIBUTING.md) | Workflow and writing conventions |
+| [Security policy](SECURITY.md) | Reporting vulnerabilities |
+
+## Roadmap
+
+| Phase | Outcome |
+| --- | --- |
+| 1. Planning and architecture | Requirements, threat model, measurements, architecture |
+| 2. Core | Cryptographic engine and SDK libraries |
+| 3. Developer API | First API version, documentation and developer tools |
+| 4. Wallet | Testnet wallet with smart accounts and hybrid signatures |
+| 5. Privacy | Private transfer mechanisms integrated with the wallet |
+| 6. Audits and growth | Independent audits, production rollout and further research |
+
+The project is in phase 1.
+
+## Disclaimer
+
+Quansium is an independent project. It is not affiliated with, endorsed by or sponsored by Kinetiq or the Elysium network. Names of third parties are used only to identify their products.
+
+The material in this repository is work in progress. It has not been independently audited and must not be relied on to protect assets.
+
+## Rights
+
+Copyright 2026 Quansium. All rights reserved. No license is granted for the contents of this repository at this stage.
