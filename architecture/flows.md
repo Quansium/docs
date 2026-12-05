@@ -25,7 +25,7 @@ sequenceDiagram
 2. The extension stores only the vault of [decision 0026](../decisions/0026-key-vault.md).
 3. The address follows from the factory and the initial keys and settings, so it commits to them, as required by WAL-009. No transaction is needed to know it.
 4. The owner funds the address with HYPE, for example from an existing wallet as described under migration.
-5. The factory deploys the account at that address. Whether this happens with the first operation or with a separate call, and whether a recovery key can be part of the initial settings, is set later in phase 1.
+5. The factory deploys the account at that address through the `initCode` of the first operation, as set in [decision 0033](../decisions/0033-account-structure.md). Any party can also deploy it earlier, with the same keys and settings. The recovery key can be part of the initial settings or can be added later.
 
 ## Operation
 
@@ -62,7 +62,7 @@ sequenceDiagram
 3. Core signs with the context for operations and verifies the signature before it releases it, as required by CORE-109.
 4. The account computes `M'` of RFC 10073 from the encoded operation and checks both components, as set in [decision 0023](../decisions/0023-composite-signature.md). The encoding is specified later in phase 1.
 5. Verification and calldata cost about 1.76 million gas, as stated in [decision 0022](../decisions/0022-verifier-strategy.md). The account pays in HYPE, as required by WAL-104.
-6. Without project services, the extension uses a node endpoint and a bundler chosen by the owner, or any party submits the operation to the EntryPoint directly. The classical key that pays for such a transaction cannot authorize anything in the account.
+6. Without project services, the extension uses a node endpoint and a bundler chosen by the owner, or any externally owned account submits the operation to the EntryPoint directly, as described in [accounts and contracts](accounts.md#bundler). The classical key that pays for such a transaction cannot authorize anything in the account.
 
 ## Message signature
 
@@ -90,10 +90,8 @@ sequenceDiagram
 ## Key rotation
 
 1. Core derives the account key with the next key index, as set in [decision 0024](../decisions/0024-key-derivation.md).
-2. The owner signs a change of keys with the current account key and the context for changes of keys.
-3. The account checks the composite signature and replaces the public keys. The address stays the same, as required by WAL-004.
-
-Whether a rotation takes effect at once or after the account delay is set later in phase 1.
+2. The owner signs a change of keys with the current account key and the purpose for configuration changes.
+3. The account checks the composite signature and replaces the public keys at once, as set in [decision 0034](../decisions/0034-pending-changes.md). The address stays the same, as required by WAL-004.
 
 ## Restoration from the backup phrase
 
@@ -121,17 +119,22 @@ sequenceDiagram
   Sender->>Account: Transaction with the request
   Account->>Account: Verify, record, start the delay
   Old-->>Owner: Warning about the pending request
-  Owner->>Old: Cancel, if the request is not genuine
-  Old->>Account: Cancellation with a composite signature
+  alt Request is not genuine
+    Owner->>Old: Cancel
+    Old->>Account: Cancellation with a composite signature
+  else No cancellation during the delay
+    Sender->>Account: Completion after the delay
+    Account->>Account: New account key, other pending changes cancelled
+  end
 ```
 
-1. The request names the account, the chain and the new public keys. It is signed with the recovery key of [decision 0011](../decisions/0011-recovery.md). Its exact content and encoding are specified later in phase 1.
+1. The request names the account, the chain, the recovery counter of the account and the new public keys. It is signed with the recovery key of [decision 0011](../decisions/0011-recovery.md). Its exact content and encoding are specified later in phase 1.
 2. The signature has 16,224 bytes and does not fit into a user operation of the canonical mempool. Any party submits it as a regular transaction. Verification needs about 25.7 million gas, below the limit of 32 million, as measured for [decision 0027](../decisions/0027-recovery-parameters.md).
 3. The delay of the account applies, between 3 and 30 days, as required by WAL-012.
 4. A pending request is visible on chain, and a wallet that holds the current keys warns about it, as required by WAL-011.
-5. Without a cancellation, the new keys take effect after the delay.
+5. After the delay, any party completes the request. The new account key takes effect, and a pending upgrade or change of the delay is cancelled, as set in [decision 0034](../decisions/0034-pending-changes.md).
 
-How the request moves between the extension and the device with the recovery key is set in the wallet design. How the request is completed after the delay and how it interacts with a pending upgrade is set later in phase 1.
+How the request moves between the extension and the device with the recovery key is set in the wallet design.
 
 ## Upgrade of the account
 
@@ -141,18 +144,21 @@ sequenceDiagram
   participant Ext as Extension
   participant Core as Core
   participant Account as Account
+  participant Sender as Any sender
   Owner->>Ext: Choose new account code
   Ext->>Core: Sign the upgrade
   Core-->>Ext: Composite signature
   Ext->>Account: Upgrade request
   Account->>Account: Record and start the delay
   Ext-->>Owner: Pending upgrade
-  Account->>Account: New code after the delay
+  Sender->>Account: Completion after the delay
+  Account->>Account: New implementation
 ```
 
 * The owner is the only party that can request an upgrade, as required by WAL-007. The project has no role in it.
-* The upgrade request is an operation of the account and is submitted like any other operation. The diagram leaves out the bundler and the EntryPoint.
-* An upgrade can be cancelled with a composite signature during the delay, as required by WAL-010.
+* The upgrade request is an operation of the account signed with the purpose for configuration changes. It is submitted like any other operation. The diagram leaves out the bundler and the EntryPoint.
+* An upgrade can be cancelled with a composite signature until it is completed, as required by WAL-010.
+* After the delay, any party completes the upgrade. While a recovery request is pending, the upgrade cannot be completed, as set in [decision 0034](../decisions/0034-pending-changes.md).
 * A change of verifier, for example to a Stylus verifier, uses this flow, as set in [decision 0022](../decisions/0022-verifier-strategy.md).
 
 ## Migration from an existing wallet

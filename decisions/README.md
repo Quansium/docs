@@ -34,6 +34,10 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0029](0029-hybrid-key-encapsulation.md) | Combine ML-KEM-768 with ECDH on P-256 for encryption | Accepted |
 | [0030](0030-library-evaluation.md) | Evaluate cryptographic libraries in the core repository during phase 1 | Accepted |
 | [0031](0031-cryptographic-libraries.md) | Use fips204, fips205 and fips203 for post-quantum algorithms in Core | Accepted |
+| [0032](0032-entrypoint-version.md) | Use version 0.9 of the ERC-4337 EntryPoint | Accepted |
+| [0033](0033-account-structure.md) | Build a minimal upgradeable account without modules | Accepted |
+| [0034](0034-pending-changes.md) | Give recovery priority over other pending changes | Accepted |
+| [0035](0035-bundler.md) | Operate an existing open source bundler | Accepted |
 
 ## Statuses
 
