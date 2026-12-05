@@ -89,7 +89,7 @@ flowchart TB
 | Developer API | Developer API | Project infrastructure | Verification, read-only key lookup, preparation of operations | Access credentials of clients, stored as keyed hashes | `api` | 3 |
 | Shielded pool and privacy client | Privacy | Elysium and extension | Private transfers with selective disclosure | Note and encryption keys | `privacy` | 5 |
 
-The verifiers are forks of existing Solidity code, as set in [decision 0028](../decisions/0028-solidity-verifiers.md). A Stylus verifier with the same interface may replace them through a delayed upgrade, as set in [decision 0022](../decisions/0022-verifier-strategy.md). The contracts and the bundler are described in [accounts and contracts](accounts.md). Core and the SDK are described in [Core and SDK](core.md).
+The verifiers are forks of existing Solidity code, as set in [decision 0028](../decisions/0028-solidity-verifiers.md). A Stylus verifier with the same interface may replace them through a delayed upgrade, as set in [decision 0022](../decisions/0022-verifier-strategy.md). The contracts and the bundler are described in [accounts and contracts](accounts.md). Core and the SDK are described in [Core and SDK](core.md), and the extension in [wallet extension](wallet.md).
 
 ## Rules that shape the structure
 
@@ -186,4 +186,5 @@ The derivation of keys, the two phrases and the vault are specified in [key deri
 
 | Point | Settled in |
 | --- | --- |
-| Extension design, medium of the recovery phrase, hosting, own node, privacy boundaries | Phase 1 |
+| Hosting, own node, services of the Developer API and their use by the wallet | Phase 1 |
+| Boundaries of the privacy module | Phase 1 |

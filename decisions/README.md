@@ -50,6 +50,10 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0045](0045-reference-implementation.md) | Check the formats of Core with a reference implementation in Python | Accepted |
 | [0046](0046-timing-computer.md) | Run timing tests on a dedicated computer | Accepted |
 | [0047](0047-release-publication.md) | Publish releases through trusted publishing after a manual approval | Accepted |
+| [0048](0048-core-in-offscreen-document.md) | Run Core in a worker of an offscreen document | Accepted |
+| [0049](0049-supported-browsers.md) | Support browsers based on Chromium in the first wallet release | Accepted |
+| [0050](0050-discovery-stop-rule.md) | Stop the search for accounts after 20 unused account indexes | Accepted |
+| [0051](0051-recovery-phrase-handling.md) | Create the recovery phrase in the extension and keep it on paper | Accepted |
 
 ## Statuses
 

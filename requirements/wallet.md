@@ -65,6 +65,8 @@ These limits follow from the design and MUST be communicated to users and develo
 * Verification through ERC-1271 costs considerably more gas than `ecrecover`.
 * The account has no limits on transfers. A party that obtains both components of the account key can move all assets at once, as described in [decision 0033](../decisions/0033-account-structure.md).
 * The account does not protect against failure or compromise of Elysium or its bridges.
+* The first release runs only in browsers based on Chromium on desktop computers, as set in [decision 0049](../decisions/0049-supported-browsers.md).
+* An account that has a recovery key in its initial settings and is not deployed yet can be restored only with both the backup phrase and the recovery phrase, as set in [decision 0050](../decisions/0050-discovery-stop-rule.md).
 
 ## Success criteria
 
