@@ -2,6 +2,7 @@
 
 | Term | Meaning |
 | --- | --- |
+| Account factory | Contract that deploys accounts at addresses determined by their initial keys and settings. |
 | ADR | Architecture decision record. A short document describing one decision, its context and consequences. |
 | Anonymity set | Group of users or notes among which a private transfer cannot be told apart. |
 | AnyTrust | Arbitrum data availability model in which transaction data is kept off chain and a certificate is posted to the parent chain. |
@@ -35,3 +36,4 @@
 | Stylus | Arbitrum environment that executes WebAssembly contracts next to the EVM. |
 | User operation | ERC-4337 request describing an action of a smart account. |
 | Vault | Encrypted storage of the master secret inside the wallet extension. |
+| Verifier | Contract that checks the post-quantum component of a signature for an account. |
