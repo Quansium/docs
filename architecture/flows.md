@@ -60,7 +60,7 @@ sequenceDiagram
 1. The extension decodes the request and shows the operation, the expected balance changes and full addresses, as required by WAL-201 to WAL-206.
 2. The operation is prepared by the extension through the node endpoint or by the Developer API, as allowed by API-004. In both cases Core encodes the operation on the device, and the extension signs only what the owner confirmed, as required by WAL-205, WAL-207 and API-103.
 3. Core signs with the context for operations and verifies the signature before it releases it, as required by CORE-109.
-4. The account computes `M'` of RFC 10073 from the encoded operation and checks both components, as set in [decision 0023](../decisions/0023-composite-signature.md). The encoding is specified later in phase 1.
+4. The account computes `M'` of RFC 10073 from the whole operation and checks both components, as set in decisions [0023](../decisions/0023-composite-signature.md) and [0037](../decisions/0037-operation-encoding.md). The encoding is defined in [account signatures](../specs/account-signatures.md).
 5. Verification and calldata cost about 1.76 million gas, as stated in [decision 0022](../decisions/0022-verifier-strategy.md). The account pays in HYPE, as required by WAL-104.
 6. Without project services, the extension uses a node endpoint and a bundler chosen by the owner, or any externally owned account submits the operation to the EntryPoint directly, as described in [accounts and contracts](accounts.md#bundler). The classical key that pays for such a transaction cannot authorize anything in the account.
 
@@ -84,7 +84,7 @@ sequenceDiagram
 ```
 
 * The extension shows the requesting origin, as required by WAL-204.
-* Core signs the hash with the context for ERC-1271 messages, so the signature cannot authorize an operation. Collision resistance is limited to the 256 bit hash, as documented in decision 0023.
+* Core signs the hash with the context for ERC-1271 messages, which names the chain and the account, so the signature cannot authorize an operation or be used for another account. Collision resistance is limited to the 256 bit hash, as documented in decision 0023.
 * For accounts that are not deployed yet, the signature is wrapped as defined in ERC-6492, as recommended by WAL-006.
 
 ## Key rotation
@@ -98,9 +98,10 @@ sequenceDiagram
 1. The owner enters the phrase in the extension, the only place where it may be entered, as required by WAL-308.
 2. Core checks the version and the checksum and rejects phrases in other formats, as required by CORE-021.
 3. The owner sets a new password, and the extension writes a new vault.
-4. Core derives keys for increasing account indexes. The extension reads the state of each candidate address through a node endpoint or the key lookup of the Developer API, as allowed by API-002, until it finds no further accounts.
+4. Core derives the key commitments for increasing account and key indexes. The extension finds the accounts that announced these commitments in their key events, through a node endpoint or the key lookup of the Developer API, as allowed by API-002.
+5. The extension accepts an account only after it reads the current commitment from the account itself, as set in [decision 0036](../decisions/0036-account-discovery.md).
 
-The rule for when the search stops is set in the wallet design later in phase 1.
+This also finds accounts that were recovered or that registered a recovery key at creation, whose addresses cannot be computed from the phrase. The procedure is defined in [account keys](../specs/account-keys.md#discovery). The rule for when the search stops is set in the wallet design later in phase 1.
 
 ## Recovery with the recovery key
 
@@ -128,7 +129,7 @@ sequenceDiagram
   end
 ```
 
-1. The request names the account, the chain, the recovery counter of the account and the new public keys. It is signed with the recovery key of [decision 0011](../decisions/0011-recovery.md). Its exact content and encoding are specified later in phase 1.
+1. The request names the account, the chain, the recovery counter of the account and the new public keys. It is signed with the recovery key of [decision 0011](../decisions/0011-recovery.md). Its format is defined in [recovery request](../specs/recovery-request.md).
 2. The signature has 16,224 bytes and does not fit into a user operation of the canonical mempool. Any party submits it as a regular transaction. Verification needs about 25.7 million gas, below the limit of 32 million, as measured for [decision 0027](../decisions/0027-recovery-parameters.md).
 3. The delay of the account applies, between 3 and 30 days, as required by WAL-012.
 4. A pending request is visible on chain, and a wallet that holds the current keys warns about it, as required by WAL-011.

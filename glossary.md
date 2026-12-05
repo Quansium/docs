@@ -19,6 +19,7 @@
 | Hedged signing | Signing mode of ML-DSA and SLH-DSA that mixes fresh randomness into the signature. |
 | Hybrid signature | Combination of a classical and a post-quantum signature that is valid only if both are valid. |
 | HyperEVM | Parent chain to which Elysium settles. Chain ID 999 on mainnet and 998 on testnet. |
+| Key commitment | SHA-256 value through which an account stores its account key, see the [account keys](specs/account-keys.md) specification. |
 | Master secret | Root secret from which account keys are derived. |
 | ML-DSA | Module-lattice digital signature algorithm defined in FIPS 204. |
 | ML-KEM | Module-lattice key encapsulation mechanism defined in FIPS 203. |

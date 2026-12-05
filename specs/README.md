@@ -1,0 +1,48 @@
+# Specifications
+
+This section defines byte formats that independent implementations must reproduce exactly. The [architecture](../architecture/README.md) describes structure and behavior. The [decision records](../decisions/README.md) give the reasons.
+
+| Specification | Content | Status |
+| --- | --- | --- |
+| [Account signatures](account-signatures.md) | Contexts, encoding of user operations and messages, signature field, verification | Draft |
+| [Account keys](account-keys.md) | Expanded ML-DSA-65 key, key commitment, recovery key, address of an account, key event, discovery | Draft |
+| [Recovery request](recovery-request.md) | Content, encoding, signing and verification of a recovery request | Draft |
+
+Formats of key derivation, the backup phrase, the vault and the stored recovery key are added later in phase 1.
+
+## Status
+
+* **Draft.** The format is designed but not yet implemented. It can change without a new version.
+* **Stable.** Core implements the format, and test vectors are published. A change requires a new version.
+
+Test vectors are produced with Core in phase 2 and checked with an independent implementation, as required by CORE-303.
+
+## Conventions
+
+The key words MUST, MUST NOT, SHOULD and MAY are to be interpreted as described in [BCP 14](https://www.rfc-editor.org/info/bcp14) when, and only when, they appear in capitals.
+
+| Notation | Meaning |
+| --- | --- |
+| `a \|\| b` | Concatenation of byte strings |
+| `u8(x)`, `u16(x)`, `u32(x)`, `u64(x)`, `u256(x)` | Unsigned integer `x` in 1, 2, 4, 8 or 32 bytes, big-endian |
+| `len(x)` | Length of the byte string `x` in bytes |
+| `"TEXT"` | The ASCII bytes of the text, without a terminator |
+| `x[i:j]` | Bytes of `x` from offset `i` up to, but not including, offset `j` |
+| `0x...` | Bytes in hexadecimal |
+
+* SHA-256 and SHA-512 are defined in [FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final). SHAKE256 is defined in [FIPS 202](https://csrc.nist.gov/pubs/fips/202/final).
+* An address is 20 bytes. A chain ID is the value returned by the `CHAINID` opcode.
+* Every format names its version, either in a version byte or in the last character of its label. Parsers MUST reject unknown versions, wrong lengths, trailing data and encodings that are not canonical, as required by CORE-014.
+
+## Labels
+
+Every label is unique across all formats. A new format or version gets a new label.
+
+| Label | Bytes | Hexadecimal | Used in |
+| --- | --- | --- | --- |
+| `"QUANSIUM-OPS-1"` | 14 | `0x5155414e5349554d2d4f50532d31` | Context of user operations that call execution functions |
+| `"QUANSIUM-CFG-1"` | 14 | `0x5155414e5349554d2d4346472d31` | Context of user operations that change the configuration |
+| `"QUANSIUM-MSG-1"` | 14 | `0x5155414e5349554d2d4d53472d31` | Context of ERC-1271 messages |
+| `"QUANSIUM-REC-1"` | 14 | `0x5155414e5349554d2d5245432d31` | Context of recovery requests |
+| `"QUANSIUM-KEY-1"` | 14 | `0x5155414e5349554d2d4b45592d31` | Account key commitment |
+| `"QUANSIUM-ACC-1"` | 14 | `0x5155414e5349554d2d4143432d31` | Salt of an account address |

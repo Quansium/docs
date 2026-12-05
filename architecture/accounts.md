@@ -1,6 +1,6 @@
 # Accounts and contracts
 
-This document describes the contracts of the wallet on Elysium and the bundler that submits their operations. It follows decisions [0032](../decisions/0032-entrypoint-version.md) to [0035](../decisions/0035-bundler.md) and the earlier decisions they build on. Byte formats, such as the encoding of operations and of recovery requests, are specified later in phase 1.
+This document describes the contracts of the wallet on Elysium and the bundler that submits their operations. It follows decisions [0032](../decisions/0032-entrypoint-version.md) to [0035](../decisions/0035-bundler.md) and the earlier decisions they build on. Byte formats are defined in the [specifications](../specs/README.md).
 
 ## Contracts
 
@@ -48,7 +48,7 @@ flowchart TB
 | Item | Content | Changed by |
 | --- | --- | --- |
 | Account key | Commitment to the expanded ML-DSA-65 key and to the P-256 public key | Key rotation or completed recovery |
-| Recovery key | Commitment to the SLH-DSA-SHA2-192s public key, or none | Adding, replacing or removing the recovery key |
+| Recovery key | SLH-DSA-SHA2-192s public key of 48 bytes, or none | Adding, replacing or removing the recovery key |
 | Recovery counter | Number that each recovery request must contain | Cancelled or completed recovery, change of the recovery key |
 | Delay | Between 3 and 30 days, 7 days for new accounts | Completed change of the delay |
 | Pending recovery | New account key and the time from which it can be completed | Recovery request, cancellation, completion |
@@ -59,7 +59,8 @@ flowchart TB
 
 * The state is kept in a namespaced storage location as defined in [ERC-7201](https://eips.ethereum.org/EIPS/eip-7201). A new implementation reads the same location or migrates it during the upgrade.
 * All items can be read through view functions, and every change emits an event. The wallet uses them to warn about pending changes, as required by WAL-011.
-* The account stores commitments instead of the expanded ML-DSA-65 key. The key is supplied in calldata with every signature, as set in decision 0028. The commitments are specified later in phase 1.
+* Each new account key is announced by an event with its commitment as a topic, so a wallet can find the account from the backup phrase, as set in [decision 0036](../decisions/0036-account-discovery.md).
+* The account stores a SHA-256 commitment instead of the expanded ML-DSA-65 key and the P-256 key. Both keys are supplied with every signature, as set in decisions 0028 and [0039](../decisions/0039-key-commitment.md). The formats are defined in [account keys](../specs/account-keys.md).
 
 ## Functions
 
@@ -97,11 +98,11 @@ sequenceDiagram
 
 1. The account accepts the call only from the EntryPoint.
 2. The signature field holds the expanded ML-DSA-65 key and the composite signature. The account rejects a key that does not match its commitment.
-3. The account encodes the operation as `M`, including the chain ID and the account, and computes `M'` of RFC 10073 with the context of the purpose, as set in [decision 0023](../decisions/0023-composite-signature.md). The encoding and its relation to the operation hash of the EntryPoint are specified later in phase 1.
+3. The account encodes the whole operation as `M` and computes `M'` of RFC 10073 with the context of the purpose, which also names the chain and the account, as set in decisions [0023](../decisions/0023-composite-signature.md), [0037](../decisions/0037-operation-encoding.md) and [0038](../decisions/0038-signature-context.md). The encoding is defined in [account signatures](../specs/account-signatures.md).
 4. Both components must be valid. If a signature is not valid, the account returns the failure value of ERC-4337 instead of reverting. Other errors revert.
-5. The account pays the missing funds for gas to the EntryPoint in HYPE, as required by WAL-104. No paymaster is used in the first release. The encoding must allow one to be added later.
+5. The account pays the missing funds for gas to the EntryPoint in HYPE, as required by WAL-104. No paymaster is used in the first release. The encoding leaves out the signature of a paymaster in the same way as the EntryPoint, so one can be added later.
 
-Validation and calldata cost about 1.76 million gas, as stated in decision 0022.
+Validation and calldata cost about 1.76 million gas, as stated in decision 0022. Each 128 bytes of the encoded operation add about 52,400 gas, as stated in decision 0037.
 
 ## Configuration changes
 
@@ -133,7 +134,7 @@ stateDiagram-v2
   ready --> none: Completion by any party
 ```
 
-* The request contains the account, the chain ID, the recovery counter and the new account key. It is signed with the recovery key, as set in [decision 0011](../decisions/0011-recovery.md).
+* The request contains the account, the chain ID, the recovery counter and the new account key. It is signed with the recovery key, as set in [decision 0011](../decisions/0011-recovery.md). The format is defined in [recovery request](../specs/recovery-request.md).
 * Any party submits it as a regular transaction. Verification costs about 25.7 million gas, below the limit of 32 million gas per transaction, as measured for [decision 0027](../decisions/0027-recovery-parameters.md).
 * The account rejects the request if it has no recovery key, if a request is already pending, if the counter does not match or if the signature is not valid.
 * The recovery key cannot authorize anything else.
@@ -162,7 +163,7 @@ stateDiagram-v2
 
 ## Deployment of accounts
 
-* The factory deploys the proxy with `CREATE2`. The address depends on the factory, the implementation and the initial settings, which are the account key and the optional recovery key, as required by WAL-009. The proxy is created and initialized in the same call, so it cannot be initialized with other values.
+* The factory deploys the proxy with `CREATE2`. The address depends on the factory, the implementation and the initial settings, which are the account key and the optional recovery key, as required by WAL-009. The computation is defined in [account keys](../specs/account-keys.md#address-of-an-account). The proxy is created and initialized in the same call, so it cannot be initialized with other values.
 * The first user operation carries the call to the factory in its `initCode`. The EntryPoint 0.9 ignores it if the account already exists.
 * Any party can call the factory. For an existing account, the call returns the address and changes nothing.
 * Before deployment, the address can receive HYPE and tokens. Message signatures for it are wrapped as defined in [ERC-6492](https://eips.ethereum.org/EIPS/eip-6492), as recommended by WAL-006.
@@ -171,7 +172,7 @@ The gas of deployment is measured in phase 4.
 
 ## Message signatures
 
-* `isValidSignature` checks a composite signature over the 32 byte hash supplied by the caller, with the purpose for messages. The signature field holds the expanded key and the composite signature, as for operations.
+* `isValidSignature` checks a composite signature over the 32 byte hash supplied by the caller, with the purpose for messages. Its context names the chain and the account. The signature field holds the expanded key and the composite signature, as for operations.
 * The check costs about as much gas as the validation of an operation. Applications that call it with a gas allowance below this cost reject Quansium signatures. This is part of the known limitations in the [wallet requirements](../requirements/wallet.md).
 
 ## Bundler
@@ -195,7 +196,7 @@ flowchart LR
 | Threat | How the design responds |
 | --- | --- |
 | THR-104, weaker path | Validation always checks both components. Configuration functions are reachable only with the purpose for configuration changes. |
-| THR-105, replay | The encoding covers the chain and the account, each purpose has its own context, and the EntryPoint checks nonces. Recovery requests contain the chain, the account and the recovery counter. |
+| THR-105, replay | The context of each signature names its purpose, chain and account, and the EntryPoint checks nonces. Recovery requests contain the chain, the account and the recovery counter. |
 | THR-106, other keys at the address | The address commits to the implementation and the initial settings. |
 | THR-107, deceptive upgrade | Upgrades take effect after the delay, can be cancelled and are held back while a recovery request is pending. |
 | THR-108, stolen recovery key | The owner cancels the request or changes the recovery key during the delay. |
@@ -211,7 +212,7 @@ flowchart LR
 
 | Point | Settled in |
 | --- | --- |
-| Encoding of operations, purposes, commitments and recovery requests | Phase 1 |
+| Function identifiers of the account interface | Contracts in phase 4 |
 | Own node or a provider for tracing, hosting of the bundler | Phase 1 |
 | Selected bundler, its limits and admission rules | Trial at the start of phase 4 |
 | Gas of deployment and of complete operations through the EntryPoint | Measurements in phase 4 |

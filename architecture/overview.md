@@ -170,17 +170,17 @@ flowchart TB
 
 | Key | Algorithm | Origin | Stored | Authorizes |
 | --- | --- | --- | --- | --- |
-| Account key | ML-DSA-65 with ECDSA P-256 as in RFC 10073 | Derived from the master secret per chain, account and key index, see [decision 0024](../decisions/0024-key-derivation.md) | Master secret in the vault and in the backup phrase. Public keys in the account. | Operations, ERC-1271 messages and changes of keys, settings and code |
+| Account key | ML-DSA-65 with ECDSA P-256 as in RFC 10073 | Derived from the master secret per chain, account and key index, see [decision 0024](../decisions/0024-key-derivation.md) | Master secret in the vault and in the backup phrase. A commitment to the public keys in the account. | Operations, ERC-1271 messages and changes of keys, settings and code |
 | Recovery key | SLH-DSA-SHA2-192s | Independent entropy, see [decision 0011](../decisions/0011-recovery.md) | Offline. Format and medium are set in the wallet design. | Replacement of account keys after the delay only |
 | Encryption keys | Set in phase 5 | Derived under their own purposes, see [decision 0029](../decisions/0029-hybrid-key-encapsulation.md) | Not stored, derived from the master secret when needed | Access to private notes |
 | Bundler key | ECDSA secp256k1 | Project infrastructure | Secret manager | Payment of gas for submitted operations. Its loss affects only the funds of the bundler, see THR-308. |
 
-Each signature with the account key names its purpose in the context of RFC 10073, so a signature for one purpose cannot be used for another, as set in decision 0023. The values are specified later in phase 1.
+Each signature with the account key names its purpose in the context of RFC 10073, so a signature for one purpose cannot be used for another, as set in decision 0023. The context also names the chain and the account, as set in [decision 0038](../decisions/0038-signature-context.md). The values are defined in [account signatures](../specs/account-signatures.md).
 
 ## Open points
 
 | Point | Settled in |
 | --- | --- |
-| Byte formats of operations, recovery requests, key commitments, derivation labels, backup phrase, vault and recovery key | Phase 1 |
+| Byte formats of key derivation, backup phrase, vault and stored recovery key | Phase 1 |
 | Structure of Core and the SDK | Phase 1 |
 | Extension design, storage of the recovery key, hosting, own node, privacy boundaries | Phase 1 |

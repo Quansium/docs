@@ -38,6 +38,10 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0033](0033-account-structure.md) | Build a minimal upgradeable account without modules | Accepted |
 | [0034](0034-pending-changes.md) | Give recovery priority over other pending changes | Accepted |
 | [0035](0035-bundler.md) | Operate an existing open source bundler | Accepted |
+| [0036](0036-account-discovery.md) | Find accounts through events with the key commitment | Accepted |
+| [0037](0037-operation-encoding.md) | Sign the whole user operation | Accepted |
+| [0038](0038-signature-context.md) | Name the purpose, chain and account in the signature context | Accepted |
+| [0039](0039-key-commitment.md) | Commit to account keys with SHA-256 | Accepted |
 
 ## Statuses
 
