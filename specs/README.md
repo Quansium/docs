@@ -16,7 +16,7 @@ This section defines byte formats that independent implementations must reproduc
 * **Draft.** The format is designed but not yet implemented. It can change without a new version.
 * **Stable.** Core implements the format, and test vectors are published. A change requires a new version.
 
-Test vectors are produced with Core in phase 2 and checked with an independent implementation, as required by CORE-303.
+Test vectors are produced with Core in phase 2 and checked with the reference implementation in Python of [decision 0045](../decisions/0045-reference-implementation.md), as required by CORE-303. Their files are described in [Core and SDK](../architecture/core.md#test-vectors-of-the-project).
 
 ## Conventions
 

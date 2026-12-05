@@ -1,6 +1,6 @@
 # Core and SDK
 
-This document describes how Core and the SDK are built: crates, the boundary between WebAssembly and TypeScript, sessions, backends, randomness and errors. It follows decisions [0042](../decisions/0042-core-crates.md) to [0044](../decisions/0044-session-handles.md) and the earlier decisions they build on. The formats that Core implements are defined in the [specifications](../specs/README.md).
+This document describes how Core and the SDK are built, verified and released: crates, the boundary between WebAssembly and TypeScript, sessions, backends, randomness, errors, tests and publication. It follows decisions [0042](../decisions/0042-core-crates.md) to [0047](../decisions/0047-release-publication.md) and the earlier decisions they build on. The formats that Core implements are defined in the [specifications](../specs/README.md).
 
 ## Crates and packages
 
@@ -151,10 +151,103 @@ No function returns the master secret, the recovery secret or a private key.
 | `unsafe` code | `#![forbid(unsafe_code)]` in every crate except the boundary module of `quansium-wasm` |
 | Documentation | `#![deny(missing_docs)]`, as required by CORE-205 |
 
+## Verification
+
+| Check | Where it runs | Requirement |
+| --- | --- | --- |
+| NIST ACVP vectors | Continuous integration | CORE-301 |
+| Wycheproof vectors | Continuous integration | CORE-302 |
+| Vectors of RFC 10073 | Continuous integration | CORE-019 |
+| Differential tests against the crates not selected in decision 0031 | Continuous integration | CORE-303 |
+| Test vectors of the project, checked by the reference implementation | Continuous integration | CORE-303 |
+| Fuzzing of every parser of untrusted input | Short runs in each pull request, long runs every week | CORE-304, CORE-105 |
+| Tests natively, in browser engines and in Node.js | Continuous integration | CORE-305, CORE-202 |
+| Timing tests | Dedicated computer, before every release and after every change of a dependency | CORE-306 |
+| Line coverage of project code | Continuous integration | Success criteria of the Core requirements |
+| Advisories, licenses and sources of dependencies | Continuous integration | GEN-002 |
+
+### Test vectors of the project
+
+* Each specification has its own file of test vectors in JSON in `core/vectors`, named after the specification and its version. A file contains valid cases with their outputs and cases that must be rejected.
+* Core produces the vectors with fixed inputs in place of random values, through code of the tests that is not part of the public interface.
+* The reference implementation in Python in `core/reference` checks every vector, as set in [decision 0045](../decisions/0045-reference-implementation.md). It is written from the specifications and uses other libraries than Core.
+* The tests of the TypeScript package use the same files. The `contracts` repository uses copies from a release of Core, checked by SHA-256.
+* A specification becomes Stable when its vectors are published with a release of Core, as described in the [specifications](../specs/README.md#status).
+
+### External vectors and differential tests
+
+* The vectors of NIST ACVP, Wycheproof and RFC 10073 are kept in the repository at pinned commits and checked by SHA-256 before use, so the tests run without network access.
+* Differential tests send the same inputs to the backend of Core and to the crates that were not selected in [decision 0031](../decisions/0031-cryptographic-libraries.md), with inputs from SHA-512 in counter mode, as in the [library evaluation](../research/library-evaluation.md).
+
+### Fuzzing
+
+* Fuzzing uses `cargo-fuzz` with a pinned nightly toolchain.
+* There is one target for each parser of untrusted input: the signature field, public keys, key events, recovery requests, phrases and the vault.
+* Each target checks that no input causes a panic. Where the format has an encoder, it also checks that every accepted input encodes back to the same bytes, as required by CORE-014.
+* Each pull request runs every target for a short time, and a scheduled workflow runs them longer every week. An input that caused a finding becomes a regression test.
+
+### Browsers and Node.js
+
+* Playwright runs the tests of the TypeScript package, including the test vectors, in Chromium, Firefox and WebKit.
+* The same tests run in every maintained LTS release of Node.js.
+* The supported browsers and their versions are set later in phase 1.
+
+### Timing
+
+* Timing tests run on a dedicated computer, as set in [decision 0046](../decisions/0046-timing-computer.md), natively and in WebAssembly in Node.js.
+* They follow the method of the [library evaluation](../research/library-evaluation.md) and extend its tests to the code of the project that handles secrets.
+* Results are added to the repository through a pull request. A value above the threshold that repeats blocks the release.
+
+### Coverage and dependencies
+
+* `cargo-llvm-cov` measures the line coverage of project code against the target of 95 percent in the [Core requirements](../requirements/core.md#success-criteria).
+* `cargo-deny` checks advisories, licenses and sources of all crates. Lock files are committed, and the TypeScript package has no runtime dependencies.
+* Dependencies are updated by hand, and an update is merged only after the vectors and the differential tests pass, as set in decision 0031.
+
+## Releases
+
+```mermaid
+flowchart TD
+  tag[Version tag] --> a[Build of the module A]
+  tag --> b[Build of the module B]
+  tag --> t[Tests and vectors]
+  a --> c{Same SHA-256}
+  b --> c
+  c -->|No| x[Release stops]
+  c -->|Yes| w[Job in environment release waits]
+  t --> w
+  l[User builds the module locally and compares SHA-256] --> ap[Approval by the user]
+  w --> ap
+  ap --> cr[crates.io: quansium-verify, then quansium-core]
+  ap --> np[npm: package with provenance]
+  ap --> gh[GitHub release: notes, bill of materials, attestations]
+```
+
+* Releases are published from the public `core` repository through trusted publishing, after the approval of the user, as set in [decision 0047](../decisions/0047-release-publication.md).
+* No publication token is stored in GitHub or in the repository.
+* The release notes contain the SHA-256 of the WebAssembly module, as required by GEN-004.
+
+| Area | Rule |
+| --- | --- |
+| Versions | Semantic Versioning, as required by GEN-005. Both crates and the npm package share one version. |
+| Versions before the audit | 0.x |
+| Formats | The versions of formats are independent of the versions of packages. A changed format gets a new version in its specification. |
+| Reproducible build | Pinned toolchain, `--locked` and paths remapped with `--remap-path-prefix`, so the module does not depend on the directory of the build |
+| Comparison of builds | Two jobs of the workflow and the computer of the user, by SHA-256 of the module |
+| Signatures | Provenance on npm and artifact attestations for the module, the `.crate` files and the npm package |
+| Bill of materials | CycloneDX for the crates and the package, as required by GEN-003 |
+| Order of publication | `quansium-verify` before `quansium-core`, which depends on it |
+| Continuous integration | Actions pinned to a full commit hash, as set in [decision 0010](../decisions/0010-development-workflow.md). Each job gets only the permissions it needs, as required by GEN-006. Only the publication job may request a token for trusted publishing and attestations. |
+
+### First publication
+
+* The first publication takes place only after the test vectors exist and the `core` repository is public.
+* The accounts on crates.io and npm use security keys, as required by GEN-106, and access to them is documented, as required by GEN-110.
+* Both registries configure trusted publishing on an existing package. The user therefore publishes the first version of each package from their own computer, with a token that is limited to these packages, has the shortest available expiry and is revoked right after use.
+* npm expects the first publication through a new trusted publisher within two days of its configuration, so the configuration is made shortly before the next release.
+
 ## Open points
 
 | Point | Settled in |
 | --- | --- |
-| Test vectors, independent implementation of the formats, fuzzing, tests in browsers and timing tests | Phase 1 |
-| Reproducible builds, versioning and publication of the crates and the package | Phase 1 |
 | Where Core runs in the extension, the lifetime of an instance and the supported browsers | Phase 1 |

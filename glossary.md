@@ -27,10 +27,12 @@
 | Note | Record of value inside a shielded pool. |
 | Nullifier | Public value that marks a note as spent without revealing which note it is. |
 | Paymaster | ERC-4337 contract that pays for gas on behalf of an account. |
+| Provenance | Signed statement that names the repository, the commit and the workflow that built a package, see decision 0047. |
 | Quantum adversary | Adversary with a quantum computer able to break classical public key cryptography. |
 | Recovery key | Optional SLH-DSA key that can replace account keys after a delay. |
 | Recovery phrase | Sequence of 25 words that encodes the recovery secret, from which the recovery key is derived, see decision 0040. |
 | Recovery request | Message signed with the recovery key that names the new account key and starts the delay. |
+| Reference implementation | Implementation of the formats of the specifications in Python that checks the test vectors produced by Core, see decision 0045. |
 | Residual risk | Risk that remains after the listed requirements are met. |
 | Selective disclosure | Ability of a user to prove chosen facts about a private transaction to a chosen party. |
 | Sequencer | Operator that orders transactions on Elysium. |
@@ -39,6 +41,8 @@
 | SLH-DSA | Stateless hash-based digital signature algorithm defined in FIPS 205. |
 | Smart account | Account implemented as a contract with programmable validation. |
 | Stylus | Arbitrum environment that executes WebAssembly contracts next to the EVM. |
+| Test vector | Fixed input together with its expected output, used to check that an implementation follows a specification or a standard. |
+| Trusted publishing | Publication to a package registry from a workflow that proves its identity with a short-lived token instead of a stored credential, see decision 0047. |
 | User operation | ERC-4337 request describing an action of a smart account. |
 | Vault | Encrypted storage of the master secret inside the wallet extension, see the [vault](specs/vault.md) specification. |
 | Verifier | Contract that checks the post-quantum component of a signature for an account. |
