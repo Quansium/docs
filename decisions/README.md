@@ -24,6 +24,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0019](0019-account-upgrades.md) | Allow delayed upgrades of accounts by their owner | Accepted |
 | [0020](0020-security-level.md) | Require NIST security category 3 | Accepted |
 | [0021](0021-project-as-adversary.md) | Treat the project as a possible adversary | Accepted |
+| [0022](0022-verifier-strategy.md) | Verify in Solidity first and keep Stylus as a replacement | Accepted |
 
 ## Statuses
 
