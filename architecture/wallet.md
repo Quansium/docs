@@ -145,6 +145,7 @@ A candidate becomes an account of the wallet only if all of these checks pass:
 | Bundler | The user. The default is the bundler of the project. | Network address of the user, signed user operations and their accounts |
 | WalletConnect relay | The user, when connecting an application through WalletConnect | Checked at the integration in phase 4 |
 
+* The first release does not use the Developer API, as set in [decision 0054](../decisions/0054-wallet-without-api.md).
 * The wallet sends no telemetry, as required by GEN-201.
 * The list is part of the documentation for users, as required by GEN-204. Endpoints can link the network address of a user with accounts, as stated by THR-214.
 
@@ -174,5 +175,4 @@ A candidate becomes an account of the wallet only if all of these checks pass:
 | How `eth_sendTransaction` of applications maps to user operations and which hash is returned | Wallet in phase 4 |
 | Integration of WalletConnect and the data its relay receives | Wallet in phase 4 |
 | Minimum versions of the supported browsers | Wallet in phase 4 |
-| Use of the Developer API by the wallet | Phase 1 |
 | Firefox and Safari | After the first release |

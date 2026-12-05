@@ -34,7 +34,7 @@ The Developer API offers hosted access to functions that do not need secret keys
 | --- | --- |
 | API-201 | The API MUST store only the data needed for access control, limits, billing and security. |
 | API-202 | Request contents MUST NOT be stored after the response, except where a client explicitly enables it. |
-| API-203 | Security logs MUST have a documented retention period. The target is 30 days, **proposed**. |
+| API-203 | Security logs MUST have a documented retention period. The period is 30 days, as set in the [API design](../architecture/api.md#data-and-logs). |
 | API-204 | Personal data MUST NOT be collected before a legal entity is responsible for it. |
 
 ## Commercial

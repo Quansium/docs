@@ -1,6 +1,6 @@
 # 0035. Operate an existing open source bundler
 
-* Status: Accepted
+* Status: Accepted, amended by [0052](0052-bundler-without-tracing.md)
 * Date: 2026-12-03
 
 ## Context
