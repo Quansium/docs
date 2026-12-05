@@ -1,6 +1,6 @@
 # 0006. License Core and the SDK under Apache-2.0
 
-* Status: Accepted
+* Status: Accepted, amended by [0060](0060-documentation-license.md) and [0061](0061-contracts-license.md)
 * Date: 2026-12-01
 
 ## Context
