@@ -89,6 +89,7 @@ The proof system is selected in phase 5 against these criteria:
 * Verification fits into one transaction on Elysium.
 * Creation of a proof in a browser on the reference device stays usable.
 * No trusted setup is preferred, as recommended by PRV-108.
+* Libraries used by the client and the prover have licenses that allow their distribution within the proprietary wallet, as set in [decision 0062](../decisions/0062-privacy-license.md).
 
 If the selected system has only classical soundness, the documentation states it, the limit on total value applies and a migration to a system with post-quantum soundness is defined, as required by PRV-106, PRV-107 and PRV-110.
 
@@ -130,4 +131,4 @@ If the selected system has only classical soundness, the documentation states it
 | Path for moving funds to a new pool without permission | Phase 5 |
 | Format of disclosures | Phase 5 |
 | Measures against misuse | Start of phase 5, after the legal review |
-| License of the `privacy` repository | Phase 1 |
+| License of the `privacy` repository | Start of phase 5, as set in decision 0062 |

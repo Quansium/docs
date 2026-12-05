@@ -45,6 +45,10 @@ A decision that affects security, public interfaces, dependencies, licensing or 
 * Link factual claims to primary sources. For measurements, state the method, environment and date.
 * Describe security properties precisely. Avoid absolute claims.
 
+## Licensing
+
+Contributions are accepted under the licenses of this repository, as set in [decision 0060](decisions/0060-documentation-license.md).
+
 ## Secrets
 
 Private keys, seed phrases, access tokens and personal data never enter a repository, including test fixtures that resemble production values. A leaked secret is revoked first and removed second.

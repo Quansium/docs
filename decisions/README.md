@@ -9,7 +9,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0003](0003-independent-project.md) | Operate as an independent project | Accepted |
 | [0004](0004-proven-implementations.md) | Build Core on proven implementations | Accepted |
 | [0005](0005-repository-structure.md) | Use separate repositories | Accepted, amended by 0030 |
-| [0006](0006-licensing.md) | License Core and the SDK under Apache-2.0 | Accepted |
+| [0006](0006-licensing.md) | License Core and the SDK under Apache-2.0 | Accepted, amended by 0060 and 0061 |
 | [0007](0007-hybrid-authorization.md) | Require hybrid account authorization | Accepted, amended by 0011 |
 | [0008](0008-no-key-custody.md) | Keep private keys out of the Developer API | Accepted |
 | [0009](0009-wallet-platforms.md) | Ship the wallet as a browser extension and web application | Superseded by 0018 |
@@ -61,6 +61,9 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0057](0057-pool-without-owner.md) | Deploy the shielded pool without an owner | Accepted |
 | [0058](0058-pool-transaction-submission.md) | Let any party submit transactions of the pool for a fee paid inside the pool | Accepted |
 | [0059](0059-encryption-in-phase-5.md) | Add encryption to Core together with the privacy module | Accepted |
+| [0060](0060-documentation-license.md) | License this repository under CC BY 4.0 and its code under Apache-2.0 | Accepted |
+| [0061](0061-contracts-license.md) | License the contracts under Apache-2.0 | Accepted |
+| [0062](0062-privacy-license.md) | Decide the license of the privacy module together with its proof system | Accepted |
 
 ## Statuses
 

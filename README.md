@@ -47,6 +47,7 @@ Quansium protects the authorization of user accounts and the data handled by its
 | [On-chain verification costs](research/verification-costs.md) | Measurements of signature verification on Elysium |
 | [Composite signature cost](research/composite-signature-cost.md) | Measurements of composite ML-DSA-65 and ECDSA P-256 verification on Elysium |
 | [Decision records](decisions/README.md) | Accepted architecture decisions and their reasoning |
+| [Official channels](official-channels.md) | Channels that speak for Quansium and statements on tokens and keys |
 | [Glossary](glossary.md) | Terms used across the project |
 | [Contributing](CONTRIBUTING.md) | Workflow and writing conventions |
 | [Security policy](SECURITY.md) | Reporting vulnerabilities |
@@ -70,6 +71,8 @@ Quansium is an independent project. It is not affiliated with, endorsed by or sp
 
 The material in this repository is work in progress. It has not been independently audited and must not be relied on to protect assets.
 
-## Rights
+## License
 
-Copyright 2026 Quansium. All rights reserved. No license is granted for the contents of this repository at this stage.
+Text, tables and diagrams in this repository are licensed under [CC BY 4.0](LICENSE). Configuration files and code samples in fenced code blocks, except diagrams, are licensed under the [Apache License 2.0](LICENSE-CODE). Quoted material of third parties keeps its own terms, as set in [decision 0060](decisions/0060-documentation-license.md).
+
+Copyright 2026 Quansium.
