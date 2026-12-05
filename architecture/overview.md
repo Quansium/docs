@@ -1,6 +1,6 @@
 # System overview
 
-This document shows the parts of Quansium, what each part is responsible for, where it runs and which keys exist. It follows the accepted decisions and does not add new ones. Points that are still open are named together with the part of phase 1 that settles them.
+This document shows the parts of Quansium, what each part is responsible for, where it runs and which keys exist. It follows the accepted decisions and does not add new ones. Points that are still open are listed in the design of each part, together with the phase that settles them.
 
 ## Context
 
