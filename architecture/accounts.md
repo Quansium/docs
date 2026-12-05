@@ -189,7 +189,7 @@ flowchart LR
 
 * The project operates an existing open source bundler with its own limits, as set in [decision 0035](../decisions/0035-bundler.md). The bundler is selected after a trial on Elysium testnet at the start of phase 4. Its configuration and deployment are kept in the `api` repository.
 * The limits accept the measured gas and size of Quansium operations. Admission rules that protect the bundler against expensive operations, see THR-111, are set during the trial.
-* The bundler needs a node that allows `debug_traceCall`. The public endpoints of Elysium require an access key for it. Whether the project runs its own node is decided later in phase 1.
+* The bundler runs without tracing and admits only Quansium accounts without a paymaster. It reaches Elysium through a node provider with an access key, as set in [decision 0052](../decisions/0052-bundler-without-tracing.md). Its operation is described in the [Developer API and infrastructure](api.md#bundler).
 * Without this bundler, the extension submits operations through another bundler chosen by the user, as required by WAL-107. Any externally owned account can also call `handleOps` of the EntryPoint directly. The EntryPoint 0.9 does not accept this call from a contract.
 
 ## Threats addressed
@@ -202,7 +202,7 @@ flowchart LR
 | THR-107, deceptive upgrade | Upgrades take effect after the delay, can be cancelled and are held back while a recovery request is pending. |
 | THR-108, stolen recovery key | The owner cancels the request or changes the recovery key during the delay. |
 | THR-109, stolen account key | Not addressed by the contracts. A holder of the account key can move assets and cancel recovery. The client measures of the threat model apply. |
-| THR-111, exhaustion of the bundler | Limits and admission rules of the bundler, set during the trial. |
+| THR-111, exhaustion of the bundler | Admission only for Quansium accounts without a paymaster, as set in decision 0052, and limits of the bundler, set during the trial. |
 
 ## Known limitations
 
@@ -215,6 +215,5 @@ flowchart LR
 | Point | Settled in |
 | --- | --- |
 | Function identifiers of the account interface | Contracts in phase 4 |
-| Own node or a provider for tracing, hosting of the bundler | Phase 1 |
 | Selected bundler, its limits and admission rules | Trial at the start of phase 4 |
 | Gas of deployment and of complete operations through the EntryPoint | Measurements in phase 4 |

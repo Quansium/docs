@@ -37,7 +37,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0032](0032-entrypoint-version.md) | Use version 0.9 of the ERC-4337 EntryPoint | Accepted |
 | [0033](0033-account-structure.md) | Build a minimal upgradeable account without modules | Accepted |
 | [0034](0034-pending-changes.md) | Give recovery priority over other pending changes | Accepted |
-| [0035](0035-bundler.md) | Operate an existing open source bundler | Accepted |
+| [0035](0035-bundler.md) | Operate an existing open source bundler | Accepted, amended by 0052 |
 | [0036](0036-account-discovery.md) | Find accounts through events with the key commitment | Accepted |
 | [0037](0037-operation-encoding.md) | Sign the whole user operation | Accepted |
 | [0038](0038-signature-context.md) | Name the purpose, chain and account in the signature context | Accepted |
@@ -54,6 +54,9 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0049](0049-supported-browsers.md) | Support browsers based on Chromium in the first wallet release | Accepted |
 | [0050](0050-discovery-stop-rule.md) | Stop the search for accounts after 20 unused account indexes | Accepted |
 | [0051](0051-recovery-phrase-handling.md) | Create the recovery phrase in the extension and keep it on paper | Accepted |
+| [0052](0052-bundler-without-tracing.md) | Run the bundler without tracing and admit only Quansium accounts | Accepted |
+| [0053](0053-hosting-in-the-eu.md) | Host the Developer API and the bundler with a provider in the EU | Accepted |
+| [0054](0054-wallet-without-api.md) | Keep the Developer API out of the first wallet release | Accepted |
 
 ## Statuses
 

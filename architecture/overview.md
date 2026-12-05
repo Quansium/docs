@@ -148,7 +148,7 @@ flowchart LR
 | Third parties | Node endpoints and other bundlers | Contacted services are listed with the data they receive, see GEN-204 |
 | Elysium | Contracts of Quansium and the EntryPoint | No personal data written by project services, see GEN-203 |
 
-Hosting location and whether the project operates its own Elysium node are set later in phase 1. The bundler needs a node that allows tracing, as described in [accounts and contracts](accounts.md#bundler).
+The Developer API and the bundler run with a provider in the EU and reach Elysium through a node provider, as described in [Developer API and infrastructure](api.md).
 
 ## Keys
 
@@ -186,5 +186,4 @@ The derivation of keys, the two phrases and the vault are specified in [key deri
 
 | Point | Settled in |
 | --- | --- |
-| Hosting, own node, services of the Developer API and their use by the wallet | Phase 1 |
 | Boundaries of the privacy module | Phase 1 |

@@ -35,7 +35,7 @@ sequenceDiagram
   participant App as Application
   participant Ext as Extension
   participant Core as Core
-  participant Prep as Node endpoint or Developer API
+  participant Prep as Node endpoint
   participant Bundler as Bundler
   participant Entry as EntryPoint
   participant Account as Account
@@ -58,7 +58,7 @@ sequenceDiagram
 ```
 
 1. The extension decodes the request and shows the operation, the expected balance changes and full addresses, as required by WAL-201 to WAL-206.
-2. The operation is prepared by the extension through the node endpoint or by the Developer API, as allowed by API-004. In both cases Core encodes the operation on the device, and the extension signs only what the owner confirmed, as required by WAL-205, WAL-207 and API-103.
+2. The extension prepares the operation through the node endpoint. The first release of the wallet does not use the Developer API, as set in [decision 0054](../decisions/0054-wallet-without-api.md). Other clients can prepare operations through it, as allowed by API-004. In every case Core encodes the operation on the device, and the extension signs only what the owner confirmed, as required by WAL-205, WAL-207 and API-103.
 3. Core signs with the context for operations and verifies the signature before it releases it, as required by CORE-109.
 4. The account computes `M'` of RFC 10073 from the whole operation and checks both components, as set in decisions [0023](../decisions/0023-composite-signature.md) and [0037](../decisions/0037-operation-encoding.md). The encoding is defined in [account signatures](../specs/account-signatures.md).
 5. Verification and calldata cost about 1.76 million gas, as stated in [decision 0022](../decisions/0022-verifier-strategy.md). The account pays in HYPE, as required by WAL-104.
@@ -98,7 +98,7 @@ sequenceDiagram
 1. The owner enters the phrase in the extension, the only place where it may be entered, as required by WAL-308.
 2. Core checks the version and the checksum and rejects phrases in other formats, as required by CORE-021. A recovery phrase is recognized and refused, as set in [decision 0040](../decisions/0040-recovery-phrase.md).
 3. The owner sets a new password, and the extension writes a new vault.
-4. Core derives the key commitments for increasing account and key indexes. The extension finds the accounts that announced these commitments in their key events, through a node endpoint or the key lookup of the Developer API, as allowed by API-002.
+4. Core derives the key commitments for increasing account and key indexes. The extension finds the accounts that announced these commitments in their key events, through the node endpoint chosen by the owner. The key lookup of the Developer API offers the same search to other clients, as allowed by API-002.
 5. The extension accepts an account only after it reads the current commitment from the account itself, as set in [decision 0036](../decisions/0036-account-discovery.md).
 
 This also finds accounts that were recovered or that registered a recovery key at creation, whose addresses cannot be computed from the phrase. An account that has a recovery key in its initial settings and is not deployed yet is found only with both phrases. The procedure is defined in [account keys](../specs/account-keys.md#discovery). The search stops after 20 consecutive unused account indexes, as set in [decision 0050](../decisions/0050-discovery-stop-rule.md) and described in the [wallet design](wallet.md#restoration-of-accounts).
