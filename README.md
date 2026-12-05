@@ -63,7 +63,7 @@ Quansium protects the authorization of user accounts and the data handled by its
 | 5. Privacy | Private transfer mechanisms integrated with the wallet |
 | 6. Audits and growth | Independent audits, production rollout and further research |
 
-The project is in phase 1.
+Phase 1 was finished on 5 December 2026. The project is in phase 2.
 
 ## Disclaimer
 

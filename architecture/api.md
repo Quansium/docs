@@ -135,5 +135,5 @@ flowchart LR
 | Provider of the hosting | Start of phase 3 |
 | Values of the limits of the API | Measurements in phase 3 |
 | Network addresses in security logs | Data protection impact assessment in phase 3 |
-| Public operation of the services | When the company exists |
-| Own node of Elysium | When the chain owner publishes the configuration of a node |
+| Public operation of the services | Phase 3 or later, when the company exists |
+| Own node of Elysium | Phase 3 or later, when the chain owner publishes the configuration of a node |
