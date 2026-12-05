@@ -1,7 +1,7 @@
 # Threat model
 
-* Version: 1
-* Date: 2026-12-01
+* Version: 2
+* Date: 2026-12-05
 * Scope: first releases of Core, Developer API, Wallet and Privacy
 
 ## Method
@@ -26,7 +26,7 @@ Residual risk is rated after the listed requirements are met:
 | AST-04 | Private balances and transaction history | User |
 | AST-05 | Disclosure keys and proofs | User |
 | AST-06 | Integrity of released software and contracts | Project |
-| AST-07 | Release, repository, store and domain credentials | Project |
+| AST-07 | Release, repository, registry, store, domain and channel credentials | Project |
 | AST-08 | Availability of services | Project |
 | AST-09 | Data of API clients | API client |
 
@@ -152,6 +152,7 @@ flowchart LR
 | THR-212 | The companion application is replaced by a malicious version. | ADV-05 | WAL-307, WAL-201 | Medium, limited to deceptive requests |
 | THR-213 | A website or another extension reaches key material. | ADV-02 | WAL-304, WAL-305 | Low |
 | THR-214 | Endpoints link the network address of a user with accounts. | ADV-01, ADV-04 | GEN-201, GEN-204, WAL-107 | Medium |
+| THR-215 | Crafted input stops Core or exhausts its memory. | ADV-02, ADV-04 | CORE-014, CORE-105, CORE-304 | Low |
 
 ## Threats to the API and bundler
 
@@ -186,13 +187,14 @@ flowchart LR
 
 | ID | Threat | Adversary | Addressed by | Residual |
 | --- | --- | --- | --- | --- |
-| THR-501 | Repository or store accounts are taken over. | ADV-03, ADV-05 | GEN-001, GEN-106 | Medium |
+| THR-501 | Accounts of the project for repositories, registries, stores, domains or channels are taken over. | ADV-03, ADV-05 | GEN-001, GEN-106 | Medium |
 | THR-502 | Signing keys for commits or releases are stolen. | ADV-06, ADV-08 | GEN-104, GEN-107 | Medium |
 | THR-503 | The domain or website is taken over. | ADV-03 | GEN-108 | Medium |
 | THR-504 | Users rely on protection that does not exist. | ADV-03 | GEN-301, GEN-302, GEN-303 | Medium |
-| THR-505 | A false wallet, token or channel impersonates the project. | ADV-03 | GEN-109 | High |
+| THR-505 | A false wallet, package, token or channel impersonates the project. | ADV-03 | GEN-109 | High |
 | THR-506 | Release credentials are lost or held by one person only. | ADV-05, ADV-12 | GEN-110 | Medium |
 | THR-507 | A vulnerability becomes public before a fix exists. | ADV-01 | GEN-102, GEN-103 | Medium |
+| THR-508 | A malicious or altered version of Core is published to crates.io or npm. | ADV-05, ADV-06 | GEN-003, GEN-004, GEN-106, GEN-107 | Medium |
 
 ## Use of cryptography under quantum attack
 
@@ -206,6 +208,7 @@ flowchart LR
 | Operation hashes and addresses | Keccak-256 | Keccak-256 | Reduced margin, see decision 0020 |
 | Transport to services | Elliptic curve key agreement | ML-KEM where supported | Confidentiality depends on the client and service |
 | Bundler transactions | secp256k1 | None | Bundler funds at risk |
+| Signatures of commits and releases | Ed25519 and ECDSA P-256 | None | Signatures can be forged. Hashes recorded earlier, in lock files and release notes, still identify genuine releases. |
 | Elysium, bridges, parent chain | secp256k1 and BLS | None | See [network trust](network-trust.md) |
 
 ## Residual risks
@@ -213,7 +216,7 @@ flowchart LR
 These risks remain after all requirements are met. They are communicated to users where they affect them.
 
 1. Elysium, its bridges and its parent chain rely on classical signatures and on a small group of operators.
-2. Theft of both account keys gives full control. Recovery does not help in this case.
+2. Theft of both account keys gives full control. Recovery does not help in this case. Limits on transfers are not part of the first release and remain a candidate for a later one, as set in [decision 0033](../decisions/0033-account-structure.md).
 3. A malicious extension update can reach users before it is detected.
 4. Malware on an unlocked device can use the wallet.
 5. Deposits and withdrawals of the shielded pool can be correlated.
@@ -222,6 +225,15 @@ These risks remain after all requirements are met. They are communicated to user
 
 ## Open questions
 
-* Can approval of sensitive operations be moved to a second factor, such as WebAuthn, without weakening the hybrid requirement?
-* Should accounts support optional limits for transfers, so that theft of both keys does not lead to immediate loss?
-* How are users of unattended accounts notified of pending recovery or upgrades without collecting personal data?
+| Question | Settled in |
+| --- | --- |
+| Can approval of sensitive operations be moved to a second factor, such as WebAuthn, without weakening the hybrid requirement? | Wallet in phase 4 |
+| How are users of unattended accounts notified of pending recovery or upgrades without collecting personal data? | Wallet in phase 4 |
+
+## Reviews
+
+The model is reviewed at the start of each phase and after each relevant change, as required by GEN-101.
+
+| Date | Occasion | Changes |
+| --- | --- | --- |
+| 2026-12-05 | Start of phase 2 | THR-215 and THR-508 added for crafted input to Core and for releases of Core in registries. AST-07, THR-501 and THR-505 extended to registries, packages and channels. Signatures of commits and releases added to the use of cryptography. The question on limits for transfers moved to the residual risks, as set in decision 0033. |
