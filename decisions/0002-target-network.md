@@ -39,7 +39,7 @@ Quansium targets the Elysium network by Kinetiq. Development and measurements us
 
 * Tooling must define chains 99901 and 99801 explicitly. The `elysiumTestnet` definition shipped in viem refers to the Vulcan Forged network and must not be used.
 * Post-quantum verification must be performed by a contract, because no native precompile is available.
-* Stylus and Solidity are both candidates for the verifier. The reported Stylus version is not proof that deployment works, so this must be confirmed on testnet.
+* Stylus and Solidity are both candidates for the verifier. The reported Stylus version is not proof that deployment works, so this must be confirmed on testnet. Correction: activation of Stylus programs was found to be disabled, see [verification costs](../research/verification-costs.md).
 * A bundler has to be obtained from a provider or operated by the project.
 * Network trust assumptions become part of the threat model.
 
