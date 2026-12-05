@@ -44,6 +44,9 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0039](0039-key-commitment.md) | Commit to account keys with SHA-256 | Accepted |
 | [0040](0040-recovery-phrase.md) | Keep the recovery key as a recovery phrase | Accepted |
 | [0041](0041-recovery-key-event.md) | Announce the recovery key in an event | Accepted |
+| [0042](0042-core-crates.md) | Split Core into a verification crate and a signing crate | Accepted |
+| [0043](0043-webassembly-interface.md) | Connect WebAssembly and TypeScript through an own interface | Accepted |
+| [0044](0044-session-handles.md) | Keep unlocked secrets inside the WebAssembly instance | Accepted |
 
 ## Statuses
 
