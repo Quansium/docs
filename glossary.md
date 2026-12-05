@@ -3,6 +3,7 @@
 | Term | Meaning |
 | --- | --- |
 | Account factory | Contract that deploys accounts at addresses determined by their initial keys and settings. |
+| Account implementation | Contract that holds the code of accounts. Each account is a proxy that delegates to it. |
 | ADR | Architecture decision record. A short document describing one decision, its context and consequences. |
 | Anonymity set | Group of users or notes among which a private transfer cannot be told apart. |
 | AnyTrust | Arbitrum data availability model in which transaction data is kept off chain and a certificate is posted to the parent chain. |
@@ -27,6 +28,7 @@
 | Paymaster | ERC-4337 contract that pays for gas on behalf of an account. |
 | Quantum adversary | Adversary with a quantum computer able to break classical public key cryptography. |
 | Recovery key | Optional SLH-DSA key that can replace account keys after a delay. |
+| Recovery request | Message signed with the recovery key that names the new account key and starts the delay. |
 | Residual risk | Risk that remains after the listed requirements are met. |
 | Selective disclosure | Ability of a user to prove chosen facts about a private transaction to a chosen party. |
 | Sequencer | Operator that orders transactions on Elysium. |

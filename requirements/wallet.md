@@ -63,6 +63,7 @@ These limits follow from the design and MUST be communicated to users and develo
 
 * Applications that accept only ECDSA signatures from externally owned accounts do not work with Quansium accounts. This includes token permits that rely on `ecrecover`.
 * Verification through ERC-1271 costs considerably more gas than `ecrecover`.
+* The account has no limits on transfers. A party that obtains both components of the account key can move all assets at once, as described in [decision 0033](../decisions/0033-account-structure.md).
 * The account does not protect against failure or compromise of Elysium or its bridges.
 
 ## Success criteria

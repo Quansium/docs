@@ -36,7 +36,7 @@ flowchart LR
 | External system | Used for | Trust |
 | --- | --- | --- |
 | Elysium mainnet and testnet, chain IDs 99901 and 99801 | Execution of accounts, ordering by the sequencer, settlement to HyperEVM | [Network trust](../security/network-trust.md) |
-| ERC-4337 EntryPoint deployed on Elysium | Validation and execution of user operations | ASM-08. The version is selected later in phase 1. |
+| ERC-4337 EntryPoint 0.9 deployed on Elysium | Validation and execution of user operations | ASM-08. The version is selected in [decision 0032](../decisions/0032-entrypoint-version.md). |
 | P-256 precompile at `0x100` | Verification of the ECDSA component, see [decision 0023](../decisions/0023-composite-signature.md) | Part of the network |
 | Node endpoints | Reading state, estimating gas and sending transactions | Chosen by the user, see WAL-107 |
 | Bundlers of other providers | Submitting user operations | Optional. Their limits may reject Quansium accounts, see [decision 0022](../decisions/0022-verifier-strategy.md). |
@@ -85,11 +85,11 @@ flowchart TB
 | Account | Wallet | Elysium | Validation of composite signatures, nonces, ERC-1271, recovery, delayed upgrades | None, holds public key state | `contracts` | 4 |
 | Account factory | Wallet | Elysium | Deployment of accounts at addresses that commit to the initial keys and settings | None | `contracts` | 4 |
 | Verifiers | Wallet | Elysium | Verification of the ML-DSA-65 and SLH-DSA-SHA2-192s components behind one interface | None | `contracts` | 4 |
-| Bundler | Wallet | Project infrastructure | Submission of user operations with limits that accept Quansium accounts | Key that pays for gas | Set later in phase 1 | 4 |
+| Bundler | Wallet | Project infrastructure | Submission of user operations with limits that accept Quansium accounts. An existing open source bundler, see [decision 0035](../decisions/0035-bundler.md). | Key that pays for gas | `api` | 4 |
 | Developer API | Developer API | Project infrastructure | Verification, read-only key lookup, preparation of operations | Access credentials of clients, stored as keyed hashes | `api` | 3 |
 | Shielded pool and privacy client | Privacy | Elysium and extension | Private transfers with selective disclosure | Note and encryption keys | `privacy` | 5 |
 
-The verifiers are forks of existing Solidity code, as set in [decision 0028](../decisions/0028-solidity-verifiers.md). A Stylus verifier with the same interface may replace them through a delayed upgrade, as set in [decision 0022](../decisions/0022-verifier-strategy.md).
+The verifiers are forks of existing Solidity code, as set in [decision 0028](../decisions/0028-solidity-verifiers.md). A Stylus verifier with the same interface may replace them through a delayed upgrade, as set in [decision 0022](../decisions/0022-verifier-strategy.md). The contracts and the bundler are described in [accounts and contracts](accounts.md).
 
 ## Rules that shape the structure
 
@@ -97,7 +97,7 @@ The verifiers are forks of existing Solidity code, as set in [decision 0028](../
 * Every operation and every change of keys, settings or code requires a composite signature. The only exception is a recovery request signed with the SLH-DSA recovery key, which can only replace account keys after a delay. See [decision 0007](../decisions/0007-hybrid-authorization.md) and [decision 0011](../decisions/0011-recovery.md).
 * The account contract is the only source of truth for keys. See API-003.
 * The project has no role in accounts and cannot upgrade them. See WAL-007.
-* Accounts stay usable without project services. Any party can submit operations to the EntryPoint directly, and the user chooses the node endpoint and the bundler. See WAL-008, WAL-107 and GEN-401.
+* Accounts stay usable without project services. Any externally owned account can submit operations to the EntryPoint directly, and the user chooses the node endpoint and the bundler. See WAL-008, WAL-107 and GEN-401.
 * The hash that is signed is computed on the device from the operation that the user confirmed, also when the Developer API prepared the operation. See WAL-207 and API-103.
 
 ## Repositories
@@ -107,7 +107,7 @@ The verifiers are forks of existing Solidity code, as set in [decision 0028](../
 | `docs` | Specifications, security model, decisions, architecture | Active |
 | `core` | Core and SDK. Until phase 2 only the library evaluation. | Active since phase 1, see [decision 0030](../decisions/0030-library-evaluation.md) |
 | `contracts` | Account, factory, verifiers. Until phase 4 only measurements. | Active since phase 1 |
-| `api` | Developer API | Created in phase 3 |
+| `api` | Developer API, configuration and deployment of the bundler | Created in phase 3 |
 | `wallet` | Browser extension and companion application | Created in phase 4 |
 | `privacy` | Shielded pool and privacy client | Created in phase 5 |
 
@@ -148,7 +148,7 @@ flowchart LR
 | Third parties | Node endpoints and other bundlers | Contacted services are listed with the data they receive, see GEN-204 |
 | Elysium | Contracts of Quansium and the EntryPoint | No personal data written by project services, see GEN-203 |
 
-Hosting location and whether the project operates its own Elysium node are set later in phase 1.
+Hosting location and whether the project operates its own Elysium node are set later in phase 1. The bundler needs a node that allows tracing, as described in [accounts and contracts](accounts.md#bundler).
 
 ## Keys
 
@@ -181,7 +181,6 @@ Each signature with the account key names its purpose in the context of RFC 1007
 
 | Point | Settled in |
 | --- | --- |
-| EntryPoint version, account and factory design, interaction of recovery and upgrades, bundler implementation and repository | Phase 1 |
-| Byte formats of operations, derivation labels, backup phrase, vault and recovery key | Phase 1 |
+| Byte formats of operations, recovery requests, key commitments, derivation labels, backup phrase, vault and recovery key | Phase 1 |
 | Structure of Core and the SDK | Phase 1 |
 | Extension design, storage of the recovery key, hosting, own node, privacy boundaries | Phase 1 |
