@@ -52,7 +52,7 @@ OKM  = HKDF-Expand(PRK, info, L)
 | --- | --- |
 | 1 | Account key, the composite key of [decision 0023](../decisions/0023-composite-signature.md) |
 
-Purposes for the keys of the shielded pool are assigned in phase 5, as set in [decision 0029](../decisions/0029-hybrid-key-encapsulation.md). All other values are reserved.
+Purposes for the keys of the shielded pool are assigned in phase 5, as set in decisions [0029](../decisions/0029-hybrid-key-encapsulation.md) and [0056](../decisions/0056-privacy-client-in-wallet.md). All other values are reserved.
 
 ### Algorithms
 

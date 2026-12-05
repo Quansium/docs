@@ -10,11 +10,6 @@ This section describes how the Quansium products are built from the accepted [de
 | [Core and SDK](core.md) | Crates, functions by specification, backends, sessions, WebAssembly boundary, randomness, errors, verification and releases |
 | [Wallet extension](wallet.md) | Components, where Core runs, browsers, storage, connections, locking, restoration of accounts, phrases, permissions, external services |
 | [Developer API and infrastructure](api.md) | Components, functions of the API, interface, access and limits, transport, data and logs, bundler, access to Elysium, hosting |
-
-The following documents are added in later parts of phase 1:
-
-| Document | Content |
-| --- | --- |
-| Privacy | Boundaries of the privacy module and the parties that control its components |
+| [Privacy module](privacy.md) | Outline of components, control, keys, transactions, discovery of notes, disclosures, proof system and compliance |
 
 Diagrams use [Mermaid](https://mermaid.js.org), which GitHub renders directly. Statements marked as open name the phase that settles them.

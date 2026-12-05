@@ -17,7 +17,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0011](0011-recovery.md) | Provide a backup phrase and a delayed recovery key | Accepted |
 | [0012](0012-sdk-languages.md) | Provide the SDK for Rust and TypeScript | Accepted |
 | [0013](0013-wallet-first-release.md) | Limit the scope of the first wallet release | Accepted |
-| [0014](0014-privacy-model.md) | Build a shielded pool with post-quantum confidentiality | Accepted |
+| [0014](0014-privacy-model.md) | Build a shielded pool with post-quantum confidentiality | Accepted, amended by 0059 |
 | [0015](0015-data-minimization.md) | Minimize data and exclude telemetry from clients | Accepted |
 | [0017](0017-api-first-release.md) | Define the first release of the Developer API | Accepted |
 | [0018](0018-extension-wallet.md) | Deliver the wallet as a browser extension | Accepted |
@@ -57,6 +57,10 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0052](0052-bundler-without-tracing.md) | Run the bundler without tracing and admit only Quansium accounts | Accepted |
 | [0053](0053-hosting-in-the-eu.md) | Host the Developer API and the bundler with a provider in the EU | Accepted |
 | [0054](0054-wallet-without-api.md) | Keep the Developer API out of the first wallet release | Accepted |
+| [0056](0056-privacy-client-in-wallet.md) | Run the privacy client in the wallet and derive its keys from the master secret | Accepted |
+| [0057](0057-pool-without-owner.md) | Deploy the shielded pool without an owner | Accepted |
+| [0058](0058-pool-transaction-submission.md) | Let any party submit transactions of the pool for a fee paid inside the pool | Accepted |
+| [0059](0059-encryption-in-phase-5.md) | Add encryption to Core together with the privacy module | Accepted |
 
 ## Statuses
 

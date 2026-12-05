@@ -65,6 +65,7 @@ Each primitive is reached through an internal trait of Core. One backend is sele
 
 * The selected crates are those of [decision 0031](../decisions/0031-cryptographic-libraries.md). The candidates that were not selected implement the same traits in the tests only, so they serve as independent implementations for CORE-303.
 * Replacing a backend changes no format, as required by CORE-107.
+* Core has no interface for encryption before phase 5. ML-KEM-768, ECDH and the keys of private addresses are added with the privacy module, as set in [decision 0059](../decisions/0059-encryption-in-phase-5.md).
 * The expanded ML-DSA-65 key is computed by Core from the public key with SHAKE from `sha3` 0.10.9. This code handles public data only, which [decision 0004](../decisions/0004-proven-implementations.md) allows.
 * The reduction of the P-256 private key in [key derivation](../specs/key-derivation.md#ecdsa-p-256-component) uses the constant time arithmetic of `crypto-bigint` 0.7.11.
 * Beyond the crates of decision 0031, Core uses only crates that these already depend on, at the same versions: `sha3`, `crypto-bigint`, `getrandom` 0.4.3, `rand_core` 0.6.4 and 0.10.1, `zeroize` 1.9.2 and `subtle` 2.6.1.
@@ -117,7 +118,7 @@ No function returns the master secret, the recovery secret or a private key.
 
 ## Randomness
 
-* `quansium-core` has one internal source of randomness. It fills buffers through `getrandom` 0.4.3 and implements the random number traits of `rand_core` 0.6, used by `fips204`, `fips205` and `fips203`, and of `rand_core` 0.10, used by `p256`.
+* `quansium-core` has one internal source of randomness. It fills buffers through `getrandom` 0.4.3 and implements the random number traits of `rand_core` 0.6, used by `fips204` and `fips205`, and of `rand_core` 0.10, used by `p256`.
 * Native builds use the source of the operating system.
 * WebAssembly builds use the `custom` backend of `getrandom`, which calls a function imported from the host. The wrapper implements it with `crypto.getRandomValues` in parts of at most 65,536 bytes.
 * Every failure ends the operation with an error, and no other source is tried, as required by CORE-104.

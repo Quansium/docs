@@ -1,6 +1,6 @@
 # 0014. Build a shielded pool with post-quantum confidentiality
 
-* Status: Accepted
+* Status: Accepted, amended by [0059](0059-encryption-in-phase-5.md)
 * Date: 2026-12-01
 
 ## Context

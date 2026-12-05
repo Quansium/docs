@@ -53,6 +53,7 @@ Arrows point from the party that sends a request to the party that receives it.
 * A session ends when the user locks the wallet, when the automatic lock takes effect, when the browser closes and when the extension is updated or reloaded.
 * The worker passes one call at a time to the instance. A trap of the instance ends all sessions, and the worker creates a new instance, as described in the [Core design](core.md#webassembly-boundary).
 * Other instances of Core, for example in the wallet window, use only functions without secrets, such as encodings, addresses and verification.
+* From phase 5, the privacy client runs in the same extension and uses the same worker and sessions, as set in [decision 0056](../decisions/0056-privacy-client-in-wallet.md) and outlined in the [privacy module](privacy.md).
 
 ## Supported browsers
 

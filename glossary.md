@@ -30,6 +30,7 @@
 | Offscreen document | Hidden extension page of Chromium browsers. The wallet runs Core in a worker of this page, see decision 0048. |
 | Paymaster | ERC-4337 contract that pays for gas on behalf of an account. |
 | Provenance | Signed statement that names the repository, the commit and the workflow that built a package, see decision 0047. |
+| Prover | Program in the wallet that creates the proofs of private transactions, see decision 0056. |
 | Quantum adversary | Adversary with a quantum computer able to break classical public key cryptography. |
 | Recovery key | Optional SLH-DSA key that can replace account keys after a delay. |
 | Recovery phrase | Sequence of 25 words that encodes the recovery secret, from which the recovery key is derived, see decision 0040. |
