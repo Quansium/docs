@@ -103,9 +103,9 @@ A wallet that restores accounts from the backup phrase:
 1. Derives the account keys for its account and key indexes, as defined in [key derivation](key-derivation.md#account-keys), and computes their commitments `C`.
 2. Calls `eth_getLogs` without an address filter, with the first topic of the key event and the computed commitments as alternatives for the second topic. An endpoint that limits the range of blocks is queried in several ranges.
 3. Treats the address that emitted each log as a candidate.
-4. Accepts a candidate only if the current commitment read from the account equals one of the computed commitments and the account is a Quansium account. The exact checks are part of the wallet design.
+4. Accepts a candidate only if the current commitment read from the account equals one of the computed commitments and the account is a Quansium account. The exact checks are described in the [wallet design](../architecture/wallet.md#restoration-of-accounts).
 
-The rule for when the search stops is set in the wallet design.
+The search stops as set in [decision 0050](../decisions/0050-discovery-stop-rule.md).
 
 ### From the recovery phrase
 

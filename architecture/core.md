@@ -93,6 +93,7 @@ sequenceDiagram
 * Derived private keys exist only during one call and are erased before it returns.
 * Signing a recovery request opens a separate session from the recovery phrase, which is closed after the signature.
 * A session is closed when the wallet locks, after inactivity as required by WAL-302, and when the instance is discarded.
+* In the extension, the instance with sessions runs in a worker of an offscreen document, as set in [decision 0048](../decisions/0048-core-in-offscreen-document.md) and described in the [wallet design](wallet.md#where-core-runs).
 
 | Value | Direction | Secret |
 | --- | --- | --- |
@@ -190,7 +191,7 @@ No function returns the master secret, the recovery secret or a private key.
 
 * Playwright runs the tests of the TypeScript package, including the test vectors, in Chromium, Firefox and WebKit.
 * The same tests run in every maintained LTS release of Node.js.
-* The supported browsers and their versions are set later in phase 1.
+* The wallet extension supports browsers based on Chromium, as set in [decision 0049](../decisions/0049-supported-browsers.md). The package is tested in all three engines, because applications of developers run in any of them.
 
 ### Timing
 
@@ -245,9 +246,3 @@ flowchart TD
 * The accounts on crates.io and npm use security keys, as required by GEN-106, and access to them is documented, as required by GEN-110.
 * Both registries configure trusted publishing on an existing package. The user therefore publishes the first version of each package from their own computer, with a token that is limited to these packages, has the shortest available expiry and is revoked right after use.
 * npm expects the first publication through a new trusted publisher within two days of its configuration, so the configuration is made shortly before the next release.
-
-## Open points
-
-| Point | Settled in |
-| --- | --- |
-| Where Core runs in the extension, the lifetime of an instance and the supported browsers | Phase 1 |

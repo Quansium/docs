@@ -12,6 +12,7 @@
 | CASP | Crypto-asset service provider as defined in Regulation (EU) 2023/1114. |
 | Commitment | Value that fixes hidden data so that it can be proven later. |
 | Composite signature | Hybrid signature format of RFC 10073 that combines ML-DSA with a classical algorithm. |
+| Content script | Script of an extension that runs in the pages of websites, isolated from their own scripts. |
 | Elysium | Arbitrum Orbit chain by Kinetiq that settles to HyperEVM. Chain ID 99901 on mainnet and 99801 on testnet. |
 | EntryPoint | ERC-4337 contract that validates and executes user operations. |
 | EOA | Externally owned account controlled by a single secp256k1 key. |
@@ -26,6 +27,7 @@
 | NIST category | Security level defined by comparison with attacks on AES and SHA-2 or SHA-3. Category 3 corresponds to key search on AES-192. |
 | Note | Record of value inside a shielded pool. |
 | Nullifier | Public value that marks a note as spent without revealing which note it is. |
+| Offscreen document | Hidden extension page of Chromium browsers. The wallet runs Core in a worker of this page, see decision 0048. |
 | Paymaster | ERC-4337 contract that pays for gas on behalf of an account. |
 | Provenance | Signed statement that names the repository, the commit and the workflow that built a package, see decision 0047. |
 | Quantum adversary | Adversary with a quantum computer able to break classical public key cryptography. |
@@ -36,6 +38,7 @@
 | Residual risk | Risk that remains after the listed requirements are met. |
 | Selective disclosure | Ability of a user to prove chosen facts about a private transaction to a chosen party. |
 | Sequencer | Operator that orders transactions on Elysium. |
+| Service worker | Background script of an extension, which the browser stops when it is idle. |
 | Session | Unlocked state of the vault inside Core, reached through an opaque handle, see decision 0044. |
 | Shielded pool | Contract that holds assets represented by private notes. |
 | SLH-DSA | Stateless hash-based digital signature algorithm defined in FIPS 205. |
