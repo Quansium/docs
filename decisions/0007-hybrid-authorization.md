@@ -1,6 +1,6 @@
 # 0007. Require hybrid account authorization
 
-* Status: Accepted
+* Status: Accepted, amended by [0011](0011-recovery.md)
 * Date: 2026-12-01
 
 ## Context
