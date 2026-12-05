@@ -34,6 +34,7 @@
 | Residual risk | Risk that remains after the listed requirements are met. |
 | Selective disclosure | Ability of a user to prove chosen facts about a private transaction to a chosen party. |
 | Sequencer | Operator that orders transactions on Elysium. |
+| Session | Unlocked state of the vault inside Core, reached through an opaque handle, see decision 0044. |
 | Shielded pool | Contract that holds assets represented by private notes. |
 | SLH-DSA | Stateless hash-based digital signature algorithm defined in FIPS 205. |
 | Smart account | Account implemented as a contract with programmable validation. |
