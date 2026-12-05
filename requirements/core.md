@@ -24,6 +24,11 @@ Core provides cryptographic operations, key management and formats. The SDK expo
 | CORE-016 | Verification MUST be usable without access to secret key interfaces. |
 | CORE-017 | Production keys MUST use parameter sets of at least NIST category 3, as set in [decision 0020](../decisions/0020-security-level.md). |
 | CORE-018 | Signed content MUST NOT consist only of an externally supplied 256 bit digest, unless a decision record documents the resulting security level. |
+| CORE-019 | Account signatures MUST be composite signatures `id-MLDSA65-ECDSA-P256-SHA512` as defined in RFC 10073, as set in [decision 0023](../decisions/0023-composite-signature.md). |
+| CORE-020 | Account keys MUST be derived with HKDF-SHA-512 and a distinct `info` value for each key, as set in [decision 0024](../decisions/0024-key-derivation.md). |
+| CORE-021 | The backup phrase MUST use the 25 word format of [decision 0025](../decisions/0025-backup-phrase.md). Phrases in other formats MUST be rejected. |
+| CORE-022 | The vault MUST use Argon2id and AES-256-GCM with at least the parameters of [decision 0026](../decisions/0026-key-vault.md). |
+| CORE-023 | Recovery keys MUST use SLH-DSA-SHA2-192s, as set in [decision 0027](../decisions/0027-recovery-parameters.md). |
 
 ## Security
 

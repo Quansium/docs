@@ -27,6 +27,8 @@ This repository holds the specifications, security model and decision records sh
 | [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) | ML-KEM | Key encapsulation |
 | [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) | ML-DSA | Digital signatures |
 | [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) | SLH-DSA | Hash-based digital signatures |
+| [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final) | ECDSA | Classical digital signatures on P-256 |
+| [RFC 10073](https://www.rfc-editor.org/info/rfc10073) | Composite ML-DSA | Hybrid account signatures |
 
 Parameter sets and implementations are selected in dedicated decision records.
 
@@ -41,6 +43,7 @@ Quansium protects the authorization of user accounts and the data handled by its
 | [Requirements](requirements/README.md) | Scope, requirements and success criteria of each product |
 | [Security](security/README.md) | Threat model and trust in the network |
 | [On-chain verification costs](research/verification-costs.md) | Measurements of signature verification on Elysium |
+| [Composite signature cost](research/composite-signature-cost.md) | Measurements of composite ML-DSA-65 and ECDSA P-256 verification on Elysium |
 | [Decision records](decisions/README.md) | Accepted architecture decisions and their reasoning |
 | [Glossary](glossary.md) | Terms used across the project |
 | [Contributing](CONTRIBUTING.md) | Workflow and writing conventions |
