@@ -1,6 +1,6 @@
 # 0009. Ship the wallet as a browser extension and web application
 
-* Status: Accepted
+* Status: Superseded by [0018](0018-extension-wallet.md)
 * Date: 2026-12-01
 
 ## Context

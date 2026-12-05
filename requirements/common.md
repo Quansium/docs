@@ -20,6 +20,11 @@
 | GEN-103 | Each product MUST have a documented incident response procedure before public release. |
 | GEN-104 | Secrets used by project infrastructure MUST be stored in a dedicated secret manager and rotated. |
 | GEN-105 | Mainnet deployment MUST NOT take place before the release gates are met. |
+| GEN-106 | Accounts with rights to repositories, releases, stores or domains MUST use phishing-resistant authentication. |
+| GEN-107 | Publication of a release MUST require an approval that is separate from the build system. |
+| GEN-108 | Project domains MUST use DNSSEC and restrict certificate issuance. |
+| GEN-109 | Official channels, store identifiers and contract addresses MUST be published in one signed location. |
+| GEN-110 | Access to release credentials MUST be documented so that loss of one person does not block security fixes. |
 
 ## Data protection
 

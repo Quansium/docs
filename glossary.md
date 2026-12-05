@@ -11,17 +11,22 @@
 | Elysium | Arbitrum Orbit chain by Kinetiq that settles to HyperEVM. Chain ID 99901 on mainnet and 99801 on testnet. |
 | EntryPoint | ERC-4337 contract that validates and executes user operations. |
 | EOA | Externally owned account controlled by a single secp256k1 key. |
+| Forced inclusion | Mechanism that lets a user submit a transaction through the parent chain if the sequencer does not include it. |
 | Hedged signing | Signing mode of ML-DSA and SLH-DSA that mixes fresh randomness into the signature. |
 | Hybrid signature | Combination of a classical and a post-quantum signature that is valid only if both are valid. |
 | HyperEVM | Parent chain to which Elysium settles. Chain ID 999 on mainnet and 998 on testnet. |
 | Master secret | Root secret from which account keys are derived. |
 | ML-DSA | Module-lattice digital signature algorithm defined in FIPS 204. |
 | ML-KEM | Module-lattice key encapsulation mechanism defined in FIPS 203. |
+| NIST category | Security level defined by comparison with attacks on AES and SHA-2 or SHA-3. Category 3 corresponds to key search on AES-192. |
 | Note | Record of value inside a shielded pool. |
 | Nullifier | Public value that marks a note as spent without revealing which note it is. |
 | Paymaster | ERC-4337 contract that pays for gas on behalf of an account. |
+| Quantum adversary | Adversary with a quantum computer able to break classical public key cryptography. |
 | Recovery key | Optional SLH-DSA key that can replace account keys after a delay. |
+| Residual risk | Risk that remains after the listed requirements are met. |
 | Selective disclosure | Ability of a user to prove chosen facts about a private transaction to a chosen party. |
+| Sequencer | Operator that orders transactions on Elysium. |
 | Shielded pool | Contract that holds assets represented by private notes. |
 | SLH-DSA | Stateless hash-based digital signature algorithm defined in FIPS 205. |
 | Smart account | Account implemented as a contract with programmable validation. |

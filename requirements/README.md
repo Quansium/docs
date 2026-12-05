@@ -6,7 +6,7 @@ This section defines what the first release of each Quansium product must do, ho
 | --- | --- | --- | --- |
 | [Core and SDK](core.md) | `CORE` | Cryptographic engine and libraries | 2 |
 | [Developer API](api.md) | `API` | Hosted services | 3 |
-| [Wallet](wallet.md) | `WAL` | Accounts, browser extension and web application | 4 |
+| [Wallet](wallet.md) | `WAL` | Accounts and browser extension | 4 |
 | [Privacy](privacy.md) | `PRV` | Private transfers | 5 |
 | [Common requirements](common.md) | `GEN` | All products | All |
 

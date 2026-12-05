@@ -22,6 +22,8 @@ Core provides cryptographic operations, key management and formats. The SDK expo
 | CORE-014 | Parsers MUST reject unknown versions, invalid lengths, trailing data and encodings that are not canonical. |
 | CORE-015 | New algorithms MUST be addable without changing the meaning of existing identifiers. |
 | CORE-016 | Verification MUST be usable without access to secret key interfaces. |
+| CORE-017 | Production keys MUST use parameter sets of at least NIST category 3, as set in [decision 0020](../decisions/0020-security-level.md). |
+| CORE-018 | Signed content MUST NOT consist only of an externally supplied 256 bit digest, unless a decision record documents the resulting security level. |
 
 ## Security
 
@@ -35,6 +37,7 @@ Core provides cryptographic operations, key management and formats. The SDK expo
 | CORE-106 | Project code MUST NOT use `unsafe`, except at documented foreign function boundaries. |
 | CORE-107 | Cryptographic backends MUST be replaceable without changing public formats. |
 | CORE-108 | Errors MUST NOT reveal secret data. |
+| CORE-109 | Signing MUST verify the produced signature before releasing it. |
 
 WebAssembly has limits on memory erasure and timing control. These limits are documented in the threat model.
 

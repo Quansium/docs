@@ -1,6 +1,6 @@
 # Wallet requirements
 
-Quansium Wallet consists of smart account contracts, a browser extension and a web application. The first release runs on Elysium testnet.
+Quansium Wallet consists of smart account contracts and a browser extension. A companion web application is optional and follows [decision 0018](../decisions/0018-extension-wallet.md). The first release runs on Elysium testnet.
 
 ## Accounts
 
@@ -12,8 +12,11 @@ Quansium Wallet consists of smart account contracts, a browser extension and a w
 | WAL-004 | The owner MUST be able to rotate all keys without changing the account address. |
 | WAL-005 | An account MUST be able to register an optional recovery key, as set in [decision 0011](../decisions/0011-recovery.md). |
 | WAL-006 | Accounts MUST implement [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271) with hybrid signatures. [ERC-6492](https://eips.ethereum.org/EIPS/eip-6492) SHOULD be supported for accounts that are not deployed. |
-| WAL-007 | Account code MUST NOT be changeable by the project. Upgrades, if supported, MUST require hybrid authorization by the owner. |
+| WAL-007 | Account code MUST NOT be changeable by the project. Only the owner can upgrade it, with hybrid authorization, as set in [decision 0019](../decisions/0019-account-upgrades.md). |
 | WAL-008 | An account MUST remain usable through a public interface without Quansium services. |
+| WAL-009 | The account address MUST commit to the initial keys and settings. |
+| WAL-010 | Upgrades and recovery MUST take effect only after a delay and MUST be cancellable during it with hybrid authorization. |
+| WAL-011 | Pending upgrades and recovery requests MUST be visible on chain, and the wallet MUST warn about them. |
 
 ## Wallet functions
 
@@ -37,6 +40,8 @@ Quansium Wallet consists of smart account contracts, a browser extension and a w
 | WAL-203 | Token approvals MUST show the spender and the amount. Unlimited approvals MUST require explicit confirmation. |
 | WAL-204 | Message signing MUST follow EIP-191 or EIP-712 and MUST show the requesting origin. |
 | WAL-205 | The content confirmed by the user MUST be exactly the content that is signed. |
+| WAL-206 | The wallet MUST show full recipient addresses and SHOULD warn about addresses that resemble earlier recipients. |
+| WAL-207 | The hash to be signed MUST be computed locally from the displayed operation. |
 
 ## Client security
 
@@ -48,7 +53,8 @@ Quansium Wallet consists of smart account contracts, a browser extension and a w
 | WAL-304 | Content scripts and connected pages MUST NOT have access to key material. |
 | WAL-305 | The extension MUST request only the permissions it needs. |
 | WAL-306 | Release packages MUST be reproducible and signed. |
-| WAL-307 | The operations allowed in the web application MUST be defined by the threat model. Until then the extension is the reference client. |
+| WAL-307 | Only the extension MUST hold keys and sign. The companion application MUST NOT receive keys or backup phrases. |
+| WAL-308 | The backup phrase MUST be requested only during restoration inside the extension and MUST NOT leave the device. |
 
 ## Known limitations
 

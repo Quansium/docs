@@ -39,6 +39,7 @@ Quansium protects the authorization of user accounts and the data handled by its
 | Document | Description |
 | --- | --- |
 | [Requirements](requirements/README.md) | Scope, requirements and success criteria of each product |
+| [Security](security/README.md) | Threat model and trust in the network |
 | [Decision records](decisions/README.md) | Accepted architecture decisions and their reasoning |
 | [Glossary](glossary.md) | Terms used across the project |
 | [Contributing](CONTRIBUTING.md) | Workflow and writing conventions |
