@@ -1,6 +1,6 @@
 # 0005. Use separate repositories
 
-* Status: Accepted
+* Status: Accepted, amended by [0030](0030-library-evaluation.md)
 * Date: 2026-12-01
 
 ## Context

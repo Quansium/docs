@@ -5,9 +5,11 @@
 | ADR | Architecture decision record. A short document describing one decision, its context and consequences. |
 | Anonymity set | Group of users or notes among which a private transfer cannot be told apart. |
 | AnyTrust | Arbitrum data availability model in which transaction data is kept off chain and a certificate is posted to the parent chain. |
+| Backup phrase | Sequence of 25 words that encodes the master secret, see decision 0025. |
 | Bundler | Service that submits ERC-4337 user operations to the EntryPoint contract. |
 | CASP | Crypto-asset service provider as defined in Regulation (EU) 2023/1114. |
 | Commitment | Value that fixes hidden data so that it can be proven later. |
+| Composite signature | Hybrid signature format of RFC 10073 that combines ML-DSA with a classical algorithm. |
 | Elysium | Arbitrum Orbit chain by Kinetiq that settles to HyperEVM. Chain ID 99901 on mainnet and 99801 on testnet. |
 | EntryPoint | ERC-4337 contract that validates and executes user operations. |
 | EOA | Externally owned account controlled by a single secp256k1 key. |
@@ -32,3 +34,4 @@
 | Smart account | Account implemented as a contract with programmable validation. |
 | Stylus | Arbitrum environment that executes WebAssembly contracts next to the EVM. |
 | User operation | ERC-4337 request describing an action of a smart account. |
+| Vault | Encrypted storage of the master secret inside the wallet extension. |

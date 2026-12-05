@@ -34,6 +34,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are interpreted as desc
 | [ERC-7562](https://eips.ethereum.org/EIPS/eip-7562) limits `verificationGasLimit` to less than 500,000 gas and a user operation to 8,192 bytes in the canonical mempool | ML-DSA-65 in Solidity needs about 1,200,000 gas and 41,796 bytes of calldata, as [measured](../research/verification-costs.md). Either verification becomes cheaper or the project operates its own bundler. |
 | Activation of Stylus programs is disabled on Elysium | A verifier in Stylus cannot be deployed at present |
 | Maximum gas per transaction on Elysium is 32,000,000 | Upper bound for any single verification |
+| Elysium provides the P-256 verification precompile at address `0x100` | ECDSA P-256 verification costs about 7,200 gas, see [decision 0023](../decisions/0023-composite-signature.md) |
 | No native ML-DSA precompile on Elysium | Verification runs in a contract |
 | [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) has an official list of errata dated 31 July 2026 | Implementations are checked against the errata |
 | [SP 800-230](https://csrc.nist.gov/pubs/sp/800/230/ipd) with smaller SLH-DSA parameter sets is a draft | Its parameter sets are not used before final publication |

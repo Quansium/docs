@@ -8,7 +8,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0002](0002-target-network.md) | Target the Elysium network by Kinetiq | Accepted |
 | [0003](0003-independent-project.md) | Operate as an independent project | Accepted |
 | [0004](0004-proven-implementations.md) | Build Core on proven implementations | Accepted |
-| [0005](0005-repository-structure.md) | Use separate repositories | Accepted |
+| [0005](0005-repository-structure.md) | Use separate repositories | Accepted, amended by 0030 |
 | [0006](0006-licensing.md) | License Core and the SDK under Apache-2.0 | Accepted |
 | [0007](0007-hybrid-authorization.md) | Require hybrid account authorization | Accepted, amended by 0011 |
 | [0008](0008-no-key-custody.md) | Keep private keys out of the Developer API | Accepted |
@@ -25,6 +25,14 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0020](0020-security-level.md) | Require NIST security category 3 | Accepted |
 | [0021](0021-project-as-adversary.md) | Treat the project as a possible adversary | Accepted |
 | [0022](0022-verifier-strategy.md) | Verify in Solidity first and keep Stylus as a replacement | Accepted |
+| [0023](0023-composite-signature.md) | Authorize accounts with composite ML-DSA-65 and ECDSA P-256 | Accepted |
+| [0024](0024-key-derivation.md) | Derive account keys from the master secret with HKDF-SHA-512 | Accepted |
+| [0025](0025-backup-phrase.md) | Encode the master secret as a 25 word backup phrase | Accepted |
+| [0026](0026-key-vault.md) | Protect the stored master secret with Argon2id and AES-256-GCM | Accepted |
+| [0027](0027-recovery-parameters.md) | Set the recovery key and the delay of accounts | Accepted |
+| [0028](0028-solidity-verifiers.md) | Fork and maintain the Solidity verifiers | Accepted |
+| [0029](0029-hybrid-key-encapsulation.md) | Combine ML-KEM-768 with ECDH on P-256 for encryption | Accepted |
+| [0030](0030-library-evaluation.md) | Evaluate cryptographic libraries in the core repository during phase 1 | Accepted |
 
 ## Statuses
 

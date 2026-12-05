@@ -198,10 +198,10 @@ flowchart LR
 
 | Use | Classical part | Post-quantum part | Effect of a quantum attack |
 | --- | --- | --- | --- |
-| Account authorization | secp256k1 or P-256 | ML-DSA | Authorization holds while ML-DSA holds |
-| Account recovery | None | SLH-DSA | Holds |
+| Account authorization | ECDSA P-256 | ML-DSA-65 | Authorization holds while ML-DSA holds |
+| Account recovery | None | SLH-DSA-SHA2-192s | Holds |
 | Key derivation and vault | Symmetric | Symmetric | Holds with 256 bit secrets |
-| Notes in the pool | Elliptic curve key agreement | ML-KEM | Confidentiality holds while ML-KEM holds |
+| Notes in the pool | ECDH on P-256 | ML-KEM-768 | Confidentiality holds while ML-KEM holds |
 | Proofs in the pool | Not selected | Not selected | Depends on the proof system, see THR-402 |
 | Operation hashes and addresses | Keccak-256 | Keccak-256 | Reduced margin, see decision 0020 |
 | Transport to services | Elliptic curve key agreement | ML-KEM where supported | Confidentiality depends on the client and service |

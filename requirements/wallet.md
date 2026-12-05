@@ -17,6 +17,7 @@ Quansium Wallet consists of smart account contracts and a browser extension. A c
 | WAL-009 | The account address MUST commit to the initial keys and settings. |
 | WAL-010 | Upgrades and recovery MUST take effect only after a delay and MUST be cancellable during it with hybrid authorization. |
 | WAL-011 | Pending upgrades and recovery requests MUST be visible on chain, and the wallet MUST warn about them. |
+| WAL-012 | The owner MUST be able to set the delay for upgrades and recovery between 3 and 30 days, with 7 days for new accounts. A change of the delay MUST take effect only after the current delay, as set in [decision 0027](../decisions/0027-recovery-parameters.md). |
 
 ## Wallet functions
 
