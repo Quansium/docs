@@ -165,22 +165,26 @@ flowchart TB
   bits --> p256[P-256 key pair]
   mldsa --> composite[Composite account key]
   p256 --> composite
-  independent[Independent entropy] --> recovery[SLH-DSA-SHA2-192s recovery key]
+  independent[256 independent bits] --> rsecret[Recovery secret]
+  rsecret --> rphrase[Recovery phrase, 25 words]
+  rsecret --> rhkdf[HKDF-SHA-512]
+  rhkdf --> recovery[SLH-DSA-SHA2-192s recovery key]
 ```
 
 | Key | Algorithm | Origin | Stored | Authorizes |
 | --- | --- | --- | --- | --- |
-| Account key | ML-DSA-65 with ECDSA P-256 as in RFC 10073 | Derived from the master secret per chain, account and key index, see [decision 0024](../decisions/0024-key-derivation.md) | Master secret in the vault and in the backup phrase. A commitment to the public keys in the account. | Operations, ERC-1271 messages and changes of keys, settings and code |
-| Recovery key | SLH-DSA-SHA2-192s | Independent entropy, see [decision 0011](../decisions/0011-recovery.md) | Offline. Format and medium are set in the wallet design. | Replacement of account keys after the delay only |
+| Account key | ML-DSA-65 with ECDSA P-256 as in RFC 10073 | Derived from the master secret per chain, account and key index, see [decision 0024](../decisions/0024-key-derivation.md) and [key derivation](../specs/key-derivation.md) | Master secret in the vault and in the backup phrase. A commitment to the public keys in the account. | Operations, ERC-1271 messages and changes of keys, settings and code |
+| Recovery key | SLH-DSA-SHA2-192s | Derived from a recovery secret with independent entropy, see decisions [0011](../decisions/0011-recovery.md) and [0040](../decisions/0040-recovery-phrase.md) | Recovery phrase, kept offline. The medium is set in the wallet design. The public key in the account. | Replacement of account keys after the delay only |
 | Encryption keys | Set in phase 5 | Derived under their own purposes, see [decision 0029](../decisions/0029-hybrid-key-encapsulation.md) | Not stored, derived from the master secret when needed | Access to private notes |
 | Bundler key | ECDSA secp256k1 | Project infrastructure | Secret manager | Payment of gas for submitted operations. Its loss affects only the funds of the bundler, see THR-308. |
 
 Each signature with the account key names its purpose in the context of RFC 10073, so a signature for one purpose cannot be used for another, as set in decision 0023. The context also names the chain and the account, as set in [decision 0038](../decisions/0038-signature-context.md). The values are defined in [account signatures](../specs/account-signatures.md).
 
+The derivation of keys, the two phrases and the vault are specified in [key derivation](../specs/key-derivation.md), [phrases](../specs/phrases.md) and [vault](../specs/vault.md).
+
 ## Open points
 
 | Point | Settled in |
 | --- | --- |
-| Byte formats of key derivation, backup phrase, vault and stored recovery key | Phase 1 |
 | Structure of Core and the SDK | Phase 1 |
-| Extension design, storage of the recovery key, hosting, own node, privacy boundaries | Phase 1 |
+| Extension design, medium of the recovery phrase, hosting, own node, privacy boundaries | Phase 1 |

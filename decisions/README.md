@@ -42,6 +42,8 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0037](0037-operation-encoding.md) | Sign the whole user operation | Accepted |
 | [0038](0038-signature-context.md) | Name the purpose, chain and account in the signature context | Accepted |
 | [0039](0039-key-commitment.md) | Commit to account keys with SHA-256 | Accepted |
+| [0040](0040-recovery-phrase.md) | Keep the recovery key as a recovery phrase | Accepted |
+| [0041](0041-recovery-key-event.md) | Announce the recovery key in an event | Accepted |
 
 ## Statuses
 

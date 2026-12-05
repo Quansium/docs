@@ -2,7 +2,7 @@
 
 * Status: Draft
 * Version: 1
-* Decisions: [0028](../decisions/0028-solidity-verifiers.md), [0033](../decisions/0033-account-structure.md), [0036](../decisions/0036-account-discovery.md), [0039](../decisions/0039-key-commitment.md)
+* Decisions: [0028](../decisions/0028-solidity-verifiers.md), [0033](../decisions/0033-account-structure.md), [0036](../decisions/0036-account-discovery.md), [0039](../decisions/0039-key-commitment.md), [0041](../decisions/0041-recovery-key-event.md)
 
 This specification defines how an account holds its keys, how its address is computed and how a wallet finds it again. Notation is defined in the [specifications overview](README.md#conventions).
 
@@ -50,7 +50,7 @@ C = SHA-256("QUANSIUM-KEY-1" || K || Q)
 
 ## Recovery public key
 
-`R` is the public key of SLH-DSA-SHA2-192s as defined in [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final): `PK.seed || PK.root`, 24 bytes each, 48 bytes in total. The account stores `R` directly, or no value if no recovery key is registered.
+`R` is the public key of SLH-DSA-SHA2-192s as defined in [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final): `PK.seed || PK.root`, 24 bytes each, 48 bytes in total. The account stores `R` directly, or no value if no recovery key is registered. `R` is derived from the recovery phrase as defined in [key derivation](key-derivation.md#recovery-key).
 
 ## Address of an account
 
@@ -80,13 +80,40 @@ event AccountKeySet(bytes32 indexed commitment);
 * The first topic is `0xdb047c1438a6a71c0b4f79acecad03bf10cc13193a5661bbf791c56b5e5b8912`, the Keccak-256 hash of `AccountKeySet(bytes32)`. The second topic is `C`. The event has no data.
 * An account MUST emit the event once at initialization, once after each key rotation and once after each completed recovery, with the commitment that is stored from then on.
 
+## Recovery key event
+
+```solidity
+event RecoveryKeySet(bytes32 indexed id);
+```
+
+```text
+id = SHA-256("QUANSIUM-RID-1" || R)
+```
+
+* The first topic is `0x258f84814aefa4128a804106392d2f2316ff9be24d24cb2a45a09fff522e44d8`, the Keccak-256 hash of `RecoveryKeySet(bytes32)`. The second topic is `id`, or zero after the recovery key was removed. The event has no data.
+* The input of `id` has 62 bytes.
+* An account MUST emit the event at initialization if the initial settings contain a recovery key, after each addition or replacement of the recovery key with the `id` of the new key, and after each removal with zero.
+
 ## Discovery
+
+### From the backup phrase
 
 A wallet that restores accounts from the backup phrase:
 
-1. Derives the account keys for its account and key indexes and computes their commitments `C`. The derivation is specified later in phase 1.
+1. Derives the account keys for its account and key indexes, as defined in [key derivation](key-derivation.md#account-keys), and computes their commitments `C`.
 2. Calls `eth_getLogs` without an address filter, with the first topic of the key event and the computed commitments as alternatives for the second topic. An endpoint that limits the range of blocks is queried in several ranges.
 3. Treats the address that emitted each log as a candidate.
 4. Accepts a candidate only if the current commitment read from the account equals one of the computed commitments and the account is a Quansium account. The exact checks are part of the wallet design.
 
 The rule for when the search stops is set in the wallet design.
+
+### From the recovery phrase
+
+A wallet that holds only the recovery phrase, as set in [decision 0041](../decisions/0041-recovery-key-event.md):
+
+1. Derives `R` from the recovery phrase, as defined in [key derivation](key-derivation.md#recovery-key), and computes `id`.
+2. Calls `eth_getLogs` without an address filter, with the first topic of the recovery key event and `id` as the second topic, in several ranges if needed.
+3. Treats the address that emitted each log as a candidate.
+4. Accepts a candidate only if the recovery key read from the account equals `R` and the account is a Quansium account.
+
+Several accounts can share one recovery key, as set in [decision 0040](../decisions/0040-recovery-phrase.md). The wallet shows every accepted candidate.

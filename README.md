@@ -42,7 +42,7 @@ Quansium protects the authorization of user accounts and the data handled by its
 | --- | --- |
 | [Requirements](requirements/README.md) | Scope, requirements and success criteria of each product |
 | [Architecture](architecture/README.md) | Components, deployment, keys and main flows |
-| [Specifications](specs/README.md) | Byte formats of signatures, keys and requests |
+| [Specifications](specs/README.md) | Byte formats of signatures, keys, requests, phrases and the vault |
 | [Security](security/README.md) | Threat model and trust in the network |
 | [On-chain verification costs](research/verification-costs.md) | Measurements of signature verification on Elysium |
 | [Composite signature cost](research/composite-signature-cost.md) | Measurements of composite ML-DSA-65 and ECDSA P-256 verification on Elysium |

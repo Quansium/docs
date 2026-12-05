@@ -5,14 +5,13 @@ This section describes how the Quansium products are built from the accepted [de
 | Document | Content |
 | --- | --- |
 | [System overview](overview.md) | Context, components, repositories, deployment and keys |
-| [Main flows](flows.md) | Sequences for account creation, operations, messages, recovery, upgrades and restoration |
+| [Main flows](flows.md) | Sequences for account creation, operations, messages, restoration, registration of the recovery key, recovery and upgrades |
 | [Accounts and contracts](accounts.md) | Contracts, account state, validation, configuration changes, deployment, bundler |
 
 The following documents are added in later parts of phase 1:
 
 | Document | Content |
 | --- | --- |
-| Off-chain formats in `specs` | Key derivation, backup phrase, vault, stored recovery key |
 | Core and SDK | Crates, backend interface, WebAssembly and TypeScript bindings, errors, randomness |
 | Wallet, Developer API and Privacy | Extension, connections, storage, API services and the boundaries of the privacy module |
 

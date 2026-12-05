@@ -21,8 +21,8 @@ sequenceDiagram
   Ext->>Owner: Show account address
 ```
 
-1. Core takes 256 bits from the cryptographic source of the browser, as required by CORE-104, and encodes them as the backup phrase of [decision 0025](../decisions/0025-backup-phrase.md).
-2. The extension stores only the vault of [decision 0026](../decisions/0026-key-vault.md).
+1. Core takes 256 bits from the cryptographic source of the browser, as required by CORE-104, and encodes them as the backup phrase of [decision 0025](../decisions/0025-backup-phrase.md). The encoding is defined in [phrases](../specs/phrases.md).
+2. The extension stores only the vault of [decision 0026](../decisions/0026-key-vault.md), whose layout is defined in [vault](../specs/vault.md).
 3. The address follows from the factory and the initial keys and settings, so it commits to them, as required by WAL-009. No transaction is needed to know it.
 4. The owner funds the address with HYPE, for example from an existing wallet as described under migration.
 5. The factory deploys the account at that address through the `initCode` of the first operation, as set in [decision 0033](../decisions/0033-account-structure.md). Any party can also deploy it earlier, with the same keys and settings. The recovery key can be part of the initial settings or can be added later.
@@ -96,12 +96,20 @@ sequenceDiagram
 ## Restoration from the backup phrase
 
 1. The owner enters the phrase in the extension, the only place where it may be entered, as required by WAL-308.
-2. Core checks the version and the checksum and rejects phrases in other formats, as required by CORE-021.
+2. Core checks the version and the checksum and rejects phrases in other formats, as required by CORE-021. A recovery phrase is recognized and refused, as set in [decision 0040](../decisions/0040-recovery-phrase.md).
 3. The owner sets a new password, and the extension writes a new vault.
 4. Core derives the key commitments for increasing account and key indexes. The extension finds the accounts that announced these commitments in their key events, through a node endpoint or the key lookup of the Developer API, as allowed by API-002.
 5. The extension accepts an account only after it reads the current commitment from the account itself, as set in [decision 0036](../decisions/0036-account-discovery.md).
 
 This also finds accounts that were recovered or that registered a recovery key at creation, whose addresses cannot be computed from the phrase. The procedure is defined in [account keys](../specs/account-keys.md#discovery). The rule for when the search stops is set in the wallet design later in phase 1.
+
+## Registration of the recovery key
+
+1. Core generates a recovery secret from independent entropy and encodes it as the recovery phrase, as set in [decision 0040](../decisions/0040-recovery-phrase.md). The owner keeps the phrase offline. The device on which this happens is set in the wallet design.
+2. Core derives the recovery key as defined in [key derivation](../specs/key-derivation.md#recovery-key). Only its public key reaches the extension, which stores neither the phrase nor the secret.
+3. The public key is part of the initial settings of a new account, or the owner registers it later with a composite signature and the purpose for configuration changes, as set in [decision 0033](../decisions/0033-account-structure.md).
+4. The account stores the public key and announces it in an event, as set in [decision 0041](../decisions/0041-recovery-key-event.md). A registration after initialization also increases the recovery counter.
+5. If the same recovery phrase is registered for a second account, the wallet warns that the two accounts become linked in public.
 
 ## Recovery with the recovery key
 
@@ -114,6 +122,8 @@ sequenceDiagram
   participant Account as Account
   participant Old as Extension with current keys
   New->>New: New master secret and account key
+  Device-->>New: Recovery public key from the phrase
+  New->>New: Find the account through the recovery key event
   New->>Device: Recovery request with the new public keys
   Device-->>New: SLH-DSA-SHA2-192s signature
   New->>Sender: Signed request
@@ -129,13 +139,14 @@ sequenceDiagram
   end
 ```
 
-1. The request names the account, the chain, the recovery counter of the account and the new public keys. It is signed with the recovery key of [decision 0011](../decisions/0011-recovery.md). Its format is defined in [recovery request](../specs/recovery-request.md).
-2. The signature has 16,224 bytes and does not fit into a user operation of the canonical mempool. Any party submits it as a regular transaction. Verification needs about 25.7 million gas, below the limit of 32 million, as measured for [decision 0027](../decisions/0027-recovery-parameters.md).
-3. The delay of the account applies, between 3 and 30 days, as required by WAL-012.
-4. A pending request is visible on chain, and a wallet that holds the current keys warns about it, as required by WAL-011.
-5. After the delay, any party completes the request. The new account key takes effect, and a pending upgrade or change of the delay is cancelled, as set in [decision 0034](../decisions/0034-pending-changes.md).
+1. The device on which the recovery phrase is entered derives the recovery key. The new extension finds the account through the recovery key event, as defined in [account keys](../specs/account-keys.md#from-the-recovery-phrase), so neither the backup phrase nor the address is needed.
+2. The request names the account, the chain, the recovery counter of the account and the new public keys. It is signed with the recovery key of [decision 0011](../decisions/0011-recovery.md). Its format is defined in [recovery request](../specs/recovery-request.md).
+3. The signature has 16,224 bytes and does not fit into a user operation of the canonical mempool. Any party submits it as a regular transaction. Verification needs about 25.7 million gas, below the limit of 32 million, as measured for [decision 0027](../decisions/0027-recovery-parameters.md).
+4. The delay of the account applies, between 3 and 30 days, as required by WAL-012.
+5. A pending request is visible on chain, and a wallet that holds the current keys warns about it, as required by WAL-011.
+6. After the delay, any party completes the request. The new account key takes effect, and a pending upgrade or change of the delay is cancelled, as set in [decision 0034](../decisions/0034-pending-changes.md).
 
-How the request moves between the extension and the device with the recovery key is set in the wallet design.
+The device on which the recovery phrase is entered, and how the request moves between it and the extension, are set in the wallet design.
 
 ## Upgrade of the account
 
