@@ -2,7 +2,7 @@
 
 * Status: Draft
 * Version: 1
-* Decisions: [0011](../decisions/0011-recovery.md), [0027](../decisions/0027-recovery-parameters.md), [0034](../decisions/0034-pending-changes.md), [0038](../decisions/0038-signature-context.md)
+* Decisions: [0011](../decisions/0011-recovery.md), [0027](../decisions/0027-recovery-parameters.md), [0034](../decisions/0034-pending-changes.md), [0038](../decisions/0038-signature-context.md), [0040](../decisions/0040-recovery-phrase.md)
 
 This specification defines the request that replaces the account key with a new one, signed with the recovery key. Notation is defined in the [specifications overview](README.md#conventions).
 
@@ -27,6 +27,7 @@ M   = u64(counter) || C_new
 
 ## Signing
 
+* The recovery key is derived from the recovery phrase as defined in [key derivation](key-derivation.md#recovery-key).
 * The request is signed with `slh_sign` of [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final), Algorithm 22, with SLH-DSA-SHA2-192s, the message `M` and the context `ctx`.
 * Signing is hedged, as required by CORE-002.
 * The signature has 16,224 bytes.

@@ -60,6 +60,7 @@ flowchart TB
 * The state is kept in a namespaced storage location as defined in [ERC-7201](https://eips.ethereum.org/EIPS/eip-7201). A new implementation reads the same location or migrates it during the upgrade.
 * All items can be read through view functions, and every change emits an event. The wallet uses them to warn about pending changes, as required by WAL-011.
 * Each new account key is announced by an event with its commitment as a topic, so a wallet can find the account from the backup phrase, as set in [decision 0036](../decisions/0036-account-discovery.md).
+* Each new recovery key is announced by an event with an identifier of the key as a topic, so a wallet can find the account from the recovery phrase alone, as set in [decision 0041](../decisions/0041-recovery-key-event.md).
 * The account stores a SHA-256 commitment instead of the expanded ML-DSA-65 key and the P-256 key. Both keys are supplied with every signature, as set in decisions 0028 and [0039](../decisions/0039-key-commitment.md). The formats are defined in [account keys](../specs/account-keys.md).
 
 ## Functions
@@ -207,6 +208,7 @@ flowchart LR
 
 * The account has no limits on transfers. A party that obtains both components of the account key, for example through malware on the device, can move all assets in one operation. Limits remain a candidate for a later implementation, see decision 0033.
 * Modules and session keys are not supported. The first release uses no paymaster.
+* Accounts that register the same recovery key are linked in public, because each of them stores the public key. The wallet warns about this, as set in [decision 0040](../decisions/0040-recovery-phrase.md).
 
 ## Open points
 

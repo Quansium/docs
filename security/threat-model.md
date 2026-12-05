@@ -22,7 +22,7 @@ Residual risk is rated after the listed requirements are met:
 | --- | --- | --- |
 | AST-01 | Assets controlled by accounts | User |
 | AST-02 | Account keys, master secret and backup phrase | User |
-| AST-03 | Recovery key | User |
+| AST-03 | Recovery key and recovery phrase | User |
 | AST-04 | Private balances and transaction history | User |
 | AST-05 | Disclosure keys and proofs | User |
 | AST-06 | Integrity of released software and contracts | Project |
@@ -64,7 +64,7 @@ Encryption of data with lasting value therefore has to be post-quantum from the 
 | ASM-02 | The hash functions in use provide their expected security, including against quantum attacks. |
 | ASM-03 | The random number source of the operating system and browser is secure. |
 | ASM-04 | The browser isolates extensions from websites and from other extensions. |
-| ASM-05 | The user installs the genuine extension and keeps the backup phrase secret. |
+| ASM-05 | The user installs the genuine extension and keeps the backup phrase and the recovery phrase secret. |
 | ASM-06 | Elysium executes contracts correctly and eventually includes valid transactions. |
 | ASM-07 | The selected cryptographic backends are correct within the tested scope. |
 | ASM-08 | The ERC-4337 EntryPoint in use is correct. |

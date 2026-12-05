@@ -20,7 +20,7 @@
 | Hybrid signature | Combination of a classical and a post-quantum signature that is valid only if both are valid. |
 | HyperEVM | Parent chain to which Elysium settles. Chain ID 999 on mainnet and 998 on testnet. |
 | Key commitment | SHA-256 value through which an account stores its account key, see the [account keys](specs/account-keys.md) specification. |
-| Master secret | Root secret from which account keys are derived. |
+| Master secret | Root secret from which account keys are derived, see the [key derivation](specs/key-derivation.md) specification. |
 | ML-DSA | Module-lattice digital signature algorithm defined in FIPS 204. |
 | ML-KEM | Module-lattice key encapsulation mechanism defined in FIPS 203. |
 | NIST category | Security level defined by comparison with attacks on AES and SHA-2 or SHA-3. Category 3 corresponds to key search on AES-192. |
@@ -29,6 +29,7 @@
 | Paymaster | ERC-4337 contract that pays for gas on behalf of an account. |
 | Quantum adversary | Adversary with a quantum computer able to break classical public key cryptography. |
 | Recovery key | Optional SLH-DSA key that can replace account keys after a delay. |
+| Recovery phrase | Sequence of 25 words that encodes the recovery secret, from which the recovery key is derived, see decision 0040. |
 | Recovery request | Message signed with the recovery key that names the new account key and starts the delay. |
 | Residual risk | Risk that remains after the listed requirements are met. |
 | Selective disclosure | Ability of a user to prove chosen facts about a private transaction to a chosen party. |
@@ -38,5 +39,5 @@
 | Smart account | Account implemented as a contract with programmable validation. |
 | Stylus | Arbitrum environment that executes WebAssembly contracts next to the EVM. |
 | User operation | ERC-4337 request describing an action of a smart account. |
-| Vault | Encrypted storage of the master secret inside the wallet extension. |
+| Vault | Encrypted storage of the master secret inside the wallet extension, see the [vault](specs/vault.md) specification. |
 | Verifier | Contract that checks the post-quantum component of a signature for an account. |
