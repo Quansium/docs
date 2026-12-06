@@ -67,6 +67,7 @@ Each primitive is reached through an internal trait of Core. One backend is sele
 * Replacing a backend changes no format, as required by CORE-107.
 * Core has no interface for encryption before phase 5. ML-KEM-768, ECDH and the keys of private addresses are added with the privacy module, as set in [decision 0059](../decisions/0059-encryption-in-phase-5.md).
 * The expanded ML-DSA-65 key is computed by Core from the public key with SHAKE from `sha3` 0.10.9. This code handles public data only, which [decision 0004](../decisions/0004-proven-implementations.md) allows.
+* Off-chain verification of a signature field takes the ML-DSA-65 public key from the caller, requires its expanded key to equal `K` in the field and verifies the ML-DSA-65 component with `fips204`, so Core has no ML-DSA-65 verification of its own.
 * The reduction of the P-256 private key in [key derivation](../specs/key-derivation.md#ecdsa-p-256-component) uses the constant time arithmetic of `crypto-bigint` 0.7.11.
 * Beyond the crates of decision 0031, Core uses only crates that these already depend on, at the same versions: `sha3`, `crypto-bigint`, `getrandom` 0.4.3, `rand_core` 0.6.4 and 0.10.1, `zeroize` 1.9.2 and `subtle` 2.6.1.
 
