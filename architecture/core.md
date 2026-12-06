@@ -122,6 +122,7 @@ No function returns the master secret, the recovery secret or a private key.
 * `quansium-core` has one internal source of randomness. It fills buffers through `getrandom` 0.4.3 and implements the random number traits of `rand_core` 0.6, used by `fips204` and `fips205`, and of `rand_core` 0.10, used by `p256`.
 * Native builds use the source of the operating system.
 * WebAssembly builds use the `custom` backend of `getrandom`, which calls a function imported from the host. The wrapper implements it with `crypto.getRandomValues` in parts of at most 65,536 bytes.
+* Builds for targets without an operating system also use the `custom` backend, and the application that uses Core provides the function.
 * Every failure ends the operation with an error, and no other source is tried, as required by CORE-104.
 * `quansium-verify` uses no randomness.
 
