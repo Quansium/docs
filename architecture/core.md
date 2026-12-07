@@ -173,7 +173,7 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 | Test vectors of the project, checked by the reference implementation | Continuous integration | CORE-303 |
 | Fuzzing of every parser of untrusted input | Short runs in each pull request, long runs every week | CORE-304, CORE-105 |
 | Tests natively, in browser engines and in Node.js | Continuous integration | CORE-305, CORE-202 |
-| Timing tests | Dedicated computer, before every release and after every change of a dependency | CORE-306 |
+| Timing tests | Desktop computer booted into Linux, before every release and after every change of a dependency | CORE-306 |
 | Line coverage of project code | Continuous integration | Success criteria of the Core requirements |
 | Advisories, licenses and sources of dependencies | Continuous integration | GEN-002 |
 
@@ -206,7 +206,7 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 
 ### Timing
 
-* Timing tests run on a dedicated computer, as set in [decision 0046](../decisions/0046-timing-computer.md), natively and in WebAssembly in Node.js.
+* Timing tests run on a desktop computer booted into Linux from a separate disk, as set in [decision 0076](../decisions/0076-timing-on-desktop.md), natively and in WebAssembly in Node.js.
 * They follow the method of the [library evaluation](../research/library-evaluation.md) and extend its tests to the code of the project that handles secrets.
 * Results are added to the repository through a pull request. A value above the threshold that repeats blocks the release.
 
