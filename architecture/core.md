@@ -95,6 +95,7 @@ sequenceDiagram
 * Derived private keys exist only during one call and are erased before it returns.
 * A recovery request is signed in one call that takes the recovery phrase. The recovery secret exists only during the call, as set in [decision 0075](../decisions/0075-recovery-request-in-one-call.md).
 * A session is closed when the wallet locks, after inactivity as required by WAL-302, and when the instance is discarded.
+* A session handle is a number counted from 1 in each instance and never reused, so a closed handle returns an error and never reaches another session. Core has no clock, so the extension closes a session after inactivity, and it closes all sessions when the wallet locks.
 * In the extension, the instance with sessions runs in a worker of an offscreen document, as set in [decision 0048](../decisions/0048-core-in-offscreen-document.md) and described in the [wallet design](wallet.md#where-core-runs).
 
 | Value | Direction | Secret |
