@@ -108,6 +108,8 @@ sequenceDiagram
 
 No function returns the master secret, the recovery secret or a private key.
 
+Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault specification](../specs/vault.md#password) requires. The TypeScript wrapper normalizes the password with `normalize("NFC")` before it passes it to Core.
+
 ## WebAssembly boundary
 
 * `quansium-wasm` exports functions that take pointers and lengths into linear memory and return a status code, as set in [decision 0043](../decisions/0043-webassembly-interface.md). All `unsafe` code of Core is in one module of this crate, and each function documents its conditions, as required by CORE-106.
