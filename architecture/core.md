@@ -194,7 +194,7 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 ### Fuzzing
 
 * Fuzzing uses `cargo-fuzz` with a pinned nightly toolchain.
-* There is one target for each parser of untrusted input: the signature field, public keys, key events, recovery requests, phrases and the vault.
+* There is one target for each parser of untrusted input of Core: the signature field, public keys, recovery requests, the paymaster data of user operations, phrases and the vault. Key events are read by the SDK, and its parsers get their own targets.
 * Each target checks that no input causes a panic. Where the format has an encoder, it also checks that every accepted input encodes back to the same bytes, as required by CORE-014.
 * Each pull request runs every target for a short time, and a scheduled workflow runs them longer every week. An input that caused a finding becomes a regression test.
 
