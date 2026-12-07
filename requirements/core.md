@@ -78,7 +78,7 @@ WebAssembly has limits on memory erasure and timing control. These limits are do
 | Line coverage of project code | 95 percent, **proposed** |
 | Known high or critical findings at release | 0 |
 
-The reference device is the timing computer of [decision 0046](../decisions/0046-timing-computer.md). Its model is recorded together with the first measurements.
+The reference device is the timing computer of [decision 0076](../decisions/0076-timing-on-desktop.md). Its model is recorded together with the first measurements.
 
 ## Out of scope
 

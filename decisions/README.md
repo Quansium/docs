@@ -48,7 +48,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0043](0043-webassembly-interface.md) | Connect WebAssembly and TypeScript through an own interface | Accepted |
 | [0044](0044-session-handles.md) | Keep unlocked secrets inside the WebAssembly instance | Accepted, amended by 0075 |
 | [0045](0045-reference-implementation.md) | Check the formats of Core with a reference implementation in Python | Accepted |
-| [0046](0046-timing-computer.md) | Run timing tests on a dedicated computer | Accepted |
+| [0046](0046-timing-computer.md) | Run timing tests on a dedicated computer | Superseded by 0076 |
 | [0047](0047-release-publication.md) | Publish releases through trusted publishing after a manual approval | Accepted |
 | [0048](0048-core-in-offscreen-document.md) | Run Core in a worker of an offscreen document | Accepted |
 | [0049](0049-supported-browsers.md) | Support browsers based on Chromium in the first wallet release | Accepted |
@@ -65,6 +65,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0061](0061-contracts-license.md) | License the contracts under Apache-2.0 | Accepted |
 | [0062](0062-privacy-license.md) | Decide the license of the privacy module together with its proof system | Accepted |
 | [0075](0075-recovery-request-in-one-call.md) | Sign a recovery request in one call | Accepted |
+| [0076](0076-timing-on-desktop.md) | Run timing tests on a desktop computer booted into Linux | Accepted |
 
 ## Statuses
 

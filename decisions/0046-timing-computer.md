@@ -1,6 +1,6 @@
 # 0046. Run timing tests on a dedicated computer
 
-* Status: Accepted
+* Status: Superseded by [0076](0076-timing-on-desktop.md)
 * Date: 2026-12-03
 
 ## Context
