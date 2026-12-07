@@ -65,7 +65,7 @@ M = u8(1)
 * If such an `L` exists and is greater than 0, `paymasterSigned = paymasterAndData[0 : n] || 0x22e325a297439656`, where `n` is `len(paymasterAndData)` reduced by `L + 10`.
 * Otherwise, `paymasterSigned = paymasterAndData`.
 
-The EntryPoint rejects a user operation whose value `L` does not fit into `paymasterAndData`.
+The first 52 bytes of `paymasterAndData` hold the paymaster address and its two gas limits, which the paymaster signature must not overlap. If `L` is greater than `len(paymasterAndData)` reduced by 62, the EntryPoint rejects the user operation, and Core refuses to encode it.
 
 ### Selection of the purpose
 

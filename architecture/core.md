@@ -182,6 +182,7 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 * Each specification has its own file of test vectors in JSON in `core/vectors`, named after the specification and its version. A file contains valid cases with their outputs and cases that must be rejected.
 * Core produces the vectors with fixed inputs in place of random values, through code of the tests that is not part of the public interface.
 * The reference implementation in Python in `core/reference` checks every vector, as set in [decision 0045](../decisions/0045-reference-implementation.md). It is written from the specifications and uses other libraries than Core.
+* Its implementations in pure Python are `dilithium-py` for ML-DSA-65 and `slh-dsa` for SLH-DSA-SHA2-192s. It runs with Python 3.14, and its packages are pinned by hash.
 * The tests of the TypeScript package use the same files. The `contracts` repository uses copies from a release of Core, checked by SHA-256.
 * A specification becomes Stable when its vectors are published with a release of Core, as described in the [specifications](../specs/README.md#status).
 
