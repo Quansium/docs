@@ -115,6 +115,8 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 
 * `quansium-wasm` exports functions that take pointers and lengths into linear memory and return a status code, as set in [decision 0043](../decisions/0043-webassembly-interface.md). All `unsafe` code of Core is in one module of this crate, and each function documents its conditions, as required by CORE-106.
 * The wrapper allocates buffers through an export and releases them through an export that erases them first. Secret values use buffers of fixed size, so no reallocation leaves copies behind.
+* Each export returns 0 on success and otherwise the code of the error, the same code as in Rust. Errors of the exports themselves, such as a null pointer where bytes are required, have the code 3001 and mark a defect of the wrapper.
+* The module imports one function, `random_fill` of the import module `quansium`, through which the custom backend of `getrandom` reaches the host.
 * The wrapper overwrites its own byte arrays with secret content after use. Strings in the JavaScript heap cannot be overwritten.
 * The module is built for `wasm32-unknown-unknown` with `panic = "abort"`. A panic stops the instance with a trap. The wrapper then discards the instance and creates a new one, so all open sessions end.
 * The wrapper passes one call at a time to an instance.
