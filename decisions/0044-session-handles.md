@@ -1,6 +1,6 @@
 # 0044. Keep unlocked secrets inside the WebAssembly instance
 
-* Status: Accepted
+* Status: Accepted, amended by [0075](0075-recovery-request-in-one-call.md)
 * Date: 2026-12-03
 
 ## Context

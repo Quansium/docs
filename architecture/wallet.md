@@ -121,7 +121,7 @@ A candidate becomes an account of the wallet only if all of these checks pass:
 
 * Core creates the backup phrase and the recovery phrase in the extension. Each phrase is shown once, written on paper by the user and confirmed by entering words chosen by the extension, as set in [decision 0051](../decisions/0051-recovery-phrase-handling.md).
 * The extension offers no copy of a phrase to the clipboard and no export to a file.
-* The backup phrase is entered only during restoration, as required by WAL-308. The recovery phrase is entered only to sign a recovery request or to search for accounts. In both cases Core opens a separate session and closes it after use.
+* The backup phrase is entered only during restoration, as required by WAL-308. The recovery phrase is entered only to sign a recovery request or to search for accounts. Core opens a separate session from the backup phrase and closes it after use. It takes the recovery phrase in single calls, so the recovery secret exists only during each call, as set in [decision 0075](../decisions/0075-recovery-request-in-one-call.md).
 * When the same recovery phrase is registered for a second account, the wallet warns that the accounts become linked in public, as set in [decision 0040](../decisions/0040-recovery-phrase.md).
 * When an account is created with a recovery key in its initial settings, the wallet warns that it can be restored only with both phrases until it is deployed.
 
