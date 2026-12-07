@@ -93,7 +93,7 @@ sequenceDiagram
 
 * After the vault is opened, the master secret stays in the memory of the instance, and the wrapper holds only a session handle, as set in [decision 0044](../decisions/0044-session-handles.md).
 * Derived private keys exist only during one call and are erased before it returns.
-* Signing a recovery request opens a separate session from the recovery phrase, which is closed after the signature.
+* A recovery request is signed in one call that takes the recovery phrase. The recovery secret exists only during the call, as set in [decision 0075](../decisions/0075-recovery-request-in-one-call.md).
 * A session is closed when the wallet locks, after inactivity as required by WAL-302, and when the instance is discarded.
 * In the extension, the instance with sessions runs in a worker of an offscreen document, as set in [decision 0048](../decisions/0048-core-in-offscreen-document.md) and described in the [wallet design](wallet.md#where-core-runs).
 

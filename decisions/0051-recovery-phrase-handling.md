@@ -1,6 +1,6 @@
 # 0051. Create the recovery phrase in the extension and keep it on paper
 
-* Status: Accepted
+* Status: Accepted, amended by [0075](0075-recovery-request-in-one-call.md)
 * Date: 2026-12-04
 
 ## Context

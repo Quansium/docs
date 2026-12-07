@@ -117,7 +117,7 @@ This also finds accounts that were recovered or that registered a recovery key a
 sequenceDiagram
   actor Owner
   participant New as New extension
-  participant Device as Recovery session in the new extension
+  participant Device as Core in the new extension
   participant Sender as Any sender
   participant Account as Account
   participant Old as Extension with current keys
@@ -139,7 +139,7 @@ sequenceDiagram
   end
 ```
 
-1. The owner enters the recovery phrase in the new extension. Core derives the recovery key in a separate session, as set in decision 0051. The new extension finds the account through the recovery key event, as defined in [account keys](../specs/account-keys.md#from-the-recovery-phrase), so neither the backup phrase nor the address is needed.
+1. The owner enters the recovery phrase in the new extension. Core derives the recovery key from the phrase in one call, as set in [decision 0075](../decisions/0075-recovery-request-in-one-call.md). The new extension finds the account through the recovery key event, as defined in [account keys](../specs/account-keys.md#from-the-recovery-phrase), so neither the backup phrase nor the address is needed.
 2. The request names the account, the chain, the recovery counter of the account and the new public keys. It is signed with the recovery key of [decision 0011](../decisions/0011-recovery.md). Its format is defined in [recovery request](../specs/recovery-request.md).
 3. The signature has 16,224 bytes and does not fit into a user operation of the canonical mempool. Any party submits it as a regular transaction. Verification needs about 25.7 million gas, below the limit of 32 million, as measured for [decision 0027](../decisions/0027-recovery-parameters.md).
 4. The delay of the account applies, between 3 and 30 days, as required by WAL-012.

@@ -46,14 +46,14 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0041](0041-recovery-key-event.md) | Announce the recovery key in an event | Accepted |
 | [0042](0042-core-crates.md) | Split Core into a verification crate and a signing crate | Accepted |
 | [0043](0043-webassembly-interface.md) | Connect WebAssembly and TypeScript through an own interface | Accepted |
-| [0044](0044-session-handles.md) | Keep unlocked secrets inside the WebAssembly instance | Accepted |
+| [0044](0044-session-handles.md) | Keep unlocked secrets inside the WebAssembly instance | Accepted, amended by 0075 |
 | [0045](0045-reference-implementation.md) | Check the formats of Core with a reference implementation in Python | Accepted |
 | [0046](0046-timing-computer.md) | Run timing tests on a dedicated computer | Accepted |
 | [0047](0047-release-publication.md) | Publish releases through trusted publishing after a manual approval | Accepted |
 | [0048](0048-core-in-offscreen-document.md) | Run Core in a worker of an offscreen document | Accepted |
 | [0049](0049-supported-browsers.md) | Support browsers based on Chromium in the first wallet release | Accepted |
 | [0050](0050-discovery-stop-rule.md) | Stop the search for accounts after 20 unused account indexes | Accepted |
-| [0051](0051-recovery-phrase-handling.md) | Create the recovery phrase in the extension and keep it on paper | Accepted |
+| [0051](0051-recovery-phrase-handling.md) | Create the recovery phrase in the extension and keep it on paper | Accepted, amended by 0075 |
 | [0052](0052-bundler-without-tracing.md) | Run the bundler without tracing and admit only Quansium accounts | Accepted |
 | [0053](0053-hosting-in-the-eu.md) | Host the Developer API and the bundler with a provider in the EU | Accepted |
 | [0054](0054-wallet-without-api.md) | Keep the Developer API out of the first wallet release | Accepted |
@@ -64,6 +64,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0060](0060-documentation-license.md) | License this repository under CC BY 4.0 and its code under Apache-2.0 | Accepted |
 | [0061](0061-contracts-license.md) | License the contracts under Apache-2.0 | Accepted |
 | [0062](0062-privacy-license.md) | Decide the license of the privacy module together with its proof system | Accepted |
+| [0075](0075-recovery-request-in-one-call.md) | Sign a recovery request in one call | Accepted |
 
 ## Statuses
 
