@@ -121,6 +121,8 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 * The module is built for `wasm32-unknown-unknown` with `panic = "abort"`. A panic stops the instance with a trap. The wrapper then discards the instance and creates a new one, so all open sessions end.
 * The wrapper passes one call at a time to an instance.
 * The TypeScript package contains the compiled module and loads nothing from remote servers, as required by WAL-303. It runs in browsers and in maintained Node.js releases, as required by CORE-202.
+* The TypeScript package is named `@quansium/core`. It ships the module as the separate file `core.wasm`, which the wrapper loads from the package or receives from the application as bytes, a compiled module or a response.
+* `Core.create()` compiles and instantiates the module asynchronously. The methods of the wrapper are synchronous, and errors are thrown as `CoreError` with the same code as in Rust.
 
 ## Randomness
 
