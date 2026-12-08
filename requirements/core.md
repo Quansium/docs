@@ -72,13 +72,13 @@ WebAssembly has limits on memory erasure and timing control. These limits are do
 
 | Criterion | Target |
 | --- | --- |
-| Hybrid signing in a browser on the reference device, 95th percentile | 100 ms, **proposed** |
-| Hybrid verification in a browser on the reference device, 95th percentile | 50 ms, **proposed** |
-| Compressed WebAssembly size with signing and verification | 500 kB, **proposed** |
-| Line coverage of project code | 95 percent, **proposed** |
+| Hybrid signing of a user operation in a browser on the reference device, 95th percentile | 25 ms |
+| Hybrid verification of a user operation in a browser on the reference device, 95th percentile | 5 ms |
+| WebAssembly size with signing and verification, compressed with gzip | 250 kB |
+| Line coverage of project code | 95 percent |
 | Known high or critical findings at release | 0 |
 
-The reference device is the timing computer of [decision 0076](../decisions/0076-timing-on-desktop.md). Its model is recorded together with the first measurements.
+The reference device is the timing computer of [decision 0076](../decisions/0076-timing-on-desktop.md), a desktop computer with an AMD Ryzen 5 5500. The targets were set on 8 December 2026 from the first measurements in Chromium, Firefox and WebKit. They are about three times the slowest result, so that they show a regression, and replace the proposed values of 100 ms, 50 ms and 500 kB.
 
 ## Out of scope
 
