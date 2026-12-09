@@ -1,6 +1,6 @@
 # 0076. Run timing tests on a desktop computer booted into Linux
 
-* Status: Accepted
+* Status: Accepted, amended by [0077](0077-timing-values-without-a-cause-in-the-code.md)
 * Date: 2026-12-07
 * Supersedes: [0046](0046-timing-computer.md)
 
@@ -30,7 +30,7 @@ Decision [0046](0046-timing-computer.md) has timing tests run on a dedicated x86
 
 * No computer is bought. A separate disk is needed if no spare disk is available.
 * The computer cannot be used for other work while the tests run, which can take several hours.
-* Noise from other work no longer hides or imitates a difference, so a value above the threshold that repeats is attributed to the code and blocks the release.
+* Noise from other work no longer hides or imitates a difference, so a value above the threshold that repeats is attributed to the code and blocks the release, unless decision [0077](0077-timing-values-without-a-cause-in-the-code.md) applies.
 * The results hold for one processor and for the engine of Node.js. Other processors and browser engines can behave differently, which remains a limit of THR-209.
 * A fault of Windows does not affect the Linux disk, but a fault of the hardware stops both.
 
