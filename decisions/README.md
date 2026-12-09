@@ -65,7 +65,8 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0061](0061-contracts-license.md) | License the contracts under Apache-2.0 | Accepted |
 | [0062](0062-privacy-license.md) | Decide the license of the privacy module together with its proof system | Accepted |
 | [0075](0075-recovery-request-in-one-call.md) | Sign a recovery request in one call | Accepted |
-| [0076](0076-timing-on-desktop.md) | Run timing tests on a desktop computer booted into Linux | Accepted |
+| [0076](0076-timing-on-desktop.md) | Run timing tests on a desktop computer booted into Linux | Accepted, amended by 0077 |
+| [0077](0077-timing-values-without-a-cause-in-the-code.md) | Release despite repeated timing values that have no cause in the code | Accepted |
 
 ## Statuses
 
