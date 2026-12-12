@@ -14,7 +14,7 @@ Decision [0076](0076-timing-on-desktop.md) attributes a value above the threshol
 * The machine code of the reduction and of SHA-512 has no branches and no memory accesses that depend on the input.
 * Each step of the reduction, measured alone, stayed below 4.5 with a zero input against a random input. The whole reduction gave values from 21 to 117 with these inputs, and their sign changed between runs and within one run.
 * A chain of multiplications without branches and without memory accesses ran faster with zero operands in every repetition, by about 0.1 ns. The processor itself shows small differences that depend on the values of operands.
-* In WebAssembly in Node.js, the P-256 public key gave 5.1 and 8.3 in the first run. This value is not covered by the analysis above and is measured again.
+* In WebAssembly in Node.js, the P-256 public key gave 5.1 and 8.3 in the first run. This value is not covered by the analysis above. Later runs showed a dependence of the time on the private key, and decision [0078](0078-mask-p256-multiplications.md) removes it with a change of the code.
 
 The statistical test cannot separate such effects of the processor from a dependence of the code on secrets. A rule that blocks on every repeated value would block on effects that no change of the code removes.
 

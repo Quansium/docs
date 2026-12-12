@@ -67,6 +67,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0075](0075-recovery-request-in-one-call.md) | Sign a recovery request in one call | Accepted |
 | [0076](0076-timing-on-desktop.md) | Run timing tests on a desktop computer booted into Linux | Accepted, amended by 0077 |
 | [0077](0077-timing-values-without-a-cause-in-the-code.md) | Release despite repeated timing values that have no cause in the code | Accepted |
+| [0078](0078-mask-p256-multiplications.md) | Mask the multiplications of the P-256 base point | Accepted |
 
 ## Statuses
 

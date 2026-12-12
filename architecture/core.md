@@ -69,7 +69,7 @@ Each primitive is reached through an internal trait of Core. One backend is sele
 * The expanded ML-DSA-65 key is computed by Core from the public key with SHAKE from `sha3` 0.10.9. This code handles public data only, which [decision 0004](../decisions/0004-proven-implementations.md) allows.
 * Off-chain verification of a signature field takes the ML-DSA-65 public key from the caller, requires its expanded key to equal `K` in the field and verifies the ML-DSA-65 component with `fips204`, so Core has no ML-DSA-65 verification of its own.
 * The reduction of the P-256 private key in [key derivation](../specs/key-derivation.md#ecdsa-p-256-component) uses the constant time arithmetic of `crypto-bigint` 0.7.11.
-* Beyond the crates of decision 0031, Core uses only crates that these already depend on, at the same versions: `sha3`, `crypto-bigint`, `getrandom` 0.4.3, `rand_core` 0.6.4 and 0.10.1, `zeroize` 1.9.2 and `subtle` 2.6.1.
+* Beyond the crates of decision 0031, Core uses only crates that these already depend on, at the same versions: `sha3`, `crypto-bigint`, `rfc6979` 0.6.0, `getrandom` 0.4.3, `rand_core` 0.6.4 and 0.10.1, `zeroize` 1.9.2 and `subtle` 2.6.1.
 
 ## Sessions
 
@@ -138,6 +138,7 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 * ML-DSA-65 and SLH-DSA sign in the hedged variant, and the ECDSA nonce follows RFC 6979 with added randomness, as set in [decision 0023](../decisions/0023-composite-signature.md).
 * Core verifies every signature before it releases it, as required by CORE-109. For a composite signature, both components are verified.
 * `fips204` returns an error after 814 signing attempts, as described in decision 0031. Core then signs again with fresh randomness, at most three more times, and returns an error only if all attempts fail.
+* The multiplications of the P-256 base point with the private key and with the ECDSA nonce use a new random mask, and Core computes the equation of the ECDSA signature with the scalars of `p256`, as set in [decision 0078](../decisions/0078-mask-p256-multiplications.md).
 * Account signing interfaces produce only complete composite signatures, as required by CORE-006.
 
 ## Secret types
