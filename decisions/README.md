@@ -49,7 +49,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0044](0044-session-handles.md) | Keep unlocked secrets inside the WebAssembly instance | Accepted, amended by 0075 |
 | [0045](0045-reference-implementation.md) | Check the formats of Core with a reference implementation in Python | Accepted |
 | [0046](0046-timing-computer.md) | Run timing tests on a dedicated computer | Superseded by 0076 |
-| [0047](0047-release-publication.md) | Publish releases through trusted publishing after a manual approval | Accepted |
+| [0047](0047-release-publication.md) | Publish releases through trusted publishing after a manual approval | Accepted, amended by 0079 |
 | [0048](0048-core-in-offscreen-document.md) | Run Core in a worker of an offscreen document | Accepted |
 | [0049](0049-supported-browsers.md) | Support browsers based on Chromium in the first wallet release | Accepted |
 | [0050](0050-discovery-stop-rule.md) | Stop the search for accounts after 20 unused account indexes | Accepted |
@@ -68,6 +68,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0076](0076-timing-on-desktop.md) | Run timing tests on a desktop computer booted into Linux | Accepted, amended by 0077 |
 | [0077](0077-timing-values-without-a-cause-in-the-code.md) | Release despite repeated timing values without a cause found in the code | Accepted |
 | [0078](0078-mask-p256-multiplications.md) | Mask the multiplications of the P-256 base point | Accepted |
+| [0079](0079-npm-staged-publishing.md) | Approve the npm package a second time on npm | Accepted |
 
 ## Statuses
 
