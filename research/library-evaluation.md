@@ -124,6 +124,7 @@ Lines of Rust count non-empty lines without comments in `src`. `fips204`, `fips2
 ## Limits of these results
 
 * Native timing ran in a virtual machine that also ran other work. Results above the threshold could not be reproduced and do not rule out small secret-dependent differences.
+* The timing tests choose the input by its class directly before the measurement. Tests of Core with this design gave values that came from the tests, as described in [decision 0077](../decisions/0077-timing-values-without-a-cause-in-the-code.md). These tests have to be corrected before they are repeated.
 * The Chromium page was not visible during the run, which can lower its priority. Firefox and Safari were not measured.
 * No candidate has an independent audit. The constant-time claims of the maintainers and the formal verification of libcrux were not checked beyond the tests described here.
 * Advisories and release data reflect 2 December 2026.
