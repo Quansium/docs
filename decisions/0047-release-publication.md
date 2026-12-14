@@ -1,6 +1,6 @@
 # 0047. Publish releases through trusted publishing after a manual approval
 
-* Status: Accepted
+* Status: Accepted, amended by [0079](0079-npm-staged-publishing.md)
 * Date: 2026-12-03
 
 ## Context

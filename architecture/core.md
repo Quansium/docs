@@ -230,14 +230,19 @@ flowchart TD
   c -->|No| x[Release stops]
   c -->|Yes| w[Job in environment release waits]
   t --> w
-  l[User builds the module locally and compares SHA-256] --> ap[Approval by the user]
+  l[User builds the files locally and compares SHA-256] --> ap[Approval by the user]
   w --> ap
   ap --> cr[crates.io: quansium-verify, then quansium-core]
-  ap --> np[npm: package with provenance]
-  ap --> gh[GitHub release: notes, bill of materials, attestations]
+  ap --> at[Attestations of all files]
+  ap --> st[npm: package in staging]
+  st --> ap2[Second approval by the user on npm]
+  ap2 --> np[npm: public package]
+  cr --> gh[GitHub release: notes and bills of materials]
+  np --> gh
 ```
 
-* Releases are published from the public `core` repository through trusted publishing, after the approval of the user, as set in [decision 0047](../decisions/0047-release-publication.md).
+* Releases are published from the public `core` repository through trusted publishing, after the approval of the user, as set in [decision 0047](../decisions/0047-release-publication.md). The npm package needs a second approval on npm, as set in [decision 0079](../decisions/0079-npm-staged-publishing.md).
+* The steps of a release are in [RELEASING.md](https://github.com/Quansium/core/blob/main/RELEASING.md) of `core`.
 * No publication token is stored in GitHub or in the repository.
 * The release notes contain the SHA-256 of the WebAssembly module, as required by GEN-004.
 
@@ -246,10 +251,12 @@ flowchart TD
 | Versions | Semantic Versioning, as required by GEN-005. Both crates and the npm package share one version. |
 | Versions before the audit | 0.x |
 | Formats | The versions of formats are independent of the versions of packages. A changed format gets a new version in its specification. |
-| Reproducible build | Pinned toolchain, `--locked` and paths remapped with `--remap-path-prefix`, so the module does not depend on the directory of the build |
-| Comparison of builds | Two jobs of the workflow and the computer of the user, by SHA-256 of the module |
-| Signatures | Provenance on npm and artifact attestations for the module, the `.crate` files and the npm package |
-| Bill of materials | CycloneDX for the crates and the package, as required by GEN-003 |
+| Reproducible build | Pinned toolchain, `--locked` and paths remapped with `--remap-path-prefix`, so the module does not depend on the directory of the build, the directory of cargo or installed sources of the standard library. This holds for builds on Linux. |
+| Comparison of builds | Two jobs of the workflow, by the contents of the module, and the computer of the user, by SHA-256 of the module, the `.crate` files and the npm package |
+| Signatures | Artifact attestations for all files of the release, and provenance on npm |
+| Bill of materials | CycloneDX for each crate and the npm package, as required by GEN-003. The bill of the npm package lists the crates compiled into the module. |
+| Notices | The npm package contains the licenses of the libraries compiled into the module |
+| Tags | Version tags cannot be moved or deleted. A failed release gets a new version. |
 | Order of publication | `quansium-verify` before `quansium-core`, which depends on it |
 | Continuous integration | Actions pinned to a full commit hash, as set in [decision 0010](../decisions/0010-development-workflow.md). Each job gets only the permissions it needs, as required by GEN-006. Only the publication job may request a token for trusted publishing and attestations. |
 
@@ -257,5 +264,6 @@ flowchart TD
 
 * The first publication takes place only after the test vectors exist and the `core` repository is public.
 * The accounts on crates.io and npm use security keys, as required by GEN-106, and access to them is documented, as required by GEN-110.
-* Both registries configure trusted publishing on an existing package. The user therefore publishes the first version of each package from their own computer, with a token that is limited to these packages, has the shortest available expiry and is revoked right after use.
+* Both registries configure trusted publishing on an existing package. The user therefore publishes the first version of each package from their own computer, with a token for the crates that is limited to them, has the shortest available expiry and is revoked right after use, and in a short session of `npm login` for the npm package.
+* The workflow then compares the published versions with its files, attests the files and creates the release. It publishes nothing again.
 * npm expects the first publication through a new trusted publisher within two days of its configuration, so the configuration is made shortly before the next release.
