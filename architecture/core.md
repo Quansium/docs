@@ -95,7 +95,7 @@ sequenceDiagram
 * Derived private keys exist only during one call and are erased before it returns.
 * A recovery request is signed in one call that takes the recovery phrase. The recovery secret exists only during the call, as set in [decision 0075](../decisions/0075-recovery-request-in-one-call.md).
 * A session is closed when the wallet locks, after inactivity as required by WAL-302, and when the instance is discarded.
-* A session handle is a number counted from 1 in each instance and never reused, so a closed handle returns an error and never reaches another session. Core has no clock, so the extension closes a session after inactivity, and it closes all sessions when the wallet locks.
+* A session handle is a number that counts from 1 and is never reused, also after the instance was replaced, so a closed handle returns an error and never reaches another session. Core has no clock, so the extension closes a session after inactivity, and it closes all sessions when the wallet locks.
 * In the extension, the instance with sessions runs in a worker of an offscreen document, as set in [decision 0048](../decisions/0048-core-in-offscreen-document.md) and described in the [wallet design](wallet.md#where-core-runs).
 
 | Value | Direction | Secret |
@@ -118,7 +118,9 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 * Each export returns 0 on success and otherwise the code of the error, the same code as in Rust. Errors of the exports themselves, such as a null pointer where bytes are required, have the code 3001 and mark a defect of the wrapper.
 * The module imports one function, `random_fill` of the import module `quansium`, through which the custom backend of `getrandom` reaches the host.
 * The wrapper overwrites its own byte arrays with secret content after use. Strings in the JavaScript heap cannot be overwritten.
-* The module is built for `wasm32-unknown-unknown` with `panic = "abort"`. A panic stops the instance with a trap. The wrapper then discards the instance and creates a new one, so all open sessions end.
+* The module is built for `wasm32-unknown-unknown` with `panic = "abort"`. A panic stops the instance with a trap. The wrapper then overwrites the memory of the instance, discards it and creates a new one, so all open sessions end. An exhausted call stack is handled in the same way.
+* Every export that reaches a secret erases the stack that it used, as set in [decision 0080](../decisions/0080-erase-the-stack.md).
+* The wrapper accepts bytes only as a `Uint8Array`, so JavaScript never converts other values to bytes.
 * The wrapper passes one call at a time to an instance.
 * The TypeScript package contains the compiled module and loads nothing from remote servers, as required by WAL-303. It runs in browsers and in maintained Node.js releases, as required by CORE-202.
 * The TypeScript package is named `@quansium/core`. It ships the module as the separate file `core.wasm`, which the wrapper loads from the package or receives from the application as bytes, a compiled module or a response.
@@ -138,12 +140,13 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 * ML-DSA-65 and SLH-DSA sign in the hedged variant, and the ECDSA nonce follows RFC 6979 with added randomness, as set in [decision 0023](../decisions/0023-composite-signature.md).
 * Core verifies every signature before it releases it, as required by CORE-109. For a composite signature, both components are verified.
 * `fips204` returns an error after 814 signing attempts, as described in decision 0031. Core then signs again with fresh randomness, at most three more times, and returns an error only if all attempts fail.
-* The multiplications of the P-256 base point with the private key and with the ECDSA nonce use a new random mask, and Core computes the equation of the ECDSA signature with the scalars of `p256`, as set in [decision 0078](../decisions/0078-mask-p256-multiplications.md).
+* The multiplications of the P-256 base point with the private key and with the ECDSA nonce use a new random mask, and Core computes the equation of the ECDSA signature with the scalars of `p256`, as set in [decision 0078](../decisions/0078-mask-p256-multiplications.md). The nonce is inverted with a second mask, as set in [decision 0081](../decisions/0081-mask-the-inverse-of-the-nonce.md).
 * Account signing interfaces produce only complete composite signatures, as required by CORE-006.
 
 ## Secret types
 
 * Types that hold secrets erase their memory when they are dropped, through `zeroize`. They implement neither `Debug`, `Display` nor `Clone`, and they cannot be serialized, as required by CORE-102.
+* A test searches the memory of the WebAssembly module for copies of secrets after every operation. In native programs copies on the stack can remain.
 * Secret values are compared in constant time through `subtle`, as required by CORE-103.
 
 ## Errors

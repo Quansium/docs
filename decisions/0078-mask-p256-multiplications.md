@@ -1,6 +1,6 @@
 # 0078. Mask the multiplications of the P-256 base point
 
-* Status: Accepted
+* Status: Accepted, amended by [0081](0081-mask-the-inverse-of-the-nonce.md)
 * Date: 2026-12-11
 
 ## Context
