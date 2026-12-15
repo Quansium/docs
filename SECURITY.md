@@ -19,9 +19,9 @@ Never include real private keys, seed phrases or personal data.
 | --- | --- |
 | Acknowledgement | 3 working days |
 | Initial assessment | 10 working days |
-| Fix or mitigation plan | Based on severity, agreed with the reporter |
+| Fix or mitigation | By the level of the incident, as set in the [incident response procedure](security/incident-response.md#levels) |
 
-Reporters are credited in the advisory unless they prefer otherwise. Details are published after a fix is available, or on a date agreed with the reporter.
+Reporters are credited in the advisory unless they prefer otherwise. Details are published after a fix is available, or on a date agreed with the reporter, and at the latest 90 days after the report.
 
 ## Scope
 
