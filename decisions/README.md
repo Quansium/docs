@@ -66,11 +66,12 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0062](0062-privacy-license.md) | Decide the license of the privacy module together with its proof system | Accepted |
 | [0075](0075-recovery-request-in-one-call.md) | Sign a recovery request in one call | Accepted |
 | [0076](0076-timing-on-desktop.md) | Run timing tests on a desktop computer booted into Linux | Accepted, amended by 0077 |
-| [0077](0077-timing-values-without-a-cause-in-the-code.md) | Release despite repeated timing values without a cause found in the code | Accepted |
+| [0077](0077-timing-values-without-a-cause-in-the-code.md) | Release despite repeated timing values without a cause found in the code | Accepted, amended by 0082 |
 | [0078](0078-mask-p256-multiplications.md) | Mask the multiplications of the P-256 base point | Accepted, amended by 0081 |
 | [0079](0079-npm-staged-publishing.md) | Approve the npm package a second time on npm | Accepted |
 | [0080](0080-erase-the-stack.md) | Erase the stack of the WebAssembly module after operations with secrets | Accepted |
 | [0081](0081-mask-the-inverse-of-the-nonce.md) | Mask the inverse of the ECDSA nonce | Accepted |
+| [0082](0082-native-timing-value-follows-code-placement.md) | Release with a native timing value that follows the placement of the code | Accepted |
 
 ## Statuses
 
