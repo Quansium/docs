@@ -212,7 +212,7 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 
 * Timing tests run on a desktop computer booted into Linux from a separate disk, as set in [decision 0076](../decisions/0076-timing-on-desktop.md), natively and in WebAssembly in Node.js.
 * They follow the method of the [library evaluation](../research/library-evaluation.md) and extend its tests to the code of the project that handles secrets.
-* Results are added to the repository through a pull request. A value above the threshold that repeats blocks the release, unless the conditions of [decision 0077](../decisions/0077-timing-values-without-a-cause-in-the-code.md) hold: no branches or memory accesses that depend on secrets in the machine code, each part below the threshold when measured alone, and a difference below one clock cycle. Natively, [decision 0082](../decisions/0082-native-timing-value-follows-code-placement.md) also accepts a value that follows the placement of the code, as a known limitation named in the changelog.
+* Results are added to the repository through a pull request. A value above the threshold that repeats blocks the release, unless the conditions of [decision 0084](../decisions/0084-limits-for-timing-differences.md) hold: no branches or memory accesses that depend on secrets, a difference of at most 10 clock cycles and 0.1 percent of the time of the operation, and an entry in the changelog as a known limitation.
 * The results of December 2026 and their analysis are in `timing/results` of the `core` repository.
 
 ### Coverage and dependencies

@@ -84,7 +84,7 @@ Q = d * G
 
 * `m` is the order `n` of P-256 reduced by 1, and `G` is its base point.
 * This is the method of [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final), Appendix A.2.1, with the conversion of Appendix A.4.1. The 384 bits of `x` are more than the 352 bits that Table A.2 recommends for P-256.
-* The reduction MUST take the same time for every value of `x`, as required by CORE-103.
+* The reduction MUST execute the same instructions and memory accesses for every value of `x`, as required by CORE-103.
 * `Q` is encoded as defined in [account keys](account-keys.md#p-256-public-key).
 
 ## Recovery key
