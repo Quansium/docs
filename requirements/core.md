@@ -36,7 +36,7 @@ Core provides cryptographic operations, key management and formats. The SDK expo
 | --- | --- |
 | CORE-101 | Project code MUST NOT implement ML-DSA, SLH-DSA or ML-KEM operations on secret data, as set in [decision 0004](../decisions/0004-proven-implementations.md). |
 | CORE-102 | Secret types MUST erase their memory when released and MUST NOT be printable or implicitly copyable. |
-| CORE-103 | Execution time and memory access patterns of project code MUST NOT depend on secret values. |
+| CORE-103 | The executed instructions and the memory accesses of project code MUST NOT depend on secret values. Differences of the measured time MUST stay within the limits of [decision 0084](../decisions/0084-limits-for-timing-differences.md). |
 | CORE-104 | Randomness MUST come from the operating system or browser cryptographic source. Failure MUST abort the operation. |
 | CORE-105 | Untrusted input MUST NOT cause a panic, unbounded allocation or undefined behavior. |
 | CORE-106 | Project code MUST NOT use `unsafe`, except at documented foreign function boundaries. |

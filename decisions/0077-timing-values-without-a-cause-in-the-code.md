@@ -1,6 +1,6 @@
 # 0077. Release despite repeated timing values without a cause found in the code
 
-* Status: Accepted, amended by [0082](0082-native-timing-value-follows-code-placement.md)
+* Status: Accepted, amended by [0084](0084-limits-for-timing-differences.md)
 * Date: 2026-12-14
 * Amends: [0076](0076-timing-on-desktop.md)
 

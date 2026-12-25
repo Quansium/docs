@@ -1,6 +1,6 @@
 # 0082. Release with a native timing value that follows the placement of the code
 
-* Status: Accepted
+* Status: Superseded by [0084](0084-limits-for-timing-differences.md)
 * Date: 2026-12-20
 * Amends: [0077](0077-timing-values-without-a-cause-in-the-code.md)
 
