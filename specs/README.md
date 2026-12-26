@@ -4,19 +4,19 @@ This section defines byte formats that independent implementations must reproduc
 
 | Specification | Content | Status |
 | --- | --- | --- |
-| [Account signatures](account-signatures.md) | Contexts, encoding of user operations and messages, signature field, verification | Draft |
-| [Account keys](account-keys.md) | Expanded ML-DSA-65 key, key commitment, recovery key, address of an account, key events, discovery | Draft |
-| [Recovery request](recovery-request.md) | Content, encoding, signing and verification of a recovery request | Draft |
-| [Key derivation](key-derivation.md) | Derivation of account keys from the master secret and of the recovery key from the recovery secret | Draft |
-| [Phrases](phrases.md) | Encoding, generation and parsing of the backup phrase and the recovery phrase | Draft |
-| [Vault](vault.md) | Encrypted storage of the master secret in the extension | Draft |
+| [Account signatures](account-signatures.md) | Contexts, encoding of user operations and messages, signature field, verification | Stable |
+| [Account keys](account-keys.md) | Expanded ML-DSA-65 key, key commitment, recovery key, address of an account, key events, discovery | Stable |
+| [Recovery request](recovery-request.md) | Content, encoding, signing and verification of a recovery request | Stable |
+| [Key derivation](key-derivation.md) | Derivation of account keys from the master secret and of the recovery key from the recovery secret | Stable |
+| [Phrases](phrases.md) | Encoding, generation and parsing of the backup phrase and the recovery phrase | Stable |
+| [Vault](vault.md) | Encrypted storage of the master secret in the extension | Stable |
 
 ## Status
 
 * **Draft.** The format is designed but not yet implemented. It can change without a new version.
 * **Stable.** Core implements the format, and test vectors are published. A change requires a new version.
 
-Test vectors are produced with Core in phase 2 and checked with the reference implementation in Python of [decision 0045](../decisions/0045-reference-implementation.md), as required by CORE-303. Their files are described in [Core and SDK](../architecture/core.md#test-vectors-of-the-project).
+All specifications are Stable since the release of Core 0.1.0 on 25 December 2026. Test vectors are produced with Core and checked with the reference implementation in Python of [decision 0045](../decisions/0045-reference-implementation.md), as required by CORE-303. Their files are described in [Core and SDK](../architecture/core.md#test-vectors-of-the-project).
 
 ## Conventions
 

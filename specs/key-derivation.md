@@ -1,6 +1,6 @@
 # Key derivation
 
-* Status: Draft
+* Status: Stable
 * Version: 1
 * Decisions: [0024](../decisions/0024-key-derivation.md), [0040](../decisions/0040-recovery-phrase.md)
 
