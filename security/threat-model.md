@@ -1,7 +1,7 @@
 # Threat model
 
-* Version: 2
-* Date: 2026-12-05
+* Version: 3
+* Date: 2026-12-26
 * Scope: first releases of Core, Developer API, Wallet and Privacy
 
 ## Method
@@ -77,6 +77,7 @@ ASM-06 depends on parties described in [network trust](network-trust.md). It can
 flowchart LR
   user([User])
   page[Connected website]
+  app[Application of a developer]
   companion[Companion application]
   subgraph device [User device]
     ext[Extension]
@@ -96,7 +97,8 @@ flowchart LR
   companion --> ext
   ext --> core
   core --> vault
-  ext --> api
+  app --> api
+  api --> rpc
   ext --> rpc
   ext --> bundler
   bundler --> entry
@@ -114,6 +116,8 @@ flowchart LR
 | BND-06 | Account to other contracts | Calls, ERC-1271 checks |
 | BND-07 | User to pool | Commitments, proofs, encrypted notes |
 | BND-08 | Project to user | Releases, documentation, announcements |
+| BND-09 | Application of a developer to the Developer API | Access key, public keys, signatures, operations to prepare, results |
+| BND-10 | Services to the node provider and the secret manager | Access key of the node provider, public data of the chain, secrets of the services |
 
 ## Threats to accounts and contracts
 
@@ -158,7 +162,7 @@ flowchart LR
 
 | ID | Threat | Adversary | Addressed by | Residual |
 | --- | --- | --- | --- | --- |
-| THR-301 | The API reports a false verification result or key state. | ADV-05 | API-002, API-003, API-104 | Medium for clients that skip local checks |
+| THR-301 | The API or its node provider reports a false verification result or key state. | ADV-04, ADV-05 | API-002, API-003, API-104 | Medium for clients that skip local checks |
 | THR-302 | The API prepares an operation different from the request. | ADV-05 | API-103, WAL-205 | Low |
 | THR-303 | Access credentials of a client are stolen. | ADV-03, ADV-06 | API-106, API-107 | Low, no access to assets |
 | THR-304 | Stored client data is disclosed. | ADV-05, ADV-12 | API-201, API-202, API-203 | Low |
@@ -167,6 +171,9 @@ flowchart LR
 | THR-307 | A bundler delays or withholds operations. | ADV-04, ADV-07 | WAL-008, WAL-107 | Medium |
 | THR-308 | The key of a bundler is compromised. | ADV-05, ADV-10 | WAL-001, WAL-002 | Low, loss limited to the funds of the bundler |
 | THR-309 | Recorded traffic is decrypted later. | ADV-01, ADV-10 | API-108 | Low |
+| THR-310 | Crafted or expensive requests stop the API or exhaust its memory. | ADV-02 | API-106 | Low for access to assets |
+| THR-311 | The server, its certificate key or its other secrets are taken over, and an attacker answers in place of the API. | ADV-05, ADV-06 | API-104, API-105, GEN-104, GEN-106 | Medium for clients that skip local checks |
+| THR-312 | Errors or logs of the API disclose a part of a request. | ADV-05 | API-102, API-202, API-203 | Low |
 
 ## Threats to privacy
 
@@ -207,6 +214,7 @@ flowchart LR
 | Proofs in the pool | Not selected | Not selected | Depends on the proof system, see THR-402 |
 | Operation hashes and addresses | Keccak-256 | Keccak-256 | Reduced margin, see decision 0020 |
 | Transport to services | Elliptic curve key agreement | ML-KEM where supported | Confidentiality depends on the client and service |
+| Certificates of services | ECDSA P-256 | None | A service can be impersonated. Clients check results locally, and assets stay protected by the account. |
 | Bundler transactions | secp256k1 | None | Bundler funds at risk |
 | Signatures of commits and releases | Ed25519 and ECDSA P-256 | None | Signatures can be forged. Hashes recorded earlier, in lock files and release notes, still identify genuine releases. |
 | Elysium, bridges, parent chain | secp256k1 and BLS | None | See [network trust](network-trust.md) |
@@ -237,3 +245,4 @@ The model is reviewed at the start of each phase and after each relevant change,
 | Date | Occasion | Changes |
 | --- | --- | --- |
 | 2026-12-05 | Start of phase 2 | THR-215 and THR-508 added for crafted input to Core and for releases of Core in registries. AST-07, THR-501 and THR-505 extended to registries, packages and channels. Signatures of commits and releases added to the use of cryptography. The question on limits for transfers moved to the residual risks, as set in decision 0033. |
+| 2026-12-26 | Start of phase 3 | THR-310, THR-311 and THR-312 added for exhaustion, takeover and disclosure through errors of the API. THR-301 extended to the node provider. Boundaries of the services BND-09 and BND-10 and the certificates of services added. The extension no longer uses the API, as set in decision 0054. |
