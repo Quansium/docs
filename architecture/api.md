@@ -64,7 +64,8 @@ flowchart LR
 
 * Access keys are 256 random bits. The API stores only an HMAC-SHA-256 of each key, computed with a key from the secret manager, as required by API-107. A key is shown once when it is issued.
 * A client can hold several keys at once, so that it can rotate them. Each key can be revoked.
-* Each key has limits on the number of requests, the size of a request, the size of a batch and the computation it may use, as required by API-106. Verification of SLH-DSA counts more than verification of ML-DSA. The values are set in phase 3 from measurements.
+* Each key has limits on the number of requests, the size of a request, the size of a batch and the computation it may use, as required by API-106. Computation is counted in units of at most about 1 ms of a processor: one for each signature, and one for each started part of 128 KiB of a request. Measurements showed that a signature of a recovery request takes less time than a signature of an account, so both count the same.
+* A new key allows 120 requests and 2,400 units in one minute, 2 MiB in one request and 16 signatures in one batch. The values were set from measurements on a development computer and are checked again on the server of the test environment.
 * Requests that contain a sequence of words from the list of the phrases are rejected and are not logged, as required by API-102.
 * Until the company exists, access keys are issued only for tests of the project.
 
@@ -133,7 +134,7 @@ flowchart LR
 | --- | --- |
 | Selected bundler, its limits and admission rules, support for tracing by the provider | Trial at the start of phase 4 |
 | Provider of the hosting | Start of phase 3 |
-| Values of the limits of the API | Measurements in phase 3 |
+| Check of the limits of the API on the server | Test environment in phase 3 |
 | Network addresses in security logs | Data protection impact assessment in phase 3 |
 | Public operation of the services | Phase 3 or later, when the company exists |
 | Own node of Elysium | Phase 3 or later, when the chain owner publishes the configuration of a node |
