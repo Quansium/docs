@@ -1,6 +1,6 @@
 # Recovery request
 
-* Status: Draft
+* Status: Stable
 * Version: 1
 * Decisions: [0011](../decisions/0011-recovery.md), [0027](../decisions/0027-recovery-parameters.md), [0034](../decisions/0034-pending-changes.md), [0038](../decisions/0038-signature-context.md), [0040](../decisions/0040-recovery-phrase.md)
 

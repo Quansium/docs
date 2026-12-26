@@ -1,6 +1,6 @@
 # Vault
 
-* Status: Draft
+* Status: Stable
 * Version: 1
 * Decisions: [0026](../decisions/0026-key-vault.md)
 

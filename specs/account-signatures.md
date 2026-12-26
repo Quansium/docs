@@ -1,6 +1,6 @@
 # Account signatures
 
-* Status: Draft
+* Status: Stable
 * Version: 1
 * Decisions: [0023](../decisions/0023-composite-signature.md), [0037](../decisions/0037-operation-encoding.md), [0038](../decisions/0038-signature-context.md), [0039](../decisions/0039-key-commitment.md)
 

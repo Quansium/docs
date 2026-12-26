@@ -1,6 +1,6 @@
 # Phrases
 
-* Status: Draft
+* Status: Stable
 * Version: 1
 * Decisions: [0025](../decisions/0025-backup-phrase.md), [0040](../decisions/0040-recovery-phrase.md)
 

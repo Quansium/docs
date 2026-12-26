@@ -1,6 +1,6 @@
 # Account keys
 
-* Status: Draft
+* Status: Stable
 * Version: 1
 * Decisions: [0028](../decisions/0028-solidity-verifiers.md), [0033](../decisions/0033-account-structure.md), [0036](../decisions/0036-account-discovery.md), [0039](../decisions/0039-key-commitment.md), [0041](../decisions/0041-recovery-key-event.md)
 
