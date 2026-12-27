@@ -1,6 +1,6 @@
 # 0042. Split Core into a verification crate and a signing crate
 
-* Status: Accepted
+* Status: Accepted, amended by [0086](0086-verify-plain-signatures-in-the-api.md)
 * Date: 2026-12-03
 
 ## Context

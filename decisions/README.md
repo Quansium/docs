@@ -44,7 +44,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0039](0039-key-commitment.md) | Commit to account keys with SHA-256 | Accepted |
 | [0040](0040-recovery-phrase.md) | Keep the recovery key as a recovery phrase | Accepted |
 | [0041](0041-recovery-key-event.md) | Announce the recovery key in an event | Accepted |
-| [0042](0042-core-crates.md) | Split Core into a verification crate and a signing crate | Accepted |
+| [0042](0042-core-crates.md) | Split Core into a verification crate and a signing crate | Accepted, amended by 0086 |
 | [0043](0043-webassembly-interface.md) | Connect WebAssembly and TypeScript through an own interface | Accepted |
 | [0044](0044-session-handles.md) | Keep unlocked secrets inside the WebAssembly instance | Accepted, amended by 0075 |
 | [0045](0045-reference-implementation.md) | Check the formats of Core with a reference implementation in Python | Accepted |
@@ -74,6 +74,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0082](0082-native-timing-value-follows-code-placement.md) | Release with a native timing value that follows the placement of the code | Superseded by 0084 |
 | [0084](0084-limits-for-timing-differences.md) | Limits for timing differences without a cause in the code | Accepted |
 | [0085](0085-libraries-of-the-developer-api.md) | Libraries of the Developer API | Accepted |
+| [0086](0086-verify-plain-signatures-in-the-api.md) | Verify plain signatures in the Developer API | Accepted |
 
 ## Statuses
 
