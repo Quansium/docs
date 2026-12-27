@@ -32,7 +32,7 @@ Arrows point from a user to what it depends on.
 | TypeScript package | Wrapper, type definitions and the compiled module | Holds user input briefly | Not applicable |
 
 * The Rust SDK consists of `quansium-verify` and `quansium-core`. The TypeScript SDK is the package, which contains Core compiled to WebAssembly, as set in [decision 0012](../decisions/0012-sdk-languages.md).
-* The Developer API depends only on `quansium-verify`, so its builds cannot contain the secret interfaces of Core, as required by CORE-016 and API-101.
+* The Developer API never depends on `quansium-core`, so its builds cannot contain the secret interfaces of Core, as required by CORE-016 and API-101.
 * Results are identical in both languages, because the TypeScript package runs the same Rust code, as required by CORE-203.
 
 ## Functions by specification

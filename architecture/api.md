@@ -33,7 +33,7 @@ flowchart LR
 
 | Component | Content | Secrets | Repository |
 | --- | --- | --- | --- |
-| Developer API | One service in Rust that depends only on `quansium-verify`, as set in [decision 0042](../decisions/0042-core-crates.md) | Key for the hashes of access keys, access key of the node provider | `api` |
+| Developer API | One service in Rust that verifies with `quansium-verify` and never depends on `quansium-core`, as set in decisions [0042](../decisions/0042-core-crates.md) and [0086](../decisions/0086-verify-plain-signatures-in-the-api.md) | Key for the hashes of access keys, access key of the node provider | `api` |
 | Bundler | An existing open source bundler with the configuration of the project, as set in decision 0035 | Key that pays for gas, access key of the node provider | `api`, configuration only |
 | Infrastructure code | Servers, network rules, backups and deployment of both services | None in the repository | `api` |
 | Status page | Static page with the state of the services, as required by GEN-403 | None | `api` |
@@ -50,6 +50,7 @@ flowchart LR
 | Key lookup | Chain and key commitments or recovery key identifiers | Addresses that emitted matching events, with the block of each event | API-002, [decision 0036](../decisions/0036-account-discovery.md) |
 | Preparation of operations | Chain, account and calls | User operation with gas values and the result of the simulation | API-004 |
 
+* Plain signatures are pure signatures of FIPS 204 and FIPS 205 with parameter sets of NIST category 3 or 5, as set in [decision 0086](../decisions/0086-verify-plain-signatures-in-the-api.md).
 * Results of the key lookup are hints. Clients check each candidate against the account, as defined in [account keys](../specs/account-keys.md#discovery).
 * The SDK recomputes the hash of every prepared operation and shows its decoded content before signing, as required by API-103. It can check every result locally or against a node chosen by the client, as required by API-104.
 * The API reads the chain only. It never signs, and it has no access to private keys, as required by API-101.
@@ -137,7 +138,6 @@ flowchart LR
 | --- | --- |
 | Selected bundler, its limits and admission rules, support for tracing by the provider | Trial at the start of phase 4 |
 | Provider of the hosting | Start of phase 3 |
-| Verification of ML-DSA and SLH-DSA signatures outside the Quansium formats, which `quansium-verify` does not offer | Phase 3 |
 | Check of the limits of the API on the server | Test environment in phase 3 |
 | Network addresses in security logs | Data protection impact assessment in phase 3 |
 | Public operation of the services | Phase 3 or later, when the company exists |
