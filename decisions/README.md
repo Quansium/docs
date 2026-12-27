@@ -73,6 +73,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0081](0081-mask-the-inverse-of-the-nonce.md) | Mask the inverse of the ECDSA nonce | Accepted |
 | [0082](0082-native-timing-value-follows-code-placement.md) | Release with a native timing value that follows the placement of the code | Superseded by 0084 |
 | [0084](0084-limits-for-timing-differences.md) | Limits for timing differences without a cause in the code | Accepted |
+| [0085](0085-libraries-of-the-developer-api.md) | Libraries of the Developer API | Accepted |
 
 ## Statuses
 

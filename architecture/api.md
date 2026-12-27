@@ -1,6 +1,6 @@
 # Developer API and infrastructure
 
-This document describes the Developer API, the bundler operated by the project and the infrastructure they run on. It follows decisions [0052](../decisions/0052-bundler-without-tracing.md) to [0054](../decisions/0054-wallet-without-api.md) and the earlier decisions they build on, in particular [0017](../decisions/0017-api-first-release.md) and [0035](../decisions/0035-bundler.md). The requirements are listed in the [Developer API requirements](../requirements/api.md).
+This document describes the Developer API, the bundler operated by the project and the infrastructure they run on. It follows decisions [0052](../decisions/0052-bundler-without-tracing.md) to [0054](../decisions/0054-wallet-without-api.md) and the earlier decisions they build on, in particular [0017](../decisions/0017-api-first-release.md) and [0035](../decisions/0035-bundler.md). The libraries of the API are set in [decision 0085](../decisions/0085-libraries-of-the-developer-api.md). The requirements are listed in the [Developer API requirements](../requirements/api.md).
 
 ## Components
 
@@ -120,6 +120,9 @@ flowchart LR
 | THR-307, bundler delays or withholds operations | The user can choose another bundler or submit directly |
 | THR-308, compromised key of the bundler | Separate server, small balance, key in the secret manager |
 | THR-309, recorded traffic decrypted later | Hybrid key exchange with ML-KEM-768 |
+| THR-310, crafted or expensive requests | Limits for size, batch, time, connections and computation |
+| THR-311, takeover of the server | The SDK checks results locally. The server holds no keys of users. |
+| THR-312, disclosure through errors or logs | Errors have codes and positions only, and contents are not logged |
 
 ## Known limitations
 
@@ -133,6 +136,7 @@ flowchart LR
 | --- | --- |
 | Selected bundler, its limits and admission rules, support for tracing by the provider | Trial at the start of phase 4 |
 | Provider of the hosting | Start of phase 3 |
+| Verification of ML-DSA and SLH-DSA signatures outside the Quansium formats, which `quansium-verify` does not offer | Phase 3 |
 | Values of the limits of the API | Measurements in phase 3 |
 | Network addresses in security logs | Data protection impact assessment in phase 3 |
 | Public operation of the services | Phase 3 or later, when the company exists |
