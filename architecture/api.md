@@ -84,7 +84,8 @@ flowchart LR
 | Security logs: time, key identifier, type of event | Security, for example failed authentication, exceeded limits and rejected secret material | 30 days, as required by API-203 |
 | Content of requests | Not stored after the response, as required by API-202 | Not kept |
 
-* Whether security logs contain network addresses is set in the data protection impact assessment of the services.
+* Events are counted for each type and access key and written once in a minute, so a flood of requests cannot fill the disk. The service deletes the files itself when they are 30 days old.
+* Security logs contain no network addresses for now. Whether they do later is set in the data protection impact assessment of the services.
 * Billing data exists only after a company exists, as required by API-302.
 
 ## Bundler
