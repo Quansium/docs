@@ -59,4 +59,4 @@
 | --- | --- |
 | GEN-501 | Before a legal entity exists, the project MUST NOT sell services or collect personal data of users of its products. |
 | GEN-502 | Applicability of Regulation (EU) 2024/2847 MUST be assessed before a product is made available on the Union market. |
-| GEN-503 | Products MUST NOT depend on a project token. Introducing one requires a separate decision and legal review. |
+| GEN-503 | Products MUST NOT depend on a project token. A function of the token in a product requires a separate decision. |

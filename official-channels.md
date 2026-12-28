@@ -13,7 +13,13 @@ Accounts in other services, package names in registries and addresses of deploye
 
 ## Token
 
-Quansium has not issued any token and runs no airdrop, presale or other sale of tokens. Any offer of a Quansium token does not come from the project. A token would require a separate decision and a legal review, as set by GEN-503, and would be announced only through the channels listed here.
+Quansium is launching a community token on Elysium, chain ID 99901.
+
+* The contract address is not published yet. It is added here and at [quansium.xyz](https://quansium.xyz) at launch. Until then, every address that claims to be this token is false.
+* The token has no function in the products today. Functions are planned and are announced only through the channels listed here.
+* Core, the Developer API and the wallet work without the token, as required by GEN-503.
+* The team keeps 2.5 percent of the supply.
+* An airdrop, a presale or another token that is not announced through the channels listed here does not come from the project.
 
 ## Keys and phrases
 
