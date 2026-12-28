@@ -13,13 +13,9 @@ Accounts in other services, package names in registries and addresses of deploye
 
 ## Token
 
-Quansium is launching a community token on Elysium, chain ID 99901.
+Quansium is launching a community token on Elysium, chain ID 99901. It has no function in the products yet. The team keeps 2.5 percent of the supply.
 
-* The contract address is not published yet. It is added here and at [quansium.xyz](https://quansium.xyz) at launch. Until then, every address that claims to be this token is false.
-* The token has no function in the products today. Functions are planned and are announced only through the channels listed here.
-* Core, the Developer API and the wallet work without the token, as required by GEN-503.
-* The team keeps 2.5 percent of the supply.
-* An airdrop, a presale or another token that is not announced through the channels listed here does not come from the project.
+The contract address is published here and at [quansium.xyz](https://quansium.xyz) at launch. Until then, every address that claims to be this token is false.
 
 ## Keys and phrases
 
