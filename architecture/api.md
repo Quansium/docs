@@ -85,7 +85,7 @@ flowchart LR
 | Content of requests | Not stored after the response, as required by API-202 | Not kept |
 
 * Events are counted for each type and access key and written once in a minute, so a flood of requests cannot fill the disk. The service deletes the files itself when they are 30 days old.
-* Security logs contain no network addresses for now. Whether they do later is set in the data protection impact assessment of the services.
+* Security logs contain no network addresses. Requests with a valid key are linked to the identifier of the key, and the number of other requests is enough to notice an attack. During an incident that cannot be handled without them, addresses can be recorded for its duration, for 30 days at most.
 * Billing data exists only after a company exists, as required by API-302.
 
 ## Bundler
@@ -140,6 +140,5 @@ flowchart LR
 | Selected bundler, its limits and admission rules, support for tracing by the provider | Trial at the start of phase 4 |
 | Provider of the hosting | Start of phase 3 |
 | Check of the limits of the API on the server | Test environment in phase 3 |
-| Network addresses in security logs | Data protection impact assessment in phase 3 |
 | Public operation of the services | Phase 3 or later, when the company exists |
 | Own node of Elysium | Phase 3 or later, when the chain owner publishes the configuration of a node |
