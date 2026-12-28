@@ -13,9 +13,15 @@ Accounts in other services, package names in registries and addresses of deploye
 
 ## Token
 
-Quansium is launching a community token on Elysium, chain ID 99901. It is planned to get functions in the products. The team keeps 2.5 percent of the supply.
+The Quansium community token (QNS) is on Elysium, chain ID 99901. It is planned to get functions in the products. The team keeps 2.5 percent of the supply.
 
-The contract address is published here and at [quansium.xyz](https://quansium.xyz) at launch. Until then, every address that claims to be this token is false.
+Contract address, also at [quansium.xyz](https://quansium.xyz):
+
+```text
+0x1a7f5d6346ebd1c197014925c97784ebd844b156
+```
+
+Any other address that claims to be this token is false.
 
 ## Keys and phrases
 
