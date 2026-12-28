@@ -1,6 +1,6 @@
 # Incident response
 
-This procedure covers security incidents of all products of Quansium, as required by GEN-103. It applies together with the [security policy](../SECURITY.md), which describes how vulnerabilities are reported. Each product has its own part. The parts of the Developer API and of the wallet are added before their release, in phases 3 and 4.
+This procedure covers security incidents of all products of Quansium, as required by GEN-103. It applies together with the [security policy](../SECURITY.md), which describes how vulnerabilities are reported. Each product has its own part. The part of the wallet is added before its release, in phase 4.
 
 ## Incidents
 
@@ -75,6 +75,32 @@ This part covers the crates `quansium-verify` and `quansium-core` on crates.io a
 | A package or crate imitates Core | It is reported to the registry, and the official channels name the real packages. |
 
 Users of a vulnerable version of Core update the dependency. Accounts whose keys may be exposed are protected by the owner: by rotating the affected keys, or by moving the funds to a new account, as described in the advisory. The steps that the wallet takes for its users are part of its own procedure.
+
+## Developer API
+
+This part covers the hosted service of the [Developer API](../architecture/api.md). The service holds no private keys, phrases or assets, so its takeover cannot authorize an operation, as required by API-105. The harm is limited to false answers, stolen access and an outage. Clients that check results locally with the SDK detect false answers.
+
+| Situation | Response |
+| --- | --- |
+| An access key of a client is leaked | Medium. The key is revoked with the command `revoke-key`, by its identifier or by its value, and the service reads the keys again. The response is finished only when the security logs show `keys-reloaded` and a request with the key is refused. The client gets a new key, and the logs of the last 30 days are checked for use of the old one. |
+| The secrets of the hashes or the file with the access keys are disclosed | High. The access keys have 256 random bits and cannot be found from their hashes, but someone who can write the file can add a key. The secrets are replaced, every client gets a new key, and the service is started again, because it reads the secrets only when it starts. |
+| The server, its certificate key or the account at the hosting provider is taken over, or may be | Critical. The service is taken off the network first. The certificate is revoked, and the credentials of the hosting provider, the domain and the node provider are replaced. The service is then built again from a reviewed commit on a new server, never repaired in place. Clients are told the period in which answers may have been false. |
+| The service gives a wrong verification result or a wrong key state | Critical if a signature that is not valid is reported as valid, otherwise High. The affected path is switched off until the fix is released. If the cause is in `quansium-verify`, the part of Core applies too. |
+| A client sends a phrase or a private key | The request is refused, and nothing of it is stored. The client is told, without repeating any content, that the secret must be treated as exposed and that the accounts behind it need new keys. |
+| Requests exhaust the service | Medium. The limits of the access key are lowered, or the key is revoked. An attack without a valid key is handled at the network of the hosting provider. An outage does not block access to assets, as required by GEN-401. |
+| The node provider returns false or old data | High. The service changes to another provider or switches off the paths that read the chain. Verification of signatures does not depend on the node. |
+| Personal data may be disclosed | The level follows the effect on the persons. The record states within 24 hours which data is affected. The supervisory authority is notified within 72 hours after the project learns of the breach, unless a risk for the persons is unlikely, and the persons are told without delay if the risk is high, as set in Articles 33 and 34 of the [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj). |
+
+* The security logs of the affected period are copied to the record before they are deleted after 30 days. The copy is deleted with the end of the review.
+* Clients are informed through the contact they gave for their access, and everyone through the status page and the official channels.
+* The steps that depend on the hosting provider are completed when the provider is selected, and they are exercised before the first deployment.
+
+### Bundler
+
+| Situation | Response |
+| --- | --- |
+| The key of the bundler is leaked or misused | High. The bundler is stopped, its remaining funds are moved to a new key, and the old key is never used again. The loss is limited to the funds of the bundler, because it cannot authorize an operation of an account. |
+| The bundler delays or withholds operations | Medium. Users are told how to send operations through another bundler or directly, as required by WAL-008. |
 
 ## Exercises
 
