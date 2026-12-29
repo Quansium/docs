@@ -1,6 +1,6 @@
 # 0028. Fork and maintain the Solidity verifiers
 
-* Status: Accepted
+* Status: Accepted, amended by [0089](0089-own-shake256-contract.md)
 * Date: 2026-12-02
 
 ## Context

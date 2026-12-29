@@ -12,7 +12,7 @@ flowchart TB
   proxy[Account, ERC-1967 proxy]
   impl[Account implementation]
   mldsa[ML-DSA-65 verifier]
-  keccak[Keccak-f1600 helper]
+  keccak[SHAKE256 contract]
   slh[SLH-DSA-SHA2-192s verifier]
   p256[P-256 precompile at 0x100]
   sender([Any sender])
@@ -35,7 +35,7 @@ flowchart TB
 | Account factory | One for each implementation version | Project | No | None |
 | Account | One per account | Factory | Only by its owner, through a delayed upgrade | Keys, settings and pending changes |
 | Account implementation | One for each version | Project | No | None. It cannot be used as an account. |
-| ML-DSA-65 verifier with its Keccak-f[1600] helper | One for each version | Project | No | None |
+| ML-DSA-65 verifier with its SHAKE256 contract | One for each version | Project | No | None |
 | SLH-DSA-SHA2-192s verifier | One for each version | Project | No | None |
 | P-256 precompile | Part of the network | Network | With the network | None |
 

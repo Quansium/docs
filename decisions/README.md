@@ -30,7 +30,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0025](0025-backup-phrase.md) | Encode the master secret as a 25 word backup phrase | Accepted |
 | [0026](0026-key-vault.md) | Protect the stored master secret with Argon2id and AES-256-GCM | Accepted |
 | [0027](0027-recovery-parameters.md) | Set the recovery key and the delay of accounts | Accepted |
-| [0028](0028-solidity-verifiers.md) | Fork and maintain the Solidity verifiers | Accepted |
+| [0028](0028-solidity-verifiers.md) | Fork and maintain the Solidity verifiers | Accepted, amended by 0089 |
 | [0029](0029-hybrid-key-encapsulation.md) | Combine ML-KEM-768 with ECDH on P-256 for encryption | Accepted |
 | [0030](0030-library-evaluation.md) | Evaluate cryptographic libraries in the core repository during phase 1 | Accepted |
 | [0031](0031-cryptographic-libraries.md) | Use fips204, fips205 and fips203 for post-quantum algorithms in Core | Accepted |
@@ -75,6 +75,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0084](0084-limits-for-timing-differences.md) | Limits for timing differences without a cause in the code | Accepted |
 | [0085](0085-libraries-of-the-developer-api.md) | Libraries of the Developer API | Accepted |
 | [0086](0086-verify-plain-signatures-in-the-api.md) | Verify plain signatures in the Developer API | Accepted |
+| [0089](0089-own-shake256-contract.md) | Use an own SHAKE256 contract in the ML-DSA-65 verifier | Accepted |
 
 ## Statuses
 
