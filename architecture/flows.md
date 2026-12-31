@@ -141,7 +141,7 @@ sequenceDiagram
 
 1. The owner enters the recovery phrase in the new extension. Core derives the recovery key from the phrase in one call, as set in [decision 0075](../decisions/0075-recovery-request-in-one-call.md). The new extension finds the account through the recovery key event, as defined in [account keys](../specs/account-keys.md#from-the-recovery-phrase), so neither the backup phrase nor the address is needed.
 2. The request names the account, the chain, the recovery counter of the account and the new public keys. It is signed with the recovery key of [decision 0011](../decisions/0011-recovery.md). Its format is defined in [recovery request](../specs/recovery-request.md).
-3. The signature has 16,224 bytes and does not fit into a user operation of the canonical mempool. Any party submits it as a regular transaction. Verification needs about 25.7 million gas, below the limit of 32 million, as measured for [decision 0027](../decisions/0027-recovery-parameters.md).
+3. The signature has 16,224 bytes and does not fit into a user operation of the canonical mempool. Any party submits it as a regular transaction. It uses about 21.2 million gas, below the limit of 32 million, as described in [accounts and contracts](accounts.md#recovery-request).
 4. The delay of the account applies, between 3 and 30 days, as required by WAL-012.
 5. A pending request is visible on chain, and a wallet that holds the current keys warns about it, as required by WAL-011.
 6. After the delay, any party completes the request. The new account key takes effect, and a pending upgrade or change of the delay is cancelled, as set in [decision 0034](../decisions/0034-pending-changes.md).

@@ -35,7 +35,7 @@ M   = u64(counter) || C_new
 
 ## Submission
 
-Any party submits the request as a regular transaction that calls `requestRecovery(uint64,bytes32,bytes)` of the account, with the identifier `0x98c8fb17`, the counter, `C_new` and the signature. Verification needs about 25.7 million gas, as measured for decision 0027.
+Any party submits the request as a regular transaction that calls `requestRecovery(uint64,bytes32,bytes)` of the account, with the identifier `0x98c8fb17`, the counter, `C_new` and the signature. The gas is stated in [accounts and contracts](../architecture/accounts.md#recovery-request).
 
 ## Verification
 
