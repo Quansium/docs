@@ -68,14 +68,16 @@ flowchart TB
 | Function | Caller | Authorization | Effect |
 | --- | --- | --- | --- |
 | `validateUserOp` | EntryPoint | Composite signature with the purpose that matches the call | Validation of a user operation and payment of the missing funds to the EntryPoint |
-| Execution of calls, single or in a batch | EntryPoint after validation | Purpose for operations | Calls to other contracts and transfers of HYPE. A call to the account itself is rejected. |
-| Configuration | EntryPoint after validation | Purpose for configuration changes | Key rotation, change of the recovery key, requests for an upgrade or a change of the delay, cancellations |
+| `execute`, `executeBatch` | EntryPoint after validation | Purpose for operations | Calls to other contracts and transfers of HYPE. A call to the account itself is rejected. |
+| `rotateAccountKey`, `setRecoveryKey`, `cancelRecovery`, `requestUpgrade`, `cancelUpgrade`, `requestDelayChange`, `cancelDelayChange` | EntryPoint after validation | Purpose for configuration changes | Key rotation, change of the recovery key, requests for an upgrade or a change of the delay, cancellations |
 | `isValidSignature` of ERC-1271 | Any party | Composite signature with the purpose for messages | Returns whether a message signature is valid |
-| Recovery request | Any party in a regular transaction | SLH-DSA-SHA2-192s signature with the recovery key | Records a pending recovery |
-| Completion | Any party | Delay passed and, for an upgrade or a change of the delay, no pending recovery | Applies the pending change |
+| `requestRecovery` | Any party in a regular transaction | SLH-DSA-SHA2-192s signature with the recovery key | Records a pending recovery |
+| `completeRecovery`, `completeUpgrade`, `completeDelayChange` | Any party | Delay passed and, for an upgrade or a change of the delay, no pending recovery | Applies the pending change |
 | View functions | Any party | None | State and pending changes |
 
-The validation selects the purpose from the function that the user operation calls. A user operation that calls any other function of the account is rejected. Applications can therefore request ordinary operations but cannot reach the configuration functions through them.
+The validation selects the purpose from the function that the user operation calls. A user operation that calls any other function of the account is rejected. Applications can therefore request ordinary operations but cannot reach the configuration functions through them. The function identifiers are listed in [account signatures](../specs/account-signatures.md#selection-of-the-purpose).
+
+The factory has `createAccount`, `addressOf` and the event `AccountCreated`. The contracts are kept in the [`contracts` repository](https://github.com/Quansium/contracts/tree/main/src).
 
 ## Validation of a user operation
 
@@ -159,6 +161,7 @@ stateDiagram-v2
 ```
 
 * An upgrade replaces the implementation of the proxy. Before the replacement, the account checks that the new implementation reports the ERC-1967 implementation slot. This guards against a mistake that would leave the account without an upgrade function. It does not prove that the new code is safe.
+* The check runs when the upgrade is requested and again when it is completed. The completion carries no data, so a new implementation that needs another state migrates it when the account is used for the first time.
 * A change of the delay must stay between 3 and 30 days. It takes effect after the delay that was in force when it was requested, as set in decision 0027.
 * The owner is the only party that can request either change, as required by WAL-007.
 
@@ -167,9 +170,10 @@ stateDiagram-v2
 * The factory deploys the proxy with `CREATE2`. The address depends on the factory, the implementation and the initial settings, which are the account key and the optional recovery key, as required by WAL-009. The computation is defined in [account keys](../specs/account-keys.md#address-of-an-account). The proxy is created and initialized in the same call, so it cannot be initialized with other values.
 * The first user operation carries the call to the factory in its `initCode`. The EntryPoint 0.9 ignores it if the account already exists.
 * Any party can call the factory. For an existing account, the call returns the address and changes nothing.
+* The factory emits `AccountCreated` with the address of each account it creates, so a wallet can confirm that an account comes from a released factory.
 * Before deployment, the address can receive HYPE and tokens. Message signatures for it are wrapped as defined in [ERC-6492](https://eips.ethereum.org/EIPS/eip-6492), as recommended by WAL-006.
 
-The gas of deployment is measured in phase 4.
+The call of `createAccount` uses about 155,000 gas for an account without a recovery key and about 180,000 gas with one. The values were measured in Foundry 1.10.1 with cold access to the factory and the implementation. They exclude the base cost and the calldata of the transaction.
 
 ## Message signatures
 
@@ -207,6 +211,7 @@ flowchart LR
 ## Known limitations
 
 * The account has no limits on transfers. A party that obtains both components of the account key, for example through malware on the device, can move all assets in one operation. Limits remain a candidate for a later implementation, see decision 0033.
+* The account has no functions for the receiver checks of ERC-721 and ERC-1155, so safe transfers of such tokens to it fail. NFT support is outside the scope of the first release, see the [wallet requirements](../requirements/wallet.md#out-of-scope).
 * Modules and session keys are not supported. The first release uses no paymaster.
 * Accounts that register the same recovery key are linked in public, because each of them stores the public key. The wallet warns about this, as set in [decision 0040](../decisions/0040-recovery-phrase.md).
 
@@ -214,6 +219,5 @@ flowchart LR
 
 | Point | Settled in |
 | --- | --- |
-| Function identifiers of the account interface | Contracts in phase 4 |
 | Selected bundler, its limits and admission rules | Trial at the start of phase 4 |
-| Gas of deployment and of complete operations through the EntryPoint | Measurements in phase 4 |
+| Gas of complete operations through the EntryPoint | Measurements on Elysium testnet in phase 4 |

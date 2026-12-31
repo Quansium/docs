@@ -68,7 +68,7 @@ The factory deploys the proxy with `CREATE2` as defined in [EIP-1014](https://ei
 address = keccak256(0xff || factory || salt || keccak256(proxyCreationCode))[12:32]
 ```
 
-* `proxyCreationCode` contains the address of the implementation of the factory. It is defined with the contracts in phase 4.
+* `proxyCreationCode` is the creation code of [`AccountProxy`](https://github.com/Quansium/contracts/blob/main/src/AccountProxy.sol) followed by the address of the implementation of the factory, padded with zeros on the left to 32 bytes. The factory returns the hash as `PROXY_CODE_HASH`.
 * The delay of a new account is 7 days, as set in decision [0027](../decisions/0027-recovery-parameters.md). It is not part of `I`.
 
 ## Key event

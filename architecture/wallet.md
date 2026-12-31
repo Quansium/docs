@@ -110,7 +110,7 @@ A candidate becomes an account of the wallet only if all of these checks pass:
 
 1. The current key commitment read from the account equals a commitment derived by the wallet, as set in [decision 0036](../decisions/0036-account-discovery.md).
 2. The code at the address is the account proxy, and the implementation in its ERC-1967 slot is a released implementation of Quansium.
-3. The account was created by a released factory. How the wallet confirms this is defined with the contracts in phase 4.
+3. The account was created by a released factory. The wallet confirms this with the event `AccountCreated` of the factory, which has the address of the account as a topic.
 
 * An address without code that holds funds is shown as an account that is not deployed yet.
 * The key index of the current key is found by deriving key indexes from 0 up to the number of key events of the account and comparing their commitments.
@@ -172,7 +172,6 @@ A candidate becomes an account of the wallet only if all of these checks pass:
 
 | Point | Settled in |
 | --- | --- |
-| How the wallet confirms that an account was created by a released factory | Contracts in phase 4 |
 | How `eth_sendTransaction` of applications maps to user operations and which hash is returned | Wallet in phase 4 |
 | Integration of WalletConnect and the data its relay receives | Wallet in phase 4 |
 | Minimum versions of the supported browsers | Wallet in phase 4 |
