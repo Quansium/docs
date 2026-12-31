@@ -35,7 +35,7 @@ M   = u64(counter) || C_new
 
 ## Submission
 
-Any party submits the request as a regular transaction that calls the recovery function of the account with the counter, `C_new` and the signature. The function identifier is defined with the account interface in phase 4. Verification needs about 25.7 million gas, as measured for decision 0027.
+Any party submits the request as a regular transaction that calls `requestRecovery(uint64,bytes32,bytes)` of the account, with the identifier `0x98c8fb17`, the counter, `C_new` and the signature. Verification needs about 25.7 million gas, as measured for decision 0027.
 
 ## Verification
 
@@ -45,6 +45,8 @@ The account rejects the request unless all of these conditions hold:
 2. No recovery request is pending.
 3. The counter equals the recovery counter stored in the account.
 4. The signature has 16,224 bytes, and `slh_verify` of FIPS 205, Algorithm 24, accepts it for `M`, `ctx` and `R`.
+
+The account also rejects a `C_new` that consists of zeros, which is not the commitment of any key.
 
 If the request is accepted, the account records `C_new` and the time from which the request can be completed, which is the current time plus the delay of the account.
 
@@ -60,7 +62,7 @@ A signed request is therefore valid for one counter value only and cannot be sub
 
 ## Completion
 
-After the delay, any party can complete the request, as set in decision 0034. The account then:
+After the delay, any party can complete the request with `completeRecovery()`, as set in decision 0034. The account then:
 
 1. Stores `C_new` as the account key commitment.
 2. Emits the key event of [account keys](account-keys.md#key-event) with `C_new`.

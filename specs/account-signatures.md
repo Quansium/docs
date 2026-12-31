@@ -71,11 +71,19 @@ The first 52 bytes of `paymasterAndData` hold the paymaster address and its two 
 
 The account selects the purpose from the function that `callData` calls:
 
-* The execution functions select the operation purpose.
-* The configuration functions select the configuration purpose.
-* A user operation that calls any other function is rejected.
+| Function | Identifier | Purpose |
+| --- | --- | --- |
+| `execute(address,uint256,bytes)` | `0xb61d27f6` | Operation |
+| `executeBatch((address,uint256,bytes)[])` | `0x34fcd5be` | Operation |
+| `rotateAccountKey(bytes32)` | `0x3d8b711a` | Configuration |
+| `setRecoveryKey(bytes)` | `0xd9a8d48d` | Configuration |
+| `cancelRecovery()` | `0x0ba234d6` | Configuration |
+| `requestUpgrade(address)` | `0x6b9f97ef` | Configuration |
+| `cancelUpgrade()` | `0x55f29166` | Configuration |
+| `requestDelayChange(uint256)` | `0x596a8d3e` | Configuration |
+| `cancelDelayChange()` | `0x934942a4` | Configuration |
 
-The function identifiers are defined with the account interface in phase 4.
+A user operation that calls any other function is rejected. A later implementation of the account can add functions, which are then listed here.
 
 ## Encoding of messages
 
