@@ -138,7 +138,7 @@ stateDiagram-v2
 ```
 
 * The request contains the account, the chain ID, the recovery counter and the new account key. It is signed with the recovery key, as set in [decision 0011](../decisions/0011-recovery.md). The format is defined in [recovery request](../specs/recovery-request.md).
-* Any party submits it as a regular transaction. Verification costs about 25.7 million gas, below the limit of 32 million gas per transaction, as measured for [decision 0027](../decisions/0027-recovery-parameters.md).
+* Any party submits it as a regular transaction. It uses about 21.2 million gas, and its calldata adds about 300,000. This is below the limit of 32 million gas per transaction. The gas was measured with a [recovery request of Core](https://github.com/Quansium/contracts/blob/main/test/AccountCore.t.sol) in Foundry 1.10.1 and differs slightly between signatures. The verifier measured for [decision 0027](../decisions/0027-recovery-parameters.md) needs about 25.7 million gas.
 * The account rejects the request if it has no recovery key, if a request is already pending, if the counter does not match or if the signature is not valid.
 * The recovery key cannot authorize anything else.
 * A pending request does not restrict operations signed with the current account key.
