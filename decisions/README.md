@@ -76,6 +76,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0085](0085-libraries-of-the-developer-api.md) | Libraries of the Developer API | Accepted |
 | [0086](0086-verify-plain-signatures-in-the-api.md) | Verify plain signatures in the Developer API | Accepted |
 | [0089](0089-own-shake256-contract.md) | Use an own SHAKE256 contract in the ML-DSA-65 verifier | Accepted |
+| [0090](0090-transfer-limits.md) | Let larger transfers wait in an account with limits | Accepted |
 
 ## Statuses
 

@@ -210,7 +210,7 @@ flowchart LR
 
 ## Known limitations
 
-* The account has no limits on transfers. A party that obtains both components of the account key, for example through malware on the device, can move all assets in one operation. Limits remain a candidate for a later implementation, see decision 0033.
+* The account has no limits on transfers. A party that obtains both components of the account key, for example through malware on the device, can move all assets in one operation. A later implementation with [transfer limits](transfer-limits.md) is designed in [decision 0090](../decisions/0090-transfer-limits.md).
 * The account has no functions for the receiver checks of ERC-721 and ERC-1155, so safe transfers of such tokens to it fail. NFT support is outside the scope of the first release, see the [wallet requirements](../requirements/wallet.md#out-of-scope).
 * Modules and session keys are not supported. The first release uses no paymaster.
 * Accounts that register the same recovery key are linked in public, because each of them stores the public key. The wallet warns about this, as set in [decision 0040](../decisions/0040-recovery-phrase.md).

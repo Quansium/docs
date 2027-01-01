@@ -7,6 +7,7 @@ This section describes how the Quansium products are built from the accepted [de
 | [System overview](overview.md) | Context, components, repositories, deployment and keys |
 | [Main flows](flows.md) | Sequences for account creation, operations, messages, restoration, registration of the recovery key, recovery and upgrades |
 | [Accounts and contracts](accounts.md) | Contracts, account state, validation, configuration changes, deployment, bundler |
+| [Transfer limits](transfer-limits.md) | Design of a daily limit, waiting transfers, prices, keys and fees in an account with limits |
 | [Core and SDK](core.md) | Crates, functions by specification, backends, sessions, WebAssembly boundary, randomness, errors, verification and releases |
 | [Wallet extension](wallet.md) | Components, where Core runs, browsers, storage, connections, locking, restoration of accounts, phrases, permissions, external services |
 | [Developer API and infrastructure](api.md) | Components, functions of the API, interface, access and limits, transport, data and logs, bundler, access to Elysium, hosting |
