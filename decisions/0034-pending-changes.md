@@ -1,6 +1,6 @@
 # 0034. Give recovery priority over other pending changes
 
-* Status: Accepted
+* Status: Accepted, amended by [0091](0091-rotation-cancels-pending-changes.md)
 * Date: 2026-12-03
 
 ## Context

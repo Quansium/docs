@@ -111,14 +111,14 @@ Validation and calldata cost about 1.76 million gas, as stated in decision 0022.
 
 | Change | Takes effect | Side effect |
 | --- | --- | --- |
-| Rotation of the account key | At once | None |
+| Rotation of the account key | At once | Cancels every pending change |
 | Adding, replacing or removing the recovery key | At once | Cancels a pending recovery request |
 | Cancellation of a pending change | At once | Increases the recovery counter if a recovery request is cancelled |
 | Change of the delay | After the current delay, when no recovery request is pending | None |
 | Upgrade | After the delay, when no recovery request is pending | None |
 | Recovery | After the delay | Replaces the account key and cancels the pending upgrade and the pending change of the delay |
 
-These rules are set in [decision 0034](../decisions/0034-pending-changes.md). Each kind of pending change can exist only once at a time. Every change that takes effect at once requires a composite signature with the purpose for configuration changes.
+These rules are set in decisions [0034](../decisions/0034-pending-changes.md) and [0091](../decisions/0091-rotation-cancels-pending-changes.md). Each kind of pending change can exist only once at a time. Every change that takes effect at once requires a composite signature with the purpose for configuration changes.
 
 ### Recovery request
 
@@ -131,9 +131,9 @@ stateDiagram-v2
   none --> pending: Request signed with the recovery key
   pending --> ready: Delay passed
   pending --> none: Cancellation with the account key
-  pending --> none: Change of the recovery key
+  pending --> none: Rotation of the account key or change of the recovery key
   ready --> none: Cancellation with the account key
-  ready --> none: Change of the recovery key
+  ready --> none: Rotation of the account key or change of the recovery key
   ready --> none: Completion by any party
 ```
 
@@ -154,9 +154,9 @@ stateDiagram-v2
   none --> pending: Request with the account key
   pending --> ready: Delay passed
   pending --> none: Cancellation with the account key
-  pending --> none: Completion of a recovery request
+  pending --> none: Rotation of the account key or completion of a recovery request
   ready --> none: Cancellation with the account key
-  ready --> none: Completion of a recovery request
+  ready --> none: Rotation of the account key or completion of a recovery request
   ready --> none: Completion by any party while no recovery request is pending
 ```
 
@@ -203,8 +203,8 @@ flowchart LR
 | THR-104, weaker path | Validation always checks both components. Configuration functions are reachable only with the purpose for configuration changes. |
 | THR-105, replay | The context of each signature names its purpose, chain and account, and the EntryPoint checks nonces. Recovery requests contain the chain, the account and the recovery counter. |
 | THR-106, other keys at the address | The address commits to the implementation and the initial settings. |
-| THR-107, deceptive upgrade | Upgrades take effect after the delay, can be cancelled and are held back while a recovery request is pending. |
-| THR-108, stolen recovery key | The owner cancels the request or changes the recovery key during the delay. |
+| THR-107, deceptive upgrade | Upgrades take effect after the delay, can be cancelled and are held back while a recovery request is pending. Rotation of the account key cancels them. |
+| THR-108, stolen recovery key | The owner changes the recovery key during the delay, which also cancels the request. Cancelling alone leaves the stolen key in place. |
 | THR-109, stolen account key | Not addressed by the contracts. A holder of the account key can move assets and cancel recovery. The client measures of the threat model apply. |
 | THR-111, exhaustion of the bundler | Admission only for Quansium accounts without a paymaster, as set in decision 0052, and limits of the bundler, set during the trial. |
 
@@ -212,6 +212,8 @@ flowchart LR
 
 * The account has no limits on transfers. A party that obtains both components of the account key, for example through malware on the device, can move all assets in one operation. A later implementation with [transfer limits](transfer-limits.md) is designed in [decision 0090](../decisions/0090-transfer-limits.md).
 * The account has no functions for the receiver checks of ERC-721 and ERC-1155, so safe transfers of such tokens to it fail. NFT support is outside the scope of the first release, see the [wallet requirements](../requirements/wallet.md#out-of-scope).
+* A pending change that is ready does not expire. Any party can complete it until the owner cancels it, so the wallet warns about it, as required by WAL-011.
+* The implementation works only behind the proxy of the factory. An externally owned account that delegates to it through [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702) has no initial keys, and any party could set them.
 * Modules and session keys are not supported. The first release uses no paymaster.
 * Accounts that register the same recovery key are linked in public, because each of them stores the public key. The wallet warns about this, as set in [decision 0040](../decisions/0040-recovery-phrase.md).
 

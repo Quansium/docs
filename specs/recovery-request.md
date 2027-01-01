@@ -54,11 +54,13 @@ If the request is accepted, the account records `C_new` and the time from which 
 
 The recovery counter starts at 0. The account increases it by 1 when:
 
-* a pending recovery request is cancelled,
+* a pending recovery request is cancelled, also by a rotation of the account key,
 * a recovery request is completed,
 * the recovery key is added, replaced or removed.
 
 A signed request is therefore valid for one counter value only and cannot be submitted again after any of these events.
+
+A request that was signed but never submitted stays valid until one of them happens. An owner who no longer wants it registers the recovery key again with `setRecoveryKey`, which increases the counter. The key can stay the same.
 
 ## Completion
 
