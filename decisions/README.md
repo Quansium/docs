@@ -36,7 +36,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0031](0031-cryptographic-libraries.md) | Use fips204, fips205 and fips203 for post-quantum algorithms in Core | Accepted |
 | [0032](0032-entrypoint-version.md) | Use version 0.9 of the ERC-4337 EntryPoint | Accepted |
 | [0033](0033-account-structure.md) | Build a minimal upgradeable account without modules | Accepted |
-| [0034](0034-pending-changes.md) | Give recovery priority over other pending changes | Accepted |
+| [0034](0034-pending-changes.md) | Give recovery priority over other pending changes | Accepted, amended by 0091 |
 | [0035](0035-bundler.md) | Operate an existing open source bundler | Accepted, amended by 0052 |
 | [0036](0036-account-discovery.md) | Find accounts through events with the key commitment | Accepted |
 | [0037](0037-operation-encoding.md) | Sign the whole user operation | Accepted |
@@ -77,6 +77,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0086](0086-verify-plain-signatures-in-the-api.md) | Verify plain signatures in the Developer API | Accepted |
 | [0089](0089-own-shake256-contract.md) | Use an own SHAKE256 contract in the ML-DSA-65 verifier | Accepted |
 | [0090](0090-transfer-limits.md) | Let larger transfers wait in an account with limits | Accepted |
+| [0091](0091-rotation-cancels-pending-changes.md) | Cancel pending changes when the account key is rotated | Accepted |
 
 ## Statuses
 
