@@ -48,11 +48,13 @@ flowchart LR
 | Verification | ML-DSA, SLH-DSA or composite signatures with their public keys and messages, one or a batch | Result for each item with the algorithm, the parameter set and the format version | API-001, API-005 |
 | Key state | Chain and account addresses | Implementation, key commitment, recovery key with its counter, delay and pending changes, with the number, hash and time of the block they were read from | API-002, API-003 |
 | Key lookup | Chain and key commitments or recovery key identifiers | Addresses that emitted matching events, with the block of each event | API-002, [decision 0036](../decisions/0036-account-discovery.md) |
-| Preparation of operations | Chain, account and calls | User operation with gas values and the result of the simulation | API-004 |
+| Preparation of operations | Chain, account and calls, for a new account also its factory and initial keys | User operation with gas values, the largest cost and the result of the simulation | API-004 |
 
 * Plain signatures are pure signatures of FIPS 204 and FIPS 205 with parameter sets of NIST category 3 or 5, as set in [decision 0086](../decisions/0086-verify-plain-signatures-in-the-api.md).
 * The key state is read from the account contract for every request, and all values belong to one block. The service reports it only for an address with the code of the account proxy. An account chooses its implementation, and a foreign one can return other values than it uses, so clients accept only implementations they know.
 * Results of the key lookup are hints. Clients check each candidate against the account, as defined in [account keys](../specs/account-keys.md#discovery).
+* A preparation encodes the calls, sets the limits for gas and runs the calls on the node with the balance that is left after the payment for the gas. It does not check a signature, so its limit for the validation follows from measurements with real signatures and grows with the length of the operation.
+* The prepared operation uses the nonce key 0 and no paymaster. Changes of the configuration, such as a rotation of the key, are not prepared.
 * The SDK recomputes the hash of every prepared operation and shows its decoded content before signing, as required by API-103. It can check every result locally or against a node chosen by the client, as required by API-104.
 * The API reads the chain only. It never signs, and it has no access to private keys, as required by API-101.
 
@@ -66,7 +68,7 @@ flowchart LR
 
 * Access keys are 256 random bits. The API stores only an HMAC-SHA-256 of each key, computed with a key from the secret manager, as required by API-107. A key is shown once when it is issued.
 * A client can hold several keys at once, so that it can rotate them. Each key can be revoked.
-* Each key has limits on the number of requests, the size of a request, the size of a batch and the computation it may use, as required by API-106. Computation is counted in units of at most about 1 ms of a processor: 1 to 7 for each signature, depending on its parameter set, and one for each started part of 128 KiB of a request. Measurements showed that a signature of a recovery request takes less time than a signature of an account, so both count the same. A request for key states counts one unit for each call of the node, 2 for the block and 9 for each account.
+* Each key has limits on the number of requests, the size of a request, the size of a batch and the computation it may use, as required by API-106. Computation is counted in units of at most about 1 ms of a processor: 1 to 7 for each signature, depending on its parameter set, and one for each started part of 128 KiB of a request. Measurements showed that a signature of a recovery request takes less time than a signature of an account, so both count the same. A request for key states counts one unit for each call of the node, 2 for the block and 9 for each account. A preparation counts 12 units.
 * A new key allows 120 requests and 2,400 units in one minute, 2 MiB in one request and 16 signatures in one batch. The values were set from measurements on a development computer and are checked again on the server of the test environment.
 * Requests that contain a sequence of words from the list of the phrases are rejected and are not logged, as required by API-102.
 * Until the company exists, access keys are issued only for tests of the project.
