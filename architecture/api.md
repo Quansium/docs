@@ -57,7 +57,8 @@ flowchart LR
 * Results of the key lookup are hints. Clients check each candidate against the account, as defined in [account keys](../specs/account-keys.md#discovery).
 * A preparation encodes the calls, sets the limits for gas and runs the calls on the node with the balance that is left after the payment for the gas. It does not check a signature, so its limit for the validation follows from measurements with real signatures and grows with the length of the operation.
 * The prepared operation uses the nonce key 0 and no paymaster. Changes of the configuration, such as a rotation of the key, are not prepared.
-* The SDK reads the content of every prepared operation, compares it with the request and a largest cost that the client sets, and returns it to be shown before signing. Core computes the hash from the same fields when it signs, as required by API-103 and set in [decision 0092](../decisions/0092-read-operations-in-core.md). It can check every result locally or against a node chosen by the client, as required by API-104.
+* The SDK reads the content of every prepared operation, compares it with the request and a largest cost that the client sets, and returns it to be shown before signing. Core computes the hash from the same fields when it signs, as required by API-103 and set in [decision 0092](../decisions/0092-read-operations-in-core.md).
+* The SDK repeats verifications locally with `quansium-verify`, the library of the service. It checks a key state against a node chosen by the client, in the block that the response names, and refuses a block that is more than 60 seconds older than the latest block of that node. It reads keys only from implementations that the client knows, as required by API-104.
 * The API reads the chain only. It never signs, and it has no access to private keys, as required by API-101.
 
 ## Interface
