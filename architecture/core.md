@@ -39,7 +39,7 @@ Arrows point from a user to what it depends on.
 
 | Area | `quansium-verify` | `quansium-core` | Specification |
 | --- | --- | --- | --- |
-| Account signatures | Context, encoding of operations and messages, parsing of the signature field, verification | Signing | [Account signatures](../specs/account-signatures.md) |
+| Account signatures | Context, encoding of operations and messages, content of operations, parsing of the signature field, verification | Signing | [Account signatures](../specs/account-signatures.md) |
 | Account keys | Expanded key, key commitment, address, key events, queries for discovery | None | [Account keys](../specs/account-keys.md) |
 | Recovery requests | Encoding and verification | Signing | [Recovery request](../specs/recovery-request.md) |
 | Key derivation | None | Account keys and recovery key | [Key derivation](../specs/key-derivation.md) |
@@ -47,6 +47,7 @@ Arrows point from a user to what it depends on.
 | Vault | None | Creation, opening and writing | [Vault](../specs/vault.md) |
 | Chains | Elysium mainnet 99901 and testnet 99801, EntryPoint 0.9 | None | [Decision 0032](../decisions/0032-entrypoint-version.md) |
 
+* The content of an operation is read only from the strict encoding of Solidity, as set in [decision 0092](../decisions/0092-read-operations-in-core.md). The TypeScript package also compares operations that the Developer API prepared with the request.
 * The SDK names the Elysium chains explicitly, as required by CORE-206. The addresses of the factory and the implementation are added with the contracts in phase 4.
 * Phrases and key derivation are part of `quansium-core`, because their input is secret.
 
@@ -198,7 +199,7 @@ Core takes the password as UTF-8 bytes in Normalization Form C, as the [vault sp
 ### Fuzzing
 
 * Fuzzing uses `cargo-fuzz` with a pinned nightly toolchain.
-* There is one target for each parser of untrusted input of Core: the signature field, public keys, recovery requests, the paymaster data of user operations, phrases and the vault. Key events are read by the SDK, and its parsers get their own targets.
+* There is one target for each parser of untrusted input of Core: the signature field, public keys, recovery requests, the paymaster data and the content of user operations, phrases and the vault. Key events are read by the SDK, and its parsers get their own targets.
 * Each target checks that no input causes a panic. Where the format has an encoder, it also checks that every accepted input encodes back to the same bytes, as required by CORE-014.
 * Each pull request runs every target for a short time, and a scheduled workflow runs them longer every week. An input that caused a finding becomes a regression test.
 
