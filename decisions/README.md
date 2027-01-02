@@ -78,6 +78,7 @@ Each record covers one decision. Accepted records are not rewritten. A changed d
 | [0089](0089-own-shake256-contract.md) | Use an own SHAKE256 contract in the ML-DSA-65 verifier | Accepted |
 | [0090](0090-transfer-limits.md) | Let larger transfers wait in an account with limits | Accepted |
 | [0091](0091-rotation-cancels-pending-changes.md) | Cancel pending changes when the account key is rotated | Accepted |
+| [0092](0092-read-operations-in-core.md) | Read operations in Core and accept only the strict encoding | Accepted |
 
 ## Statuses
 

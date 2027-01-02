@@ -57,7 +57,7 @@ flowchart LR
 * Results of the key lookup are hints. Clients check each candidate against the account, as defined in [account keys](../specs/account-keys.md#discovery).
 * A preparation encodes the calls, sets the limits for gas and runs the calls on the node with the balance that is left after the payment for the gas. It does not check a signature, so its limit for the validation follows from measurements with real signatures and grows with the length of the operation.
 * The prepared operation uses the nonce key 0 and no paymaster. Changes of the configuration, such as a rotation of the key, are not prepared.
-* The SDK recomputes the hash of every prepared operation and shows its decoded content before signing, as required by API-103. It can check every result locally or against a node chosen by the client, as required by API-104.
+* The SDK reads the content of every prepared operation, compares it with the request and a largest cost that the client sets, and returns it to be shown before signing. Core computes the hash from the same fields when it signs, as required by API-103 and set in [decision 0092](../decisions/0092-read-operations-in-core.md). It can check every result locally or against a node chosen by the client, as required by API-104.
 * The API reads the chain only. It never signs, and it has no access to private keys, as required by API-101.
 
 ## Interface
@@ -121,7 +121,7 @@ flowchart LR
 | --- | --- |
 | THR-111, exhaustion of the bundler | Admission only for Quansium accounts without a paymaster, limits for gas and size |
 | THR-301, false verification result or key state | The SDK checks results locally or against a node of the client |
-| THR-302, prepared operation differs from the request | The SDK recomputes the hash and shows the decoded operation |
+| THR-302, prepared operation differs from the request | The SDK compares the operation with the request, returns its content to be shown, and Core computes the hash from the same fields |
 | THR-303, stolen access credentials | Keys stored as keyed hashes, rotation, revocation and limits. The API gives no access to assets. |
 | THR-304, disclosure of stored client data | Only the data in the table above is kept |
 | THR-305, secret material sent by mistake | Requests with phrase words are rejected and not logged |
